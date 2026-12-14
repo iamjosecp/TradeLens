@@ -1,3 +1,28 @@
 spring:
   application:
-    name: backend
+    name: tradelens
+
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/tradelens
+    username: tradelens_reader
+    password: ${DB_READER_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        default_schema: tradelens
+    open-in-view: false
+
+  flyway:
+    enabled: true
+    url: jdbc:postgresql://127.0.0.1:5432/tradelens
+    user: tradelens_migrator
+    password: ${DB_MIGRATOR_PASSWORD}
+    default-schema: tradelens
+    locations: classpath:db/migration
+    create-schemas: false
+
+  server:
+    port: 8080
