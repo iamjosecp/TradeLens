@@ -1,9 +1,6 @@
 package com.tradelens.product.entity;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.EmbeddedId;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Table;
+import jakarta.persistence.*;
 import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -14,8 +11,9 @@ import lombok.NoArgsConstructor;
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Product {
 
-    @EmbeddedId
-    private ProductId id;
+    @Id
+    @Column(name = "id", length = 20, nullable = false)
+    private String id;
 
     @Column(name = "name", length = 255)
     private String name;

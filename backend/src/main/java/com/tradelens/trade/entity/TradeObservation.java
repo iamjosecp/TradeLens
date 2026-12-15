@@ -29,7 +29,6 @@ import lombok.NoArgsConstructor;
                 "reporter_id",
                 "partner_id",
                 "product_id",
-                "classification_version",
                 "flow",
                 "indicator",
                 "period"
@@ -56,10 +55,7 @@ public class TradeObservation {
     private Country partner;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumns({
-            @JoinColumn(name = "product_id", referencedColumnName = "id", nullable = false),
-            @JoinColumn(name = "classification_version", referencedColumnName = "classification_version", nullable = false)
-    })
+    @JoinColumn(name = "product_id", referencedColumnName = "id", nullable = false)
     private Product product;
 
     @Column(name = "dataset_code", length = 20, nullable = false)
