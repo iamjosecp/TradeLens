@@ -3,7 +3,6 @@ package com.tradelens.country.repository;
 import com.tradelens.country.entity.Country;
 import org.springframework.data.repository.Repository;
 
-import java.util.Collection;
 import java.util.List;
 import java.util.Optional;
 
