@@ -1,7 +1,9 @@
 package com.tradelens.country.service;
 
 import com.tradelens.country.dto.CountryDto;
+import com.tradelens.country.entity.Country;
 import com.tradelens.country.repository.CountryRepository;
+import com.tradelens.shared.exception.ResourceNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,10 +16,19 @@ public class CountryService {
 
     public List<CountryDto> findAll(){
         return countryRepository.findAll().stream().map(
-                countryDto -> new CountryDto(
-                        countryDto.getId(),
-                        countryDto.getName(),
-                        countryDto.getDescription()
-                )).toList();
+                        this::toDto).toList();
+    }
+
+    public CountryDto findById(String id) {
+        return  countryRepository.findById(id).map(
+                        this::toDto).orElseThrow(() -> new ResourceNotFoundException("Country not found with id: " + id));
+    }
+
+    private CountryDto toDto(Country country){
+        return new CountryDto(
+                country.getId(),
+                country.getName(),
+                country.getDescription()
+        );
     }
 }
