@@ -14,9 +14,13 @@ import java.util.List;
 public class CountryService {
     private final CountryRepository countryRepository;
 
-    public List<CountryDto> findAll(){
-        return countryRepository.findAll().stream().map(
-                        this::toDto).toList();
+    public List<CountryDto> findAll(String name){
+        if(name == null || name.isBlank()){
+            return countryRepository.findAll().stream().map(
+                    this::toDto).toList();
+        }
+
+        return countryRepository.findByNameContainingIgnoreCase(name).stream().map(this::toDto).toList();
     }
 
     public CountryDto findById(String id) {
