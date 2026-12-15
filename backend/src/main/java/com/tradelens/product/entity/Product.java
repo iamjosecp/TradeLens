@@ -20,6 +20,6 @@ public class Product {
     @Column(name = "name", length = 255)
     private String name;
 
-    @Column(name = "label", columnDefinition = "TEXT")
-    private String label;
+    @Column(name = "description", columnDefinition = "TEXT")
+    private String description;
 }

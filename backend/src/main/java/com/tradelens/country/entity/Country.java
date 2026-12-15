@@ -21,6 +21,6 @@ public class Country {
     @Column(name = "name", length = 150, nullable = false)
     private String name;
 
-    @Column(name = "label", columnDefinition = "TEXT", nullable = false)
-    private String label;
+    @Column(name = "description", columnDefinition = "TEXT", nullable = false)
+    private String description;
 }
