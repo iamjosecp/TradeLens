@@ -36,3 +36,11 @@ jobs:
 
       - name: Build and run tests
         run: ./mvnw -B clean verify
+
+      - name: Upload JaCoCo coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-report
+          path: backend/target/site/jacoco/
+          retention-days: 14
+          if-no-files-found: error
