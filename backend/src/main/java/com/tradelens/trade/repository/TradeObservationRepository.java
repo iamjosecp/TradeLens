@@ -1,4 +1,4 @@
-package com.tradelens.trader.repository;
+package com.tradelens.trade.repository;
 
 import com.tradelens.trade.entity.TradeObservation;
 import org.springframework.data.repository.Repository;
@@ -6,7 +6,7 @@ import org.springframework.data.repository.Repository;
 import java.util.List;
 import java.util.Optional;
 
-public interface TraderRepository extends Repository<TradeObservation, Long> {
+public interface TradeObservationRepository extends Repository<TradeObservation, Long> {
     List<TradeObservation> findAll();
 
     Optional<TradeObservation> findById(Long id);

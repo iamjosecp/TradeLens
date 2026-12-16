@@ -1,7 +1,7 @@
-package com.tradelens.trader.controller;
+package com.tradelens.trade.controller;
 
-import com.tradelens.trader.dto.TraderDto;
-import com.tradelens.trader.service.TraderService;
+import com.tradelens.trade.dto.TradeObservationDto;
+import com.tradelens.trade.service.TradeObservationService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.Parameter;
 import io.swagger.v3.oas.annotations.media.Content;
@@ -21,9 +21,9 @@ import java.util.List;
 @RestController
 @RequestMapping("/api/v1/traders")
 @RequiredArgsConstructor
-@Tag(name = "Traders", description = "Read-only access to recorded trade observations.")
-public class TraderController {
-    private final TraderService traderService;
+@Tag(name = "Trade observations", description = "Read-only access to recorded trade observations.")
+public class TradeObservationController {
+    private final TradeObservationService tradeObservationService;
 
     @GetMapping
     @Operation(
@@ -33,12 +33,12 @@ public class TraderController {
             responseCode = "200",
             description = "Trade observations, or an empty list when no observations match.",
             useReturnTypeSchema = true)
-    public List<TraderDto> findAll(
+    public List<TradeObservationDto> findAll(
             @Parameter(
                     description = "Optional case-insensitive substring of the reporting country's name.",
                     example = "Peru")
             @RequestParam(name = "name", required = false) String name) {
-        return traderService.findAll(name);
+        return tradeObservationService.findAll(name);
     }
 
     @GetMapping("/{id}")
@@ -52,9 +52,9 @@ public class TraderController {
             content = @Content(
                     mediaType = "application/problem+json",
                     schema = @Schema(implementation = ProblemDetail.class)))
-    public TraderDto findById(
+    public TradeObservationDto findById(
             @Parameter(description = "Trade observation identifier.", example = "1")
             @PathVariable("id") Long id) {
-        return traderService.findById(id);
+        return tradeObservationService.findById(id);
     }
 }
