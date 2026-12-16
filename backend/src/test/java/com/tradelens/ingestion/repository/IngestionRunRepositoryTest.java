@@ -31,7 +31,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @Testcontainers
 @Sql(statements = IngestionRunRepositoryTest.INGESTION_RUNS_SQL)
-class IngestionRunRepositoryTest {
+public class IngestionRunRepositoryTest {
     public static final String INGESTION_RUNS_SQL = """
             INSERT INTO tradelens.ingestion_run (
                 id, source, dataset_code, structure_version, source_url, query_hash,
