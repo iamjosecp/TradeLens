@@ -16,6 +16,11 @@ public class SecurityConfig {
 
         http.authorizeHttpRequests(auth -> auth
                 .dispatcherTypeMatchers(DispatcherType.ERROR).permitAll()
+                .requestMatchers(HttpMethod.GET,"/swagger-ui/**",
+                                                        "/swagger-ui.html",
+                                                        "/v3/api-docs",
+                                                        "/v3/api-docs/**",
+                                                        "/v3/api-docs.yaml").permitAll()
                 .requestMatchers(HttpMethod.GET, "/api/v1/countries/**",
                                                         "/api/v1/products/**",
                                                         "/api/v1/traders/**").permitAll()
