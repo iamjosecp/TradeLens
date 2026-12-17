@@ -1,10 +1,19 @@
 import argparse
+import logging
 
 from tradelens_etl.config import Settings
 from tradelens_etl.pipeline import Pipeline
 
 
 def main() -> None:
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s [%(levelname)s] %(name)s -%(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S"
+    )
+
+    logging.getLogger("httpx").setLevel(logging.WARNING)
+
     parser = argparse.ArgumentParser(
         description="TradeLens ETL Pipeline"
     )
@@ -32,12 +41,7 @@ def main() -> None:
         "time": args.period
     }
 
-    run_id, inserted, updated = pipeline.run(filters)
-
-    print(f"Ingestion ID: {run_id}")
-    print(f"Records inserted: {inserted}")
-    print(f"Records updated: {updated}")
-
-
+    pipeline.run(filters)
+    
 if __name__ == "__main__":
     main()

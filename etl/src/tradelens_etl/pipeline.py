@@ -1,4 +1,5 @@
 import hashlib
+import logging
 from datetime import datetime
 
 from tradelens_etl.config import Settings
@@ -16,6 +17,8 @@ from tradelens_etl.transformers.country_transformer import CountryTransformer
 from tradelens_etl.transformers.product_transformer import ProductTransformer
 from tradelens_etl.transformers.trade_transformer import TradeTransformer
 
+logger = logging.getLogger(__name__)
+
 
 class Pipeline:
 
@@ -29,6 +32,8 @@ class Pipeline:
         self.trade_transformer = TradeTransformer()
 
     def run(self, filters: dict[str, str]) -> tuple[int, int, int]:
+
+        logger.info("Starting ingestion pipeline")
 
         source_url = self.extractor.build_url(filters)
 
@@ -49,11 +54,14 @@ class Pipeline:
                 status="RUNNING"
             )
 
+        logger.info("Ingestion registered: %s", run_id)
+
         try:
 
             # Extract
-            result = self.extractor.extract(filters)
+            logger.info("Extracting Eurostat data")
 
+            result = self.extractor.extract(filters)
             raw_data = result.data
 
             source_updated = raw_data.get("updated")
@@ -82,19 +90,33 @@ class Pipeline:
                     result.retrieved_at
                 )
 
-            # Transform countries
+            logger.info("Ingestion metadata updated")
+
+            # Transform
+            logger.info("Transforming data")
+
             countries = self.country_transformer.transform(raw_data)
 
-            # Transform products
             products = self.product_transformer.transform(raw_data)
 
-            # Transform trade observations
             observations = self.trade_transformer.transform(
                 raw_data,
                 self.settings.eurostat_dataset
             )
 
+            logger.info(
+                "Transformed countries: %s, products: %s, observations: %s",
+                len(countries),
+                len(products),
+                len(observations)
+            )
+
+            if not observations:
+                logger.warning("No trade observations found")
+
             # Load
+            logger.info("Loading data into PostgreSQL")
+
             with get_connection(self.settings) as connection:
 
                 country_repository = CountryRepository(connection)
@@ -102,17 +124,14 @@ class Pipeline:
                 trade_repository = TradeObservationRepository(connection)
                 run_repository = IngestionRunRepository(connection)
 
-                # Save reference data
                 country_repository.save_batch(countries)
                 product_repository.save_batch(products)
 
-                # Save trade observations
                 inserted, updated = trade_repository.save_batch(
                     run_id,
                     observations
                 )
 
-                # Complete ingestion
                 run_repository.finish_run(
                     run_id,
                     "COMPLETED",
@@ -122,17 +141,34 @@ class Pipeline:
 
         except Exception:
 
-            with get_connection(self.settings) as connection:
+            logger.exception("Ingestion %s failed", run_id)
 
-                run_repository = IngestionRunRepository(connection)
+            try:
 
-                run_repository.finish_run(
-                    run_id,
-                    "FAILED",
-                    0,
-                    0
+                with get_connection(self.settings) as connection:
+
+                    run_repository = IngestionRunRepository(connection)
+
+                    run_repository.finish_run(
+                        run_id,
+                        "FAILED",
+                        0,
+                        0
+                    )
+
+            except Exception:
+                logger.exception(
+                    "Could not update ingestion %s status",
+                    run_id
                 )
 
             raise
+
+        logger.info(
+            "Ingestion %s completed. Inserted: %s, Updated: %s",
+            run_id,
+            inserted,
+            updated
+        )
 
         return run_id, inserted, updated
