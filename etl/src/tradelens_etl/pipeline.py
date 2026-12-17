@@ -10,6 +10,9 @@ from tradelens_etl.repositories.ingestion_run_repository import (
     IngestionRunRepository,
 )
 from tradelens_etl.repositories.product_repository import ProductRepository
+from tradelens_etl.repositories.quarantine_repository import (
+    QuarantineRepository,
+)
 from tradelens_etl.repositories.trade_observation_repository import (
     TradeObservationRepository,
 )
@@ -99,7 +102,7 @@ class Pipeline:
 
             products = self.product_transformer.transform(raw_data)
 
-            observations = self.trade_transformer.transform(
+            observations, rejected = self.trade_transformer.transform(
                 raw_data,
                 self.settings.eurostat_dataset
             )
@@ -111,8 +114,16 @@ class Pipeline:
                 len(observations)
             )
 
+            if rejected:
+                logger.warning(
+                    "Found %s invalid observations",
+                    len(rejected)
+                )
+
             if not observations:
-                logger.warning("No trade observations found")
+                logger.warning("No valid trade observations found")
+
+            all_rejected = bool(rejected) and not observations
 
             # Load
             logger.info("Loading data into PostgreSQL")
@@ -122,19 +133,32 @@ class Pipeline:
                 country_repository = CountryRepository(connection)
                 product_repository = ProductRepository(connection)
                 trade_repository = TradeObservationRepository(connection)
+                quarantine_repository = QuarantineRepository(connection)
                 run_repository = IngestionRunRepository(connection)
 
+                # Save reference data
                 country_repository.save_batch(countries)
                 product_repository.save_batch(products)
 
+                # Save valid observations
                 inserted, updated = trade_repository.save_batch(
                     run_id,
                     observations
                 )
 
+                # Save rejected observations
+                if rejected:
+                    quarantine_repository.save_batch(
+                        run_id,
+                        rejected
+                    )
+
+                # Complete ingestion
+                status = "FAILED" if all_rejected else "COMPLETED"
+
                 run_repository.finish_run(
                     run_id,
-                    "COMPLETED",
+                    status,
                     inserted,
                     updated
                 )
@@ -164,11 +188,27 @@ class Pipeline:
 
             raise
 
+        # Report committed quarantine records
+        if rejected:
+            logger.warning(
+                "Saved %s observations to quarantine",
+                len(rejected)
+            )
+
+        if all_rejected:
+            logger.error(
+                "Ingestion %s failed: all observations were rejected",
+                run_id
+            )
+
+            raise ValueError("All trade observations were rejected")
+
         logger.info(
-            "Ingestion %s completed. Inserted: %s, Updated: %s",
+            "Ingestion %s completed. Inserted: %s, Updated: %s, Rejected: %s",
             run_id,
             inserted,
-            updated
+            updated,
+            len(rejected)
         )
 
         return run_id, inserted, updated
