@@ -11,7 +11,6 @@ class TradeTransformer:
         self,
         raw_data: dict[str, Any],
         dataset_code: str,
-        classification_version: str
     ) -> list[TradeObservation]:
 
         if raw_data.get("class") != "dataset":
@@ -68,7 +67,6 @@ class TradeTransformer:
                 reporter_id=fields["reporter"],
                 partner_id=fields["partner"],
                 product_id=fields["product"],
-                classification_version=classification_version,
                 dataset_code=dataset_code,
                 frequency=fields["freq"],
                 flow=fields["flow"],

@@ -9,8 +9,6 @@ class TradeObservation(BaseModel):
     reporter_id: str = Field(max_length=20)
     partner_id: str = Field(max_length=20)
     product_id: str = Field(max_length=20)
-
-    classification_version: str = Field(max_length=30)
     dataset_code: str = Field(max_length=20)
 
     frequency: str = Field(max_length=10)
