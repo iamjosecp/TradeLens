@@ -124,3 +124,23 @@ def writer_connection(writer_settings: Settings) -> Generator[psycopg.Connection
     finally:
         connection.rollback()
         connection.close()
+
+
+@pytest.fixture
+def migrator_connection(writer_settings: Settings) -> Generator[psycopg.Connection]:
+    settings = Settings(
+        _env_file=None,
+        db_host=writer_settings.db_host,
+        db_port=writer_settings.db_port,
+        db_name=writer_settings.db_name,
+        db_user=MIGRATOR_USER,
+        db_password=MIGRATOR_PASSWORD,
+        eurostat_base_url="https://example.invalid/",
+        eurostat_dataset="DS-045409",
+    )
+    connection = get_connection(settings)
+    try:
+        yield connection
+    finally:
+        connection.rollback()
+        connection.close()
