@@ -6,7 +6,7 @@ import pytest
 from psycopg import sql
 from testcontainers.core.container import DockerContainer
 from testcontainers.core.network import Network
-from testcontainers.postgres import PostgresContainer
+from testcontainers.community.postgres import PostgresContainer
 
 from tradelens_etl.config import Settings
 from tradelens_etl.database.connection import get_connection
