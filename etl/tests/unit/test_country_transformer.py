@@ -154,10 +154,10 @@ def test_transform_should_reject_country_identifier_longer_than_model_limit() ->
         CountryTransformer().transform(raw_data)
 
 
-def test_transform_should_reject_country_label_exceeding_model_name_limit() -> None:
+def test_transform_should_reject_country_label_incompatible_with_model() -> None:
     # Arrange
     raw_data = load_eurostat_fixture()
-    raw_data["dimension"]["reporter"]["category"]["label"] = {"ES": "N" * 101}
+    raw_data["dimension"]["reporter"]["category"]["label"] = {"ES": ["Spain"]}
     raw_data["dimension"]["partner"]["category"]["label"] = {}
 
     # Act and assert

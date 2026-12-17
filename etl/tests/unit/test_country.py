@@ -31,7 +31,7 @@ def test_country_should_reject_empty_or_oversized_identifier(country_id: str) ->
         Country(**country_data)
 
 
-@pytest.mark.parametrize("name", ["", "N" * 101])
+@pytest.mark.parametrize("name", ["", "N" * 151])
 def test_country_should_reject_empty_or_oversized_name(name: str) -> None:
     # Arrange
     country_data = {"id": "ES", "name": name, "description": "Spain"}
@@ -44,7 +44,7 @@ def test_country_should_reject_empty_or_oversized_name(name: str) -> None:
 def test_country_should_accept_identifier_and_name_at_length_limits() -> None:
     # Arrange
     country_id = "I" * 20
-    name = "N" * 100
+    name = "N" * 150
 
     # Act
     country = Country(id=country_id, name=name, description="Boundary values")
