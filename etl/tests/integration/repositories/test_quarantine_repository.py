@@ -158,9 +158,8 @@ def test_save_batch_should_reject_a_run_id_without_a_parent_ingestion(
     rejected = Quarantine(reason="Invalid trade value", raw_ref="value[12]")
 
     # Act and assert
-    with pytest.raises(psycopg.errors.ForeignKeyViolation):
-        with writer_connection.transaction():
-            repository.save_batch(10**18, [rejected])
+    with pytest.raises(psycopg.errors.ForeignKeyViolation), writer_connection.transaction():
+        repository.save_batch(10**18, [rejected])
 
 
 def test_save_batch_should_enforce_run_id_not_null(
@@ -172,9 +171,8 @@ def test_save_batch_should_enforce_run_id_not_null(
     rejected = Quarantine(reason="Invalid trade value", raw_ref="value[12]")
 
     # Act and assert
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            repository.save_batch(None, [rejected])
+    with pytest.raises(psycopg.errors.NotNullViolation), writer_connection.transaction():
+        repository.save_batch(None, [rejected])
 
     # Assert
     assert _fetch_quarantines(writer_connection, run_id) == []
@@ -190,9 +188,8 @@ def test_save_batch_should_enforce_reason_not_null_and_roll_back_a_failed_batch(
     repository = QuarantineRepository(writer_connection)
 
     # Act
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            repository.save_batch(run_id, [valid_record, invalid_record])
+    with pytest.raises(psycopg.errors.NotNullViolation), writer_connection.transaction():
+        repository.save_batch(run_id, [valid_record, invalid_record])
 
     # Assert
     assert _fetch_quarantines(writer_connection, run_id) == []

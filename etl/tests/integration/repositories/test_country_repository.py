@@ -126,16 +126,18 @@ def test_country_table_should_enforce_not_null_constraints(
     values[null_column] = None
 
     # Act and assert
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            with writer_connection.cursor() as cursor:
-                cursor.execute(
-                    """
-                    INSERT INTO tradelens.country (id, name, description)
-                    VALUES (%(id)s, %(name)s, %(description)s)
-                    """,
-                    values,
-                )
+    with (
+        pytest.raises(psycopg.errors.NotNullViolation),
+        writer_connection.transaction(),
+        writer_connection.cursor() as cursor,
+    ):
+        cursor.execute(
+            """
+                INSERT INTO tradelens.country (id, name, description)
+                VALUES (%(id)s, %(name)s, %(description)s)
+                """,
+            values,
+        )
 
 
 def test_save_batch_should_roll_back_valid_rows_when_a_later_row_violates_database_length(
@@ -155,9 +157,11 @@ def test_save_batch_should_roll_back_valid_rows_when_a_later_row_violates_databa
     repository = CountryRepository(writer_connection)
 
     # Act
-    with pytest.raises(psycopg.errors.StringDataRightTruncation):
-        with writer_connection.transaction():
-            repository.save_batch([valid_country, invalid_country])
+    with (
+        pytest.raises(psycopg.errors.StringDataRightTruncation),
+        writer_connection.transaction(),
+    ):
+        repository.save_batch([valid_country, invalid_country])
 
     # Assert
     assert _fetch_country(writer_connection, valid_country.id) is None

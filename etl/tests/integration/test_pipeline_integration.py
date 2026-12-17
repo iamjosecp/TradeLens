@@ -384,7 +384,7 @@ def test_pipeline_should_import_and_persist_a_complete_response(
     zero_observation = by_key[
         (pipeline_scenario.partner_ids[0], "2", datetime(2024, 1, 1).date())
     ]
-    assert zero_observation["value"] == Decimal("0")
+    assert zero_observation["value"] == Decimal(0)
     assert zero_observation["flag"] is None
     estimated_observation = by_key[
         (pipeline_scenario.partner_ids[1], "1", datetime(2024, 1, 1).date())

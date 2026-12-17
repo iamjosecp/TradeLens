@@ -163,7 +163,7 @@ def test_trade_observation_should_parse_iso_date_and_decimal_without_precision_l
 def test_trade_observation_should_accept_zero_and_nullable_value() -> None:
     # Arrange
     zero_data = valid_observation_data()
-    zero_data["value"] = Decimal("0")
+    zero_data["value"] = Decimal(0)
     null_data = valid_observation_data()
     null_data["value"] = None
 
@@ -172,7 +172,7 @@ def test_trade_observation_should_accept_zero_and_nullable_value() -> None:
     null_observation = TradeObservation(**null_data)
 
     # Assert
-    assert zero_observation.value == Decimal("0")
+    assert zero_observation.value == Decimal(0)
     assert null_observation.value is None
 
 

@@ -6,7 +6,8 @@ import logging
 from datetime import UTC, date, datetime
 from decimal import Decimal
 from pathlib import Path
-from typing import Any
+from types import TracebackType
+from typing import Any, Self
 from unittest.mock import Mock, call
 
 import pytest
@@ -40,7 +41,7 @@ class FakeConnectionContext:
         self.entered = False
         self.exit_exception: type[BaseException] | None = None
 
-    def __enter__(self) -> FakeConnectionContext:
+    def __enter__(self) -> Self:
         self.entered = True
         return self
 
@@ -48,7 +49,7 @@ class FakeConnectionContext:
         self,
         exc_type: type[BaseException] | None,
         exc_value: BaseException | None,
-        traceback: Any,
+        traceback: TracebackType | None,
     ) -> bool:
         self.exit_exception = exc_type
         return False

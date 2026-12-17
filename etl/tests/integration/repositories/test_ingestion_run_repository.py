@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta, timezone
 
 import psycopg
 import pytest
@@ -98,7 +98,7 @@ def test_update_metadata_should_persist_timezone_aware_timestamps_and_preserve_r
     source_updated_at = datetime(
         2025, 2, 3, 10, 5, tzinfo=timezone(timedelta(hours=2))
     )
-    retrieved_at = datetime(2025, 2, 4, 7, 8, tzinfo=timezone.utc)
+    retrieved_at = datetime(2025, 2, 4, 7, 8, tzinfo=UTC)
 
     # Act
     repository.update_metadata(
@@ -133,7 +133,7 @@ def test_update_metadata_should_accept_nullable_metadata_fields(
     # Arrange
     repository = IngestionRunRepository(writer_connection)
     run_id = _create_run(repository)
-    retrieved_at = datetime(2025, 2, 4, 7, 8, tzinfo=timezone.utc)
+    retrieved_at = datetime(2025, 2, 4, 7, 8, tzinfo=UTC)
 
     # Act
     repository.update_metadata(
@@ -160,8 +160,8 @@ def test_update_metadata_should_only_change_the_requested_run(
     repository = IngestionRunRepository(writer_connection)
     target_run_id = _create_run(repository, query_hash="c" * 64)
     other_run_id = _create_run(repository, query_hash="d" * 64)
-    updated_at = datetime(2025, 5, 1, tzinfo=timezone.utc)
-    retrieved_at = datetime(2025, 5, 2, tzinfo=timezone.utc)
+    updated_at = datetime(2025, 5, 1, tzinfo=UTC)
+    retrieved_at = datetime(2025, 5, 2, tzinfo=UTC)
 
     # Act
     repository.update_metadata(
@@ -206,18 +206,20 @@ def test_update_metadata_should_enforce_database_varchar_limits(
     # Arrange
     repository = IngestionRunRepository(writer_connection)
     run_id = _create_run(repository)
-    retrieved_at = datetime(2025, 5, 3, tzinfo=timezone.utc)
+    retrieved_at = datetime(2025, 5, 3, tzinfo=UTC)
 
     # Act and assert
-    with pytest.raises(psycopg.errors.StringDataRightTruncation):
-        with writer_connection.transaction():
-            repository.update_metadata(
-                run_id=run_id,
-                structure_version=structure_version,
-                checksum=checksum,
-                source_updated_at=None,
-                retrieved_at=retrieved_at,
-            )
+    with (
+        pytest.raises(psycopg.errors.StringDataRightTruncation),
+        writer_connection.transaction(),
+    ):
+        repository.update_metadata(
+            run_id=run_id,
+            structure_version=structure_version,
+            checksum=checksum,
+            source_updated_at=None,
+            retrieved_at=retrieved_at,
+        )
 
     # Assert
     run = _fetch_run(writer_connection, run_id)
@@ -241,8 +243,8 @@ def test_finish_run_should_update_only_the_requested_run_and_preserve_metadata(
     repository = IngestionRunRepository(writer_connection)
     target_run_id = _create_run(repository, query_hash="f" * 64)
     other_run_id = _create_run(repository, query_hash="0" * 64)
-    source_updated_at = datetime(2025, 6, 1, tzinfo=timezone.utc)
-    retrieved_at = datetime(2025, 6, 2, tzinfo=timezone.utc)
+    source_updated_at = datetime(2025, 6, 1, tzinfo=UTC)
+    retrieved_at = datetime(2025, 6, 2, tzinfo=UTC)
     repository.update_metadata(
         run_id=target_run_id,
         structure_version="2.2",
@@ -317,14 +319,13 @@ def test_finish_run_should_enforce_non_null_record_counters(
     run_id = _create_run(repository)
 
     # Act and assert
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            repository.finish_run(
-                run_id=run_id,
-                status="COMPLETED",
-                records_inserted=records_inserted,
-                records_updated=records_updated,
-            )
+    with pytest.raises(psycopg.errors.NotNullViolation), writer_connection.transaction():
+        repository.finish_run(
+            run_id=run_id,
+            status="COMPLETED",
+            records_inserted=records_inserted,
+            records_updated=records_updated,
+        )
 
     # Assert
     run = _fetch_run(writer_connection, run_id)
@@ -394,9 +395,11 @@ def test_create_run_should_enforce_database_varchar_limits(
     run_values[field] = value
 
     # Act and assert
-    with pytest.raises(psycopg.errors.StringDataRightTruncation):
-        with writer_connection.transaction():
-            repository.create_run(**run_values)
+    with (
+        pytest.raises(psycopg.errors.StringDataRightTruncation),
+        writer_connection.transaction(),
+    ):
+        repository.create_run(**run_values)
 
 
 @pytest.mark.parametrize("field", ["source", "dataset_code", "source_url", "query_hash", "status"])
@@ -416,9 +419,8 @@ def test_create_run_should_enforce_database_not_null_constraints(
     run_values[field] = None
 
     # Act and assert
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            repository.create_run(**run_values)
+    with pytest.raises(psycopg.errors.NotNullViolation), writer_connection.transaction():
+        repository.create_run(**run_values)
 
 
 def test_repository_should_work_with_the_etl_writer_permissions(

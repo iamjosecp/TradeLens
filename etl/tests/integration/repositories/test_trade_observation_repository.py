@@ -237,7 +237,7 @@ def test_save_batch_should_insert_multiple_observations_including_zero_and_null_
     # Arrange
     references = _create_reference_data(writer_connection)
     observations = [
-        _observation(references, period=date(2024, 1, 1), value=Decimal("0")),
+        _observation(references, period=date(2024, 1, 1), value=Decimal(0)),
         _observation(
             references,
             period=date(2024, 2, 1),
@@ -255,7 +255,7 @@ def test_save_batch_should_insert_multiple_observations_including_zero_and_null_
     assert _count_observations_for_run(writer_connection, references.run_id) == 2
     rows = [_fetch_observation(writer_connection, observation) for observation in observations]
     assert [row["period"] for row in rows] == [date(2024, 1, 1), date(2024, 2, 1)]
-    assert [row["value"] for row in rows] == [Decimal("0"), Decimal("42.125")]
+    assert [row["value"] for row in rows] == [Decimal(0), Decimal("42.125")]
     assert [row["flag"] for row in rows] == [None, "e"]
 
 
@@ -391,13 +391,13 @@ def test_save_batch_should_update_only_the_changed_observation(
 ) -> None:
     # Arrange
     references = _create_reference_data(writer_connection)
-    target = _observation(references, period=date(2024, 1, 1), value=Decimal("10"))
-    unchanged = _observation(references, period=date(2024, 2, 1), value=Decimal("20"))
+    target = _observation(references, period=date(2024, 1, 1), value=Decimal(10))
+    unchanged = _observation(references, period=date(2024, 2, 1), value=Decimal(20))
     repository = TradeObservationRepository(writer_connection)
     repository.save_batch(references.run_id, [target, unchanged])
     target_before = _fetch_observation(writer_connection, target)
     unchanged_before = _fetch_observation(writer_connection, unchanged)
-    updated_target = target.model_copy(update={"value": Decimal("11")})
+    updated_target = target.model_copy(update={"value": Decimal(11)})
 
     # Act
     counts = repository.save_batch(references.second_run_id, [updated_target])
@@ -412,7 +412,7 @@ def test_save_batch_should_update_only_the_changed_observation(
     assert unchanged_after is not None
     assert target_after["id"] == target_before["id"]
     assert target_after["run_id"] == references.second_run_id
-    assert target_after["value"] == Decimal("11")
+    assert target_after["value"] == Decimal(11)
     assert unchanged_after == unchanged_before
 
 
@@ -423,17 +423,17 @@ def test_save_batch_should_process_new_unchanged_and_modified_rows_with_exact_co
 ) -> None:
     # Arrange
     references = _create_reference_data(writer_connection)
-    unchanged = _observation(references, period=date(2024, 1, 1), value=Decimal("10"))
+    unchanged = _observation(references, period=date(2024, 1, 1), value=Decimal(10))
     modified = _observation(
         references,
         period=date(2024, 2, 1),
-        value=Decimal("20"),
+        value=Decimal(20),
         flag="p",
     )
     new_observation = _observation(
         references,
         period=date(2024, 3, 1),
-        value=Decimal("30"),
+        value=Decimal(30),
         flag=None,
     )
     repository = TradeObservationRepository(writer_connection)
@@ -521,13 +521,15 @@ def test_postgresql_unique_constraint_should_reject_a_duplicate_key(
     repository.save_batch(references.run_id, [observation])
 
     # Act and assert
-    with pytest.raises(psycopg.errors.UniqueViolation) as error:
-        with writer_connection.transaction():
-            _insert_observation_directly(
-                writer_connection,
-                references.second_run_id,
-                observation,
-            )
+    with (
+        pytest.raises(psycopg.errors.UniqueViolation) as error,
+        writer_connection.transaction(),
+    ):
+        _insert_observation_directly(
+            writer_connection,
+            references.second_run_id,
+            observation,
+        )
 
     assert error.value.diag.constraint_name == "uk_trade_observation"
     assert _fetch_observation(writer_connection, observation) is not None
@@ -547,15 +549,14 @@ def test_save_batch_should_enforce_foreign_keys(
     repository = TradeObservationRepository(writer_connection)
 
     # Act and assert
-    with pytest.raises(psycopg.errors.ForeignKeyViolation):
-        with writer_connection.transaction():
-            if missing_reference == "run_id":
-                repository.save_batch(10**18, [observation])
-            else:
-                invalid_observation = observation.model_copy(
-                    update={missing_reference: _unique_code("X")}
-                )
-                repository.save_batch(references.run_id, [invalid_observation])
+    with pytest.raises(psycopg.errors.ForeignKeyViolation), writer_connection.transaction():
+        if missing_reference == "run_id":
+            repository.save_batch(10**18, [observation])
+        else:
+            invalid_observation = observation.model_copy(
+                update={missing_reference: _unique_code("X")}
+            )
+            repository.save_batch(references.run_id, [invalid_observation])
 
 
 @pytest.mark.parametrize(
@@ -591,9 +592,8 @@ def test_database_should_enforce_not_null_observation_columns(
         invalid_observation = TradeObservation.model_construct(**invalid_values)
 
     # Act and assert
-    with pytest.raises(psycopg.errors.NotNullViolation):
-        with writer_connection.transaction():
-            repository.save_batch(run_id, [invalid_observation])
+    with pytest.raises(psycopg.errors.NotNullViolation), writer_connection.transaction():
+        repository.save_batch(run_id, [invalid_observation])
 
 
 def test_save_batch_should_not_commit_until_the_caller_commits(
@@ -670,8 +670,8 @@ def test_failed_batch_should_preserve_prior_rows_and_rollback_new_rows(
 ) -> None:
     # Arrange
     references = _create_reference_data(writer_connection)
-    existing = _observation(references, period=date(2024, 1, 1), value=Decimal("12"))
-    new_observation = _observation(references, period=date(2024, 2, 1), value=Decimal("24"))
+    existing = _observation(references, period=date(2024, 1, 1), value=Decimal(12))
+    new_observation = _observation(references, period=date(2024, 2, 1), value=Decimal(24))
     invalid_observation = existing.model_copy(
         update={"reporter_id": _unique_code("X"), "period": date(2024, 3, 1)}
     )
@@ -679,17 +679,16 @@ def test_failed_batch_should_preserve_prior_rows_and_rollback_new_rows(
     repository.save_batch(references.run_id, [existing])
 
     # Act and assert
-    with pytest.raises(psycopg.errors.ForeignKeyViolation):
-        with writer_connection.transaction():
-            repository.save_batch(
-                references.second_run_id,
-                [new_observation, invalid_observation],
-            )
+    with pytest.raises(psycopg.errors.ForeignKeyViolation), writer_connection.transaction():
+        repository.save_batch(
+            references.second_run_id,
+            [new_observation, invalid_observation],
+        )
 
     # Assert
     existing_row = _fetch_observation(writer_connection, existing)
     assert existing_row is not None
-    assert existing_row["value"] == Decimal("12")
+    assert existing_row["value"] == Decimal(12)
     assert existing_row["run_id"] == references.run_id
     assert _fetch_observation(writer_connection, new_observation) is None
 
@@ -714,7 +713,7 @@ def test_repository_should_work_with_the_etl_writer_permissions(
 
     # Act
     inserted_counts = repository.save_batch(references.run_id, [observation])
-    updated_observation = observation.model_copy(update={"value": Decimal("124")})
+    updated_observation = observation.model_copy(update={"value": Decimal(124)})
     updated_counts = repository.save_batch(references.second_run_id, [updated_observation])
 
     # Assert

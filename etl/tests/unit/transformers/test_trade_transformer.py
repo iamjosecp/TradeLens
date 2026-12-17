@@ -58,7 +58,7 @@ def test_transform_should_decode_monthly_sparse_object_values_and_dimensions(
             flow="2",
             indicator="VALUE_IN_EUROS",
             period=date(2024, 1, 1),
-            value=Decimal("0"),
+            value=Decimal(0),
             flag=None,
         ),
         TradeObservation(
@@ -140,7 +140,7 @@ def test_transform_should_skip_null_values_but_keep_zero(
     assert rejected == []
     assert len(observations) == 4
     assert all(observation.value is not None for observation in observations)
-    assert observations[1].value == Decimal("0")
+    assert observations[1].value == Decimal(0)
 
 
 def test_transform_should_set_flag_to_none_when_status_is_absent(
