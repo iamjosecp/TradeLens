@@ -24,6 +24,9 @@ jobs:
         with:
           python-version: "3.13"
 
+      - name: Verify Docker is available for PostgreSQL integration tests
+        run: docker info
+
       - name: Install ETL project and development dependencies
         run: python -m pip install -e ".[dev]"
 
