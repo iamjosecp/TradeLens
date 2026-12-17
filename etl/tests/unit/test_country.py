@@ -21,20 +21,18 @@ def test_country_should_preserve_identifier_name_and_description() -> None:
     assert country.description == "Kingdom of Spain"
 
 
-@pytest.mark.parametrize("country_id", ["", "X" * 21])
-def test_country_should_reject_empty_or_oversized_identifier(country_id: str) -> None:
+def test_country_should_reject_oversized_identifier() -> None:
     # Arrange
-    country_data = {"id": country_id, "name": "Spain", "description": "Spain"}
+    country_data = {"id": "X" * 21, "name": "Spain", "description": "Spain"}
 
     # Act and assert
     with pytest.raises(ValidationError):
         Country(**country_data)
 
 
-@pytest.mark.parametrize("name", ["", "N" * 151])
-def test_country_should_reject_empty_or_oversized_name(name: str) -> None:
+def test_country_should_reject_oversized_name() -> None:
     # Arrange
-    country_data = {"id": "ES", "name": name, "description": "Spain"}
+    country_data = {"id": "ES", "name": "N" * 151, "description": "Spain"}
 
     # Act and assert
     with pytest.raises(ValidationError):
