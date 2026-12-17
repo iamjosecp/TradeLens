@@ -23,6 +23,8 @@ jobs:
         uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+          cache: pip
+          cache-dependency-path: etl/pyproject.toml
 
       - name: Verify Docker is available for PostgreSQL integration tests
         run: docker info
@@ -30,5 +32,23 @@ jobs:
       - name: Install ETL project and development dependencies
         run: python -m pip install -e ".[dev]"
 
+      - name: Check ETL code with Ruff
+        run: ruff check .
+
       - name: Run ETL tests with coverage
-        run: python -m pytest --cov=tradelens_etl --cov-report=term-missing --cov-report=xml
+        run: >-
+          python -m pytest --cov=tradelens_etl --cov-fail-under=80
+          --cov-report=term-missing
+          --cov-report=xml:coverage.xml
+          --cov-report=html:htmlcov
+
+      - name: Upload ETL coverage reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: etl-coverage-report
+          path: |
+            etl/coverage.xml
+            etl/htmlcov/
+          retention-days: 14
+          if-no-files-found: warn

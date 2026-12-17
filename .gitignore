@@ -37,6 +37,7 @@ dist/
 .pytest_cache/
 .coverage
 .coverage.*
+coverage.xml
 htmlcov/
 
 # Python linting
