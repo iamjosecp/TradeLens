@@ -1,0 +1,70 @@
+{
+  "class": "dataset",
+  "version": "2.0",
+  "id": [
+    "freq",
+    "reporter",
+    "partner",
+    "product",
+    "flow",
+    "indicators",
+    "time"
+  ],
+  "size": [1, 1, 2, 1, 2, 1, 2],
+  "dimension": {
+    "freq": {
+      "category": {
+        "index": {"M": 0},
+        "label": {"M": "Monthly"}
+      }
+    },
+    "reporter": {
+      "category": {
+        "index": {"ES": 0},
+        "label": {"ES": "Spain"}
+      }
+    },
+    "partner": {
+      "category": {
+        "index": {"FR": 0, "US": 1},
+        "label": {"FR": "France", "US": "United States"}
+      }
+    },
+    "product": {
+      "category": {
+        "index": {"090111": 0},
+        "label": {"090111": "Coffee"}
+      }
+    },
+    "flow": {
+      "category": {
+        "index": {"1": 0, "2": 1},
+        "label": {"1": "Imports", "2": "Exports"}
+      }
+    },
+    "indicators": {
+      "category": {
+        "index": {"VALUE_IN_EUROS": 0},
+        "label": {"VALUE_IN_EUROS": "Value in euros"}
+      }
+    },
+    "time": {
+      "category": {
+        "index": {"2024-01": 0, "2024-02": 1},
+        "label": {"2024-01": "January 2024", "2024-02": "February 2024"}
+      }
+    }
+  },
+  "value": {
+    "0": 123456789012345678.123456789012345678,
+    "1": null,
+    "2": 0,
+    "4": 42.125,
+    "7": 99.0
+  },
+  "status": {
+    "0": "p",
+    "4": "e",
+    "7": "q"
+  }
+}

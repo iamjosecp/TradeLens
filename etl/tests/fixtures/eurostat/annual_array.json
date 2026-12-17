@@ -1,0 +1,60 @@
+{
+  "class": "dataset",
+  "version": "2.0",
+  "id": [
+    "freq",
+    "reporter",
+    "partner",
+    "product",
+    "flow",
+    "indicators",
+    "time_period"
+  ],
+  "size": [1, 1, 1, 1, 1, 1, 1],
+  "dimension": {
+    "freq": {
+      "category": {
+        "index": {"A": 0},
+        "label": {"A": "Annual"}
+      }
+    },
+    "reporter": {
+      "category": {
+        "index": {"DE": 0},
+        "label": {"DE": "Germany"}
+      }
+    },
+    "partner": {
+      "category": {
+        "index": {"CN": 0},
+        "label": {"CN": "China"}
+      }
+    },
+    "product": {
+      "category": {
+        "index": {"09011100": 0},
+        "label": {"09011100": "Coffee"}
+      }
+    },
+    "flow": {
+      "category": {
+        "index": {"2": 0},
+        "label": {"2": "Exports"}
+      }
+    },
+    "indicators": {
+      "category": {
+        "index": {"VALUE_IN_EUROS": 0},
+        "label": {"VALUE_IN_EUROS": "Value in euros"}
+      }
+    },
+    "time_period": {
+      "category": {
+        "index": {"2023": 0},
+        "label": {"2023": "2023"}
+      }
+    }
+  },
+  "value": [9876543210.123456789],
+  "status": ["e"]
+}

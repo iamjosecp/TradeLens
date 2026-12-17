@@ -3,7 +3,7 @@
 *.iml
 .vscode/
 
-# Build
+# Java Build
 target/
 out/
 
@@ -18,3 +18,27 @@ out/
 # Operating system
 .DS_Store
 Thumbs.db
+
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+
+# Python build
+build/
+dist/
+*.egg-info/
+
+# Python testing and coverage
+.pytest_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Python linting
+.ruff_cache/
