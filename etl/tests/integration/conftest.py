@@ -4,9 +4,9 @@ from pathlib import Path
 import psycopg
 import pytest
 from psycopg import sql
+from testcontainers.community.postgres import PostgresContainer
 from testcontainers.core.container import DockerContainer
 from testcontainers.core.network import Network
-from testcontainers.community.postgres import PostgresContainer
 
 from tradelens_etl.config import Settings
 from tradelens_etl.database.connection import get_connection
@@ -85,7 +85,7 @@ def _apply_flyway_migrations(network: Network) -> None:
 
 
 @pytest.fixture(scope="session")
-def writer_settings() -> Generator[Settings, None, None]:
+def writer_settings() -> Generator[Settings]:
     with Network() as network:
         postgres = (
             PostgresContainer(
@@ -117,7 +117,7 @@ def writer_settings() -> Generator[Settings, None, None]:
 
 
 @pytest.fixture
-def writer_connection(writer_settings: Settings) -> Generator[psycopg.Connection, None, None]:
+def writer_connection(writer_settings: Settings) -> Generator[psycopg.Connection]:
     connection = get_connection(writer_settings)
     try:
         yield connection
