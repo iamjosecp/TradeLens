@@ -9,7 +9,7 @@ import pytest
 from tradelens_etl.models.trade_observation import TradeObservation
 from tradelens_etl.transformers.trade_transformer import TradeTransformer
 
-FIXTURE_DIR = Path(__file__).resolve().parents[1] / "fixtures" / "eurostat"
+FIXTURE_DIR = Path(__file__).resolve().parents[2] / "fixtures" / "eurostat"
 DATASET_CODE = "DS-045409"
 
 

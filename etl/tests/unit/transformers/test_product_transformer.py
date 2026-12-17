@@ -8,7 +8,7 @@ from pydantic import ValidationError
 from tradelens_etl.models.product import Product
 from tradelens_etl.transformers.product_transformer import ProductTransformer
 
-EUROSTAT_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "eurostat" / "monthly_sparse_object.json"
+EUROSTAT_FIXTURE = Path(__file__).resolve().parents[2] / "fixtures" / "eurostat" / "monthly_sparse_object.json"
 
 
 def load_eurostat_fixture() -> dict[str, Any]:

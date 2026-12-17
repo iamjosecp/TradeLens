@@ -16,7 +16,7 @@ from tradelens_etl.extractors.eurostat_extractor import (
 )
 
 MONTHLY_FIXTURE = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[2]
     / "fixtures"
     / "eurostat"
     / "monthly_sparse_object.json"
