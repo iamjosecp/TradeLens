@@ -11,8 +11,14 @@ export class IngestionRunService {
   private readonly http = inject(HttpClient);
   private readonly url = `${API_BASE_URL}/v1/ingestions`;
 
-  getAll(page = 0, size = 20): Observable<PageResponse<IngestionRun>> {
-    const params = new HttpParams().set('page', page).set('size', size);
+  getAll(page?: number, size?: number): Observable<PageResponse<IngestionRun>> {
+    let params = new HttpParams();
+    if (page !== undefined) {
+      params = params.set('page', page);
+    }
+    if (size !== undefined) {
+      params = params.set('size', size);
+    }
 
     return this.http.get<PageResponse<IngestionRun>>(this.url, { params });
   }
