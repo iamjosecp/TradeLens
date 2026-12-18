@@ -25,6 +25,6 @@ export class CountryService {
     }
 
     getById(id: string): Observable<Country> {
-        return this.http.get<Country>(`${this.url}/${id}`);
+        return this.http.get<Country>(`${this.url}/${encodeURIComponent(id)}`);
     }
 }
