@@ -37,8 +37,9 @@ export class TradeTrendChart {
       ? trendPointsForSeries(response.content, this.seriesKey())
       : [];
   });
-  protected readonly chartOptions = computed(() =>
-    tradeTrendOptions(
+  protected readonly chartOptions = computed(() => {
+    this.themeService.theme();
+    return tradeTrendOptions(
       this.rows(),
       this.seriesLabel(),
       this.frequency(),
@@ -47,8 +48,8 @@ export class TradeTrendChart {
       this.token('--tl-text', '#14213a'),
       this.token('--tl-border', '#dfe5ef'),
       this.token('--tl-muted', '#617088'),
-    ),
-  );
+    );
+  });
 
   protected readonly seriesRows = computed(() => (this.response() ? this.response()!.content : []));
 

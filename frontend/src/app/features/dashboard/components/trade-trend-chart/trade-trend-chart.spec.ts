@@ -1,11 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { By } from '@angular/platform-browser';
 import { TranslocoTestingModule } from '@jsverse/transloco';
 import type { EChartsCoreOption } from 'echarts/core';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
+import { ThemeService } from '../../../../core/services/theme.service';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 import { aggregateSeriesFor } from '../../models/aggregate-series';
 import { EChartsCanvas } from '../echarts-canvas/echarts-canvas';
@@ -88,6 +90,7 @@ describe('TradeTrendChart', () => {
 
   afterEach(() => {
     fixture.destroy();
+    vi.restoreAllMocks();
     document.documentElement.removeAttribute('lang');
   });
 
@@ -117,5 +120,30 @@ describe('TradeTrendChart', () => {
     expect(fixture.nativeElement.textContent).toContain('Trade over time');
     expect(fixture.nativeElement.querySelector('app-trade-series-picker')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('app-echarts-canvas')).not.toBeNull();
+  });
+
+  it('rebuilds the chart with the current design token when the theme changes', () => {
+    vi.spyOn(window, 'getComputedStyle').mockImplementation(
+      () =>
+        ({
+          getPropertyValue: (name: string) => {
+            if (name === '--tl-primary') {
+              return document.documentElement.getAttribute('data-theme') === 'dark'
+                ? '#64d8cf'
+                : '#00696d';
+            }
+            return '#14213a';
+          },
+        }) as CSSStyleDeclaration,
+    );
+    fixture.componentRef.setInput('response', { content: aggregates, truncated: false, limit: 500 });
+    fixture.detectChanges();
+    const canvas = fixture.debugElement.query(By.directive(EChartsCanvasStub))
+      .componentInstance as EChartsCanvasStub;
+    expect((canvas.options['color'] as readonly string[])[0]).toBe('#00696d');
+
+    TestBed.inject(ThemeService).setTheme('dark');
+    fixture.detectChanges();
+    expect((canvas.options['color'] as readonly string[])[0]).toBe('#64d8cf');
   });
 });
