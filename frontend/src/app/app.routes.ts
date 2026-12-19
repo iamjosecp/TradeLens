@@ -10,7 +10,12 @@ export const routes: Routes = [
     children: APPLICATION_PAGES.map((page) => ({
       path: page.path,
       ...(page.path === '' ? { pathMatch: 'full' as const } : {}),
-      component: PagePlaceholder,
+      ...(page.path === ''
+        ? {
+            loadComponent: () =>
+              import('./features/home/pages/home-page/home-page').then(({ HomePage }) => HomePage),
+          }
+        : { component: PagePlaceholder }),
       data: {
         titleKey: page.titleKey,
         sections: page.contextualNavigation?.items ?? [],
