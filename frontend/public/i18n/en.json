@@ -239,6 +239,12 @@
       "placeholder": "Search by name, HS/CN code, or description",
       "resultsLabel": "Matching products",
       "noResults": "No products match your search."
+    },
+    "catalog": {
+      "title": "Product catalog",
+      "loading": "Loading products…",
+      "loadError": "Product information could not be loaded.",
+      "empty": "No products are available."
     }
   },
   "trade": {

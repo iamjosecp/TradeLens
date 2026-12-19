@@ -239,6 +239,12 @@
       "placeholder": "Buscar por nombre, código SA/NC o descripción",
       "resultsLabel": "Productos coincidentes",
       "noResults": "No hay productos que coincidan con la búsqueda."
+    },
+    "catalog": {
+      "title": "Catálogo de productos",
+      "loading": "Cargando productos…",
+      "loadError": "No se pudo cargar la información de productos.",
+      "empty": "No hay productos disponibles."
     }
   },
   "trade": {
