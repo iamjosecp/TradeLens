@@ -77,7 +77,45 @@ describe('ProductExplorerFacade', () => {
 
   it('does not request aggregates before selecting a product', () => {
     expect(facade.loadTradeAggregates('PARTNER')).toBe(false);
+    expect(facade.loadTradeAnalysis()).toBe(false);
     http.expectNone(aggregatesUrl);
+  });
+
+  it('loads bounded chart and map aggregates while preserving the product code', () => {
+    facade.selectProduct('090111');
+    http.expectOne(`${productsUrl}/090111`).flush(coffee);
+    expect(facade.loadTradeAnalysis({ frequency: 'A', from: '2025-01-01' }, 250)).toBe(true);
+    const requests = http.match((candidate) => candidate.method === 'GET' && candidate.url === aggregatesUrl);
+    expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+    ]);
+    for (const request of requests) {
+      expect(request.request.params.get('productId')).toBe('090111');
+      expect(request.request.params.get('frequency')).toBe('A');
+      expect(request.request.params.get('from')).toBe('2025-01-01');
+      expect(request.request.params.get('limit')).toBe('250');
+      request.flush({ content: [], truncated: false, limit: 250 });
+    }
+    expect(facade.tradeAnalysis()).toEqual({
+      periods: { content: [], truncated: false, limit: 250 },
+      partners: { content: [], truncated: false, limit: 250 },
+      products: { content: [], truncated: false, limit: 250 },
+      relationships: { content: [], truncated: false, limit: 250 },
+    });
+  });
+
+  it('cancels stale product analysis when another filter is requested', () => {
+    facade.selectProduct('090111');
+    http.expectOne(`${productsUrl}/090111`).flush(coffee);
+    facade.loadTradeAnalysis({ from: '2024-01-01' });
+    const obsolete = http.match((candidate) => candidate.url === aggregatesUrl);
+    facade.loadTradeAnalysis({ from: '2025-01-01' });
+    expect(obsolete).toHaveLength(4);
+    expect(obsolete.every((request) => request.cancelled)).toBe(true);
+    const latest = http.match((candidate) => candidate.url === aggregatesUrl);
+    expect(latest).toHaveLength(4);
+    expect(latest.every((request) => request.request.params.get('from') === '2025-01-01')).toBe(true);
+    for (const request of latest) request.flush({ content: [], truncated: false, limit: 500 });
   });
 
   it('keeps at most two unique codes for comparison', () => {

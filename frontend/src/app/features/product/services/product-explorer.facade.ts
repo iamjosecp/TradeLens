@@ -2,6 +2,7 @@ import { Service, computed, inject, signal } from '@angular/core';
 import { catchError, forkJoin, map, of, switchMap, tap, Subject } from 'rxjs';
 
 import type { TradeAggregateResponse, TradeAggregationDimension } from '../../trade/models/trade-aggregate';
+import type { TradeAggregateSet } from '../../trade/models/trade-aggregate-set';
 import type { TradeObservationFilter } from '../../trade/models/trade-observation-filter';
 import { TradeObservationService } from '../../trade/services/trade-observation.service';
 import type { Product } from '../models/product';
@@ -23,6 +24,12 @@ interface ProductComparisonQuery {
   readonly limit: number;
 }
 
+interface ProductAnalysisQuery {
+  readonly productId: string;
+  readonly filters: TradeObservationFilter;
+  readonly limit: number;
+}
+
 export interface ProductComparisonAggregates {
   readonly productIds: readonly [string, string];
   readonly responses: readonly [TradeAggregateResponse, TradeAggregateResponse];
@@ -36,12 +43,14 @@ export class ProductExplorerFacade {
   private readonly selectedProductQueries = new Subject<string | null>();
   private readonly aggregateQueries = new Subject<ProductAggregateQuery>();
   private readonly comparisonQueries = new Subject<ProductComparisonQuery | null>();
+  private readonly analysisQueries = new Subject<ProductAnalysisQuery | null>();
 
   readonly products = signal<Product[]>([]);
   readonly selectedProductId = signal<string | null>(null);
   readonly selectedProduct = signal<Product | null>(null);
   readonly comparisonProductIds = signal<string[]>([]);
   readonly tradeAggregates = signal<TradeAggregateResponse | null>(null);
+  readonly tradeAnalysis = signal<TradeAggregateSet | null>(null);
   readonly comparisonAggregates = signal<ProductComparisonAggregates | null>(null);
 
   readonly productsLoading = signal(false);
@@ -87,6 +96,8 @@ export class ProductExplorerFacade {
           this.productError.set(null);
           this.selectedProduct.set(null);
           this.tradeAggregates.set(null);
+          this.tradeAnalysis.set(null);
+          this.analysisQueries.next(null);
           this.aggregatesError.set(null);
         }),
         switchMap((id) =>
@@ -126,6 +137,38 @@ export class ProductExplorerFacade {
         if (result.kind === 'success') {
           this.tradeAggregates.set(result.value);
         } else {
+          this.aggregatesError.set(result.error);
+        }
+      });
+
+    this.analysisQueries
+      .pipe(
+        tap((query) => {
+          this.aggregatesLoading.set(query !== null);
+          this.aggregatesError.set(null);
+          this.tradeAnalysis.set(null);
+          this.tradeAggregates.set(null);
+        }),
+        switchMap((query) =>
+          query === null
+            ? of({ kind: 'cleared' as const })
+            : forkJoin({
+                periods: this.productAggregate(query.productId, query.filters, 'PERIOD', query.limit),
+                partners: this.productAggregate(query.productId, query.filters, 'PARTNER', query.limit),
+                products: this.productAggregate(query.productId, query.filters, 'PRODUCT', query.limit),
+                relationships: this.productAggregate(query.productId, query.filters, 'RELATIONSHIP', query.limit),
+              }).pipe(
+                map((value): Result<TradeAggregateSet> => ({ kind: 'success', value })),
+                catchError((error: unknown) => of({ kind: 'error', error } as const)),
+              ),
+        ),
+      )
+      .subscribe((result) => {
+        this.aggregatesLoading.set(false);
+        if (result.kind === 'success') {
+          this.tradeAnalysis.set(result.value);
+          this.tradeAggregates.set(result.value.partners);
+        } else if (result.kind === 'error') {
           this.aggregatesError.set(result.error);
         }
       });
@@ -187,6 +230,13 @@ export class ProductExplorerFacade {
     return true;
   }
 
+  loadTradeAnalysis(filters: TradeObservationFilter = {}, limit = 500): boolean {
+    const productId = this.selectedProductId();
+    if (productId === null) return false;
+    this.analysisQueries.next({ productId, filters: { ...filters }, limit });
+    return true;
+  }
+
   loadComparisonAggregates(
     dimension: TradeAggregationDimension,
     filters: TradeObservationFilter = {},
@@ -211,4 +261,5 @@ export class ProductExplorerFacade {
   ) {
     return this.tradeService.getAggregates({ ...filters, productId }, dimension, limit);
   }
+
 }

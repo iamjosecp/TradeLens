@@ -89,11 +89,11 @@ export class ProductPage {
 
   loadTradeAnalysis(filters: TradeObservationFilter): void {
     this.comparisonDateFilters.set(filters);
-    this.facade.loadTradeAggregates('PARTNER', filters);
+    this.facade.loadTradeAnalysis(filters);
   }
 
   retryTradeAnalysis(): void {
-    this.facade.loadTradeAggregates('PARTNER', this.comparisonDateFilters());
+    this.facade.loadTradeAnalysis(this.comparisonDateFilters());
   }
 
   setComparisonProduct(index: 0 | 1, product: Product | null): void {

@@ -104,7 +104,7 @@ describe('ProductPage', () => {
     harness.fixture.destroy();
   });
 
-  it('loads partner aggregates with the selected product and date range', async () => {
+  it('loads chart and map aggregates with the selected product and date range', async () => {
     const harness = await RouterTestingHarness.create('/products?product=090111');
     http.expectOne(productsUrl).flush(products);
     http.expectOne(countriesUrl).flush(countries);
@@ -128,12 +128,17 @@ describe('ProductPage', () => {
       ) as HTMLButtonElement
     ).click();
 
-    const request = http.expectOne((candidate) => candidate.url === aggregatesUrl);
-    expect(request.request.params.get('productId')).toBe('090111');
-    expect(request.request.params.get('from')).toBe('2024-01-01');
-    expect(request.request.params.get('to')).toBe('2024-12-31');
-    expect(request.request.params.get('groupBy')).toBe('PARTNER');
-    request.flush({ content: [], truncated: false, limit: 100 });
+    const requests = http.match((candidate) => candidate.url === aggregatesUrl);
+    expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+    ]);
+    for (const request of requests) {
+      expect(request.request.params.get('productId')).toBe('090111');
+      expect(request.request.params.get('from')).toBe('2024-01-01');
+      expect(request.request.params.get('to')).toBe('2024-12-31');
+      expect(request.request.params.get('limit')).toBe('500');
+      request.flush({ content: [], truncated: false, limit: 500 });
+    }
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain(
       'No grouped trade observations are available',

@@ -51,8 +51,9 @@
 
     @if (facade.selectedProduct()) {
       <app-product-trade-analysis
-        [aggregates]="facade.tradeAggregates()"
+        [analysis]="facade.tradeAnalysis()"
         [countries]="countries()"
+        [products]="facade.products()"
         [loading]="facade.aggregatesLoading()"
         [hasError]="facade.aggregatesError() !== null"
         (load)="loadTradeAnalysis($event)"

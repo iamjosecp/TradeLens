@@ -48,8 +48,9 @@
   </div>
 
   <app-country-trade-analysis
-    [aggregates]="aggregates()"
+    [analysis]="analysis()"
     [countries]="countries()"
+    [products]="products()"
     [loading]="loading()"
     [hasError]="hasError()"
     (retry)="retryAnalysis()"

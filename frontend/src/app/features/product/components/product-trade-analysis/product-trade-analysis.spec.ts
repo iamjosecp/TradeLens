@@ -3,12 +3,17 @@ import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
-import type { TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
+import type { TradeAggregateSet } from '../../../trade/models/trade-aggregate-set';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import { ProductTradeAnalysis } from './product-trade-analysis';
 
 describe('ProductTradeAnalysis', () => {
-  const aggregates: TradeAggregateResponse = { content: [], truncated: false, limit: 100 };
+  const analysis: TradeAggregateSet = {
+    periods: { content: [], truncated: false, limit: 500 },
+    partners: { content: [], truncated: false, limit: 500 },
+    products: { content: [], truncated: false, limit: 500 },
+    relationships: { content: [], truncated: false, limit: 500 },
+  };
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -30,7 +35,7 @@ describe('ProductTradeAnalysis', () => {
 
   it('submits only the chosen date filters', () => {
     const fixture = TestBed.createComponent(ProductTradeAnalysis);
-    fixture.componentRef.setInput('aggregates', aggregates);
+    fixture.componentRef.setInput('analysis', analysis);
     fixture.detectChanges();
     const filters: TradeObservationFilter[] = [];
     fixture.componentInstance.load.subscribe((value) => filters.push(value));
@@ -62,9 +67,9 @@ describe('ProductTradeAnalysis', () => {
     fixture.destroy();
   });
 
-  it('shows the shared aggregate table empty state', () => {
+  it('shows the shared visualization empty state', () => {
     const fixture = TestBed.createComponent(ProductTradeAnalysis);
-    fixture.componentRef.setInput('aggregates', aggregates);
+    fixture.componentRef.setInput('analysis', analysis);
     fixture.detectChanges();
     expect(fixture.nativeElement.textContent).toContain('No grouped trade observations are available');
     fixture.destroy();

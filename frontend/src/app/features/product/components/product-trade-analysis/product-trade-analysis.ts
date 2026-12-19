@@ -2,8 +2,9 @@ import { ChangeDetectionStrategy, Component, computed, input, output, signal } f
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import type { Country } from '../../../country/models/country';
+import type { Product } from '../../models/product';
 import { CountryTradeAnalysis } from '../../../country/components/country-trade-analysis/country-trade-analysis';
-import type { TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
+import type { TradeAggregateSet } from '../../../trade/models/trade-aggregate-set';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 
 @Component({
@@ -14,8 +15,9 @@ import type { TradeObservationFilter } from '../../../trade/models/trade-observa
   host: { class: 'block' },
 })
 export class ProductTradeAnalysis {
-  readonly aggregates = input<TradeAggregateResponse | null>(null);
+  readonly analysis = input<TradeAggregateSet | null>(null);
   readonly countries = input<readonly Country[]>([]);
+  readonly products = input<readonly Product[]>([]);
   readonly loading = input(false);
   readonly hasError = input(false);
   readonly load = output<TradeObservationFilter>();
