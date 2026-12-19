@@ -245,6 +245,11 @@
       "loading": "Loading products…",
       "loadError": "Product information could not be loaded.",
       "empty": "No products are available."
+    },
+    "profile": {
+      "title": "Product profile",
+      "code": "HS/CN code",
+      "empty": "Select a product from the catalog."
     }
   },
   "trade": {

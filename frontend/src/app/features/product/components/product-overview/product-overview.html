@@ -1,0 +1,30 @@
+@if (product(); as selectedProduct) {
+  <article aria-labelledby="product-overview-title" class="min-w-0">
+    <header class="grid gap-4 border-b border-tl-border pb-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div class="min-w-0">
+        <p class="mb-2 mt-0 text-label font-semibold text-tl-muted">
+          {{ 'products.profile.title' | transloco }}
+        </p>
+        <h1 id="product-overview-title" class="m-0 break-words text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+          {{ selectedProduct.name }}
+        </h1>
+        <p class="mb-0 mt-3 max-w-[68ch] text-sm leading-6 text-tl-muted">
+          {{ selectedProduct.description }}
+        </p>
+      </div>
+      <div class="flex items-center gap-2 border-t border-tl-border pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
+        <span class="text-meta text-tl-muted">{{ 'products.profile.code' | transloco }}</span>
+        <code class="font-mono text-sm font-medium text-tl-text">{{ selectedProduct.id }}</code>
+      </div>
+    </header>
+  </article>
+} @else {
+  <section class="border-y border-tl-border py-8" aria-labelledby="product-profile-empty-title">
+    <h2 id="product-profile-empty-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'products.profile.title' | transloco }}
+    </h2>
+    <p class="mb-0 mt-2 text-sm leading-6 text-tl-muted">
+      {{ 'products.profile.empty' | transloco }}
+    </p>
+  </section>
+}

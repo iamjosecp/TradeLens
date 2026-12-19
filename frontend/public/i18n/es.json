@@ -245,6 +245,11 @@
       "loading": "Cargando productos…",
       "loadError": "No se pudo cargar la información de productos.",
       "empty": "No hay productos disponibles."
+    },
+    "profile": {
+      "title": "Perfil del producto",
+      "code": "Código SA/NC",
+      "empty": "Selecciona un producto del catálogo."
     }
   },
   "trade": {
