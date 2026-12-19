@@ -1,0 +1,59 @@
+@if (metadata().totalElements > 0) {
+  <nav
+    class="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-y border-tl-border py-3"
+    [attr.aria-label]="'trade.pagination.navigation' | transloco"
+  >
+    <p class="m-0 text-sm tabular-nums text-tl-muted" aria-live="polite">
+      {{
+        'trade.pagination.showing'
+          | transloco
+            : {
+                from: formattedCount(firstItem()),
+                to: formattedCount(lastItem()),
+                total: formattedCount(metadata().totalElements),
+              }
+      }}
+    </p>
+
+    <div class="flex flex-wrap items-center gap-3">
+      <label class="inline-flex items-center gap-2 text-sm text-tl-muted" for="trade-page-size">
+        {{ 'trade.pagination.pageSize' | transloco }}
+        <select
+          id="trade-page-size"
+          class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-tl-text"
+          [value]="metadata().size"
+          [disabled]="loading()"
+          (change)="changePageSize($event)"
+        >
+          @for (size of pageSizeOptions(); track size) {
+            <option [value]="size" [selected]="size === metadata().size">{{ size }}</option>
+          }
+        </select>
+      </label>
+
+      <span class="text-sm tabular-nums text-tl-text">
+        {{ 'common.page' | transloco }} {{ formattedCount(metadata().number + 1) }}
+        {{ 'common.of' | transloco }} {{ formattedCount(metadata().totalPages) }}
+      </span>
+
+      <div class="flex items-center gap-2">
+        <button
+          class="min-h-10 border-b border-tl-border-strong px-2 text-sm text-tl-text hover:border-tl-primary hover:text-tl-primary disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="!canGoPrevious()"
+          (click)="goPrevious()"
+        >
+          {{ 'trade.pagination.previous' | transloco }}
+        </button>
+        <button
+          class="min-h-10 border-b border-tl-border-strong px-2 text-sm text-tl-text hover:border-tl-primary hover:text-tl-primary disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="!canGoNext()"
+          (click)="goNext()"
+        >
+          {{ 'trade.pagination.next' | transloco }}
+        </button>
+      </div>
+    </div>
+  </nav>
+}

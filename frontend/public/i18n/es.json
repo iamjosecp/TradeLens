@@ -348,6 +348,13 @@
         "value": "Valor",
         "flag": "Marca estadística"
       }
+    },
+    "pagination": {
+      "navigation": "Páginas de observaciones comerciales",
+      "showing": "Mostrando {{from}}–{{to}} de {{total}} observaciones",
+      "pageSize": "Filas por página",
+      "previous": "Anterior",
+      "next": "Siguiente"
     }
   },
   "filters": {

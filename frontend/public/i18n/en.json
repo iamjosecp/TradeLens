@@ -348,6 +348,13 @@
         "value": "Value",
         "flag": "Statistical flag"
       }
+    },
+    "pagination": {
+      "navigation": "Trade observation pages",
+      "showing": "Showing {{from}}–{{to}} of {{total}} observations",
+      "pageSize": "Rows per page",
+      "previous": "Previous",
+      "next": "Next"
     }
   },
   "filters": {
