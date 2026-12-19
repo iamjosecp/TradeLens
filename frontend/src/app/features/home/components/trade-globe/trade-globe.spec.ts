@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
+import { ThemeService } from '../../../../core/services/theme.service';
 import type { TradeObservation } from '../../../trade/models/trade-observation';
 import { TradeGlobe } from './trade-globe';
 
@@ -184,6 +185,34 @@ describe('TradeGlobe', () => {
       'This browser cannot display the interactive globe.',
     );
     expect(fixture.nativeElement.querySelector('svg[lucideGlobe]')).not.toBeNull();
+    expect(
+      fixture.nativeElement.querySelector('svg[lucideGlobe]')?.classList.contains('text-tl-sidebar-text'),
+    ).toBe(true);
+
+    fixture.destroy();
+  });
+
+  it('uses a visible relationship color over the navy ocean in both themes', () => {
+    const fixture = TestBed.createComponent(TradeGlobe);
+    fixture.detectChanges();
+    const onStyleLoad = mapMocks.map.on.mock.calls.find(
+      ([event]) => event === 'style.load',
+    )?.[1] as () => void;
+
+    onStyleLoad();
+    expect(mapMocks.map.setPaintProperty).toHaveBeenCalledWith(
+      'trade-relationships',
+      'line-color',
+      '#f0a77c',
+    );
+
+    TestBed.inject(ThemeService).setTheme('dark');
+    fixture.detectChanges();
+    expect(mapMocks.map.setPaintProperty).toHaveBeenLastCalledWith(
+      'trade-relationships',
+      'line-color',
+      '#64d8cf',
+    );
 
     fixture.destroy();
   });

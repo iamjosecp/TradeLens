@@ -267,11 +267,11 @@ export class TradeGlobe implements AfterViewInit {
       'line-color',
       this.cssToken('--tl-sidebar-muted', '#a9bbd3'),
     );
-    this.map.setPaintProperty(
-      'trade-relationships',
-      'line-color',
-      this.cssToken('--tl-primary', '#64d8cf'),
-    );
+    const connectionColor =
+      this.themeService.theme() === 'light'
+        ? this.cssToken('--tl-action', '#f0a77c')
+        : this.cssToken('--tl-primary', '#64d8cf');
+    this.map.setPaintProperty('trade-relationships', 'line-color', connectionColor);
   }
 
   private cssToken(name: string, fallback: string): string {

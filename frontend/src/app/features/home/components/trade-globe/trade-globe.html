@@ -25,7 +25,13 @@
       class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-8 text-center"
       role="status"
     >
-      <svg lucideGlobe aria-hidden="true" [size]="54" [strokeWidth]="1"></svg>
+      <svg
+        lucideGlobe
+        class="text-tl-sidebar-text"
+        aria-hidden="true"
+        [size]="54"
+        [strokeWidth]="1"
+      ></svg>
       <p class="m-0 max-w-[18rem] text-sm leading-6 text-tl-sidebar-text">
         {{ 'home.globe.unavailable' | transloco }}
       </p>
