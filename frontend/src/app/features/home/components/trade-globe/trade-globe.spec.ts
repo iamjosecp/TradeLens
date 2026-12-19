@@ -7,7 +7,7 @@ import spanish from '../../../../../../public/i18n/es.json';
 import { ThemeService } from '../../../../core/services/theme.service';
 import type { TradeObservation } from '../../../trade/models/trade-observation';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
-import { TradeGlobe } from './trade-globe';
+import { firstCompatibleRelationshipSeries, TradeGlobe } from './trade-globe';
 
 const mapMocks = vi.hoisted(() => {
   const map = {
@@ -403,5 +403,29 @@ describe('TradeGlobe', () => {
     expect(data.features).toHaveLength(1);
     expect(data.features[0]?.properties).toEqual({ reporterId: 'FR', partnerId: 'DE' });
     fixture.destroy();
+  });
+
+  it('keeps aggregated globe links within one complete data series', () => {
+    const rows: TradeAggregate[] = [
+      {
+        groupBy: 'RELATIONSHIP', datasetCode: 'DS-B', frequency: 'M', flow: 'IMPORT', indicator: 'NET_MASS_KG',
+        reporterId: 'DE', partnerId: 'JP', productId: null, period: null, value: 80, observationCount: 1,
+      },
+      {
+        groupBy: 'RELATIONSHIP', datasetCode: 'DS-A', frequency: 'A', flow: 'EXPORT', indicator: 'VALUE_EUR',
+        reporterId: 'FR', partnerId: 'DE', productId: null, period: null, value: 250, observationCount: 1,
+      },
+      {
+        groupBy: 'RELATIONSHIP', datasetCode: 'DS-A', frequency: 'A', flow: 'EXPORT', indicator: 'VALUE_EUR',
+        reporterId: 'FR', partnerId: 'ES', productId: null, period: null, value: 100, observationCount: 1,
+      },
+      {
+        groupBy: 'PARTNER', datasetCode: 'DS-A', frequency: 'A', flow: 'EXPORT', indicator: 'VALUE_EUR',
+        reporterId: 'FR', partnerId: 'DE', productId: null, period: null, value: 250, observationCount: 1,
+      },
+    ];
+    expect(firstCompatibleRelationshipSeries(rows).map(({ reporterId, partnerId }) => [reporterId, partnerId])).toEqual([
+      ['FR', 'DE'], ['FR', 'ES'],
+    ]);
   });
 });

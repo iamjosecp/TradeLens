@@ -59,6 +59,7 @@ export class TradeGlobe implements AfterViewInit {
   protected readonly isLoading = signal(true);
   protected readonly isFallback = signal(false);
   protected readonly hasConnections = signal(false);
+  protected readonly activeRelationshipSeries = signal('');
 
   @ViewChild('mapCanvas') private mapCanvas?: ElementRef<HTMLDivElement>;
 
@@ -294,13 +295,16 @@ export class TradeGlobe implements AfterViewInit {
       return;
     }
 
+    const compatibleRelationships = firstCompatibleRelationshipSeries(this.relationships());
+    const selectedSeries = compatibleRelationships[0];
+    this.activeRelationshipSeries.set(
+      selectedSeries
+        ? [selectedSeries.datasetCode, selectedSeries.frequency, selectedSeries.flow, selectedSeries.indicator].join(' · ')
+        : '',
+    );
     const pairs: TradeRelationshipPair[] = [
       ...this.observations().map(({ reporterId, partnerId }) => ({ reporterId, partnerId })),
-      ...this.relationships()
-        .filter(
-          (row) => row.groupBy === 'RELATIONSHIP' && row.reporterId !== null && row.partnerId !== null,
-        )
-        .map(({ reporterId, partnerId }) => ({ reporterId, partnerId })),
+      ...compatibleRelationships.map(({ reporterId, partnerId }) => ({ reporterId, partnerId })),
     ];
     if (pairs.length === 0) {
       this.setConnectionData(map, EMPTY_CONNECTIONS);
@@ -421,4 +425,21 @@ export class TradeGlobe implements AfterViewInit {
     this.map?.remove();
     this.map = undefined;
   }
+}
+
+export function firstCompatibleRelationshipSeries(
+  rows: readonly TradeAggregate[],
+): TradeAggregate[] {
+  const relationships = rows.filter(
+    (row) => row.groupBy === 'RELATIONSHIP' && row.reporterId !== null && row.partnerId !== null,
+  );
+  const selectedKey = relationships
+    .map((row) => JSON.stringify([row.datasetCode, row.frequency, row.flow, row.indicator]))
+    .sort((left, right) => left.localeCompare(right))[0];
+  return selectedKey
+    ? relationships.filter(
+        (row) =>
+          JSON.stringify([row.datasetCode, row.frequency, row.flow, row.indicator]) === selectedKey,
+      )
+    : [];
 }

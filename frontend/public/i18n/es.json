@@ -145,6 +145,7 @@
       "zoomOut": "Alejar el globo",
       "reset": "Restablecer la vista del globo",
       "noConnections": "Contornos geográficos · Los vínculos aparecerán cuando haya relaciones comerciales disponibles.",
+      "activeSeries": "Relaciones declaradas para {{series}}",
       "connectionNote": "Las líneas representan relaciones comerciales, no rutas de transporte.",
       "attribution": "Mapa: Natural Earth"
     }

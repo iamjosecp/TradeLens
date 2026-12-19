@@ -145,6 +145,7 @@
       "zoomOut": "Zoom out on the globe",
       "reset": "Reset globe view",
       "noConnections": "Geographic outlines · Trade links appear when supported observations are available.",
+      "activeSeries": "Showing reported links for {{series}}",
       "connectionNote": "Lines represent trade relationships, not transport routes.",
       "attribution": "Map: Natural Earth"
     }
