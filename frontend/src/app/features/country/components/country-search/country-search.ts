@@ -13,11 +13,19 @@ import type { Country } from '../../models/country';
 export class CountrySearch {
   readonly countries = input<readonly Country[]>([]);
   readonly selectedId = input<string | null>(null);
+  readonly inputId = input('country-search');
+  readonly labelKey = input('countries.search.label');
+  readonly placeholderKey = input('countries.search.placeholder');
   readonly countrySelected = output<Country | null>();
 
   protected readonly query = signal('');
   protected readonly isOpen = signal(false);
   protected readonly activeIndex = signal(0);
+  protected readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  protected readonly displayValue = computed(() => {
+    const selectedCountry = this.countries().find((country) => country.id === this.selectedId());
+    return selectedCountry?.name ?? this.query();
+  });
   protected readonly results = computed(() => {
     const query = normalize(this.query());
     const countries = this.countries();

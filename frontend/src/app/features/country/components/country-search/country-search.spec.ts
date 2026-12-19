@@ -31,10 +31,16 @@ describe('CountrySearch', () => {
     }).compileComponents();
   });
 
-  function createSearch(selectedId: string | null = null) {
+  function createSearch(
+    selectedId: string | null = null,
+    inputId = 'country-search',
+    labelKey = 'countries.search.label',
+  ) {
     const fixture = TestBed.createComponent(CountrySearch);
     fixture.componentRef.setInput('countries', countries);
     fixture.componentRef.setInput('selectedId', selectedId);
+    fixture.componentRef.setInput('inputId', inputId);
+    fixture.componentRef.setInput('labelKey', labelKey);
     fixture.detectChanges();
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     return { fixture, input };
@@ -44,6 +50,18 @@ describe('CountrySearch', () => {
     const { fixture, input } = createSearch();
     expect(fixture.nativeElement.textContent).toContain('Find a country');
     expect(input.getAttribute('role')).toBe('combobox');
+    fixture.destroy();
+  });
+
+  it('supports independent accessible IDs and displays an externally selected country', () => {
+    const { fixture, input } = createSearch('CL', 'trade-partner-search', 'countries.country');
+    expect(input.id).toBe('trade-partner-search');
+    expect(input.getAttribute('aria-controls')).toBe('trade-partner-search-listbox');
+    expect(input.value).toBe('Chile');
+    expect(fixture.nativeElement.textContent).toContain('Country');
+    input.focus();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="option"]')?.id).toBe('trade-partner-search-option-0');
     fixture.destroy();
   });
 
@@ -111,7 +129,10 @@ describe('CountrySearch', () => {
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     const selected: Array<Country | null> = [];
-    fixture.componentInstance.countrySelected.subscribe((country) => selected.push(country));
+    fixture.componentInstance.countrySelected.subscribe((country) => {
+      selected.push(country);
+      fixture.componentRef.setInput('selectedId', country?.id ?? null);
+    });
     (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(input.value).toBe('');
