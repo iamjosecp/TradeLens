@@ -188,6 +188,15 @@
       "chartLabel": "Principales socios · {{count}} economías",
       "loadError": "No se pudieron cargar los socios comerciales.",
       "empty": "No hay agregados de socios para esta consulta."
+    },
+    "productBreakdown": {
+      "title": "Comercio por grupo de producto",
+      "description": "Grupos HS principales en la serie compatible seleccionada.",
+      "selectLabel": "Filtrar por producto",
+      "selectPlaceholder": "Selecciona un producto para filtrar",
+      "chartLabel": "Grupos HS principales · {{count}} categorías",
+      "loadError": "No se pudieron cargar los grupos de productos.",
+      "empty": "No hay agregados de productos para esta consulta."
     }
   },
   "countries": {

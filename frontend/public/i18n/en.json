@@ -188,6 +188,15 @@
       "chartLabel": "Top trading partners · {{count}} economies",
       "loadError": "Trading partners could not be loaded.",
       "empty": "No partner aggregates match this query."
+    },
+    "productBreakdown": {
+      "title": "Product trade by group",
+      "description": "Leading HS product groups in the selected compatible series.",
+      "selectLabel": "Filter by a product",
+      "selectPlaceholder": "Select a product to filter",
+      "chartLabel": "Leading HS product groups · {{count}} categories",
+      "loadError": "Product groups could not be loaded.",
+      "empty": "No product aggregates match this query."
     }
   },
   "countries": {
