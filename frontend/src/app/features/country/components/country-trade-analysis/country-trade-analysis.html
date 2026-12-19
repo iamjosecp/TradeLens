@@ -1,0 +1,75 @@
+<section aria-labelledby="country-analysis-title">
+  <header class="mb-3 border-b border-tl-border pb-3">
+    <h2 id="country-analysis-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'countries.analysis.title' | transloco }}
+    </h2>
+    <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
+      {{ 'countries.analysis.description' | transloco }}
+    </p>
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'common.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 py-5" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'countries.analysis.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (aggregates(); as response) {
+    @if (response.truncated) {
+      <p class="mb-3 mt-0 border-y border-tl-border py-2 text-sm text-tl-muted" role="status">
+        {{ 'countries.analysis.truncated' | transloco: { limit: response.limit } }}
+      </p>
+    }
+    @if (hasRows()) {
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[46rem] border-collapse text-left text-sm">
+          <caption class="sr-only">
+            {{ 'countries.analysis.tableCaption' | transloco }}
+          </caption>
+          <thead>
+            <tr class="border-b border-tl-border text-label font-semibold text-tl-muted">
+              <th class="px-2 py-2 font-semibold">{{ 'countries.analysis.group' | transloco }}</th>
+              <th class="px-2 py-2 font-semibold">{{ 'countries.analysis.source' | transloco }}</th>
+              <th class="px-2 py-2 font-semibold">{{ 'countries.analysis.series' | transloco }}</th>
+              <th class="px-2 py-2 text-right font-semibold">{{ 'countries.analysis.value' | transloco }}</th>
+              <th class="px-2 py-2 text-right font-semibold">{{ 'countries.analysis.observations' | transloco }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of response.content; track $index) {
+              <tr class="border-b border-tl-border align-top">
+                <th scope="row" class="max-w-[18rem] px-2 py-3 text-left font-medium text-tl-text">
+                  {{ groupLabel(row) }}
+                </th>
+                <td class="px-2 py-3 font-mono text-meta text-tl-muted">{{ row.datasetCode }}</td>
+                <td class="px-2 py-3">
+                  <span class="font-mono text-meta text-tl-text">{{ row.flow }} · {{ row.indicator }}</span>
+                  <span class="mt-1 block text-meta text-tl-muted">{{ row.frequency }}</span>
+                </td>
+                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
+                  {{ formatValue(row.value) }}
+                </td>
+                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-muted">
+                  {{ formatValue(row.observationCount) }}
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.analysis.empty' | transloco }}</p>
+    }
+  } @else {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.analysis.notRequested' | transloco }}</p>
+  }
+</section>

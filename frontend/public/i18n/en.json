@@ -182,6 +182,25 @@
       "title": "Country profile",
       "code": "Code",
       "empty": "Select a country from the directory."
+    },
+    "analysis": {
+      "title": "Reported trade groups",
+      "description": "Aggregated values keep dataset, frequency, trade flow, and indicator separate. Each row summarizes observations matching the query.",
+      "loadError": "The trade analysis could not be loaded.",
+      "truncated": "The server returned at most {{limit}} groups; results are incomplete.",
+      "empty": "No grouped trade observations are available for these criteria.",
+      "notRequested": "Trade aggregates have not been requested.",
+      "tableCaption": "Grouped trade values",
+      "group": "Group",
+      "partner": "Partner",
+      "product": "Product",
+      "period": "Period",
+      "reporter": "Reporter",
+      "relationship": "Relationship",
+      "source": "Dataset",
+      "series": "Flow · indicator · frequency",
+      "value": "Aggregated value",
+      "observations": "Observations"
     }
   },
   "products": {

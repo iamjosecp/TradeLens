@@ -182,6 +182,25 @@
       "title": "Perfil del país",
       "code": "Código",
       "empty": "Selecciona un país del directorio."
+    },
+    "analysis": {
+      "title": "Grupos comerciales registrados",
+      "description": "Los valores agregados conservan separados el conjunto de datos, la frecuencia, el flujo y el indicador. Cada fila resume las observaciones que coinciden con la consulta.",
+      "loadError": "No se pudo cargar el análisis comercial.",
+      "truncated": "El servidor devolvió como máximo {{limit}} grupos; los resultados están incompletos.",
+      "empty": "No hay observaciones comerciales agrupadas para estos criterios.",
+      "notRequested": "Aún no se han solicitado agregados comerciales.",
+      "tableCaption": "Valores comerciales agrupados",
+      "group": "Grupo",
+      "partner": "Socio",
+      "product": "Producto",
+      "period": "Periodo",
+      "reporter": "Declarante",
+      "relationship": "Relación",
+      "source": "Conjunto de datos",
+      "series": "Flujo · indicador · frecuencia",
+      "value": "Valor agregado",
+      "observations": "Observaciones"
     }
   },
   "products": {
