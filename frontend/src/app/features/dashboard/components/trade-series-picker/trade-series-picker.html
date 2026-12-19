@@ -1,0 +1,19 @@
+@if (series().length > 1) {
+  <label class="inline-flex max-w-full items-center gap-2 text-label text-tl-muted">
+    <span>{{ 'dashboard.series.label' | transloco }}</span>
+    <select
+      class="min-h-9 min-w-0 max-w-full rounded-control border border-tl-border bg-tl-surface px-2 text-sm text-tl-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
+      [value]="selectedKey()"
+      (change)="selectSeries($event)"
+    >
+      @for (option of series(); track option.key) {
+        <option [value]="option.key">{{ option.label }}</option>
+      }
+    </select>
+  </label>
+} @else if (series()[0]; as onlySeries) {
+  <p class="m-0 text-label text-tl-muted">
+    <span>{{ 'dashboard.series.label' | transloco }}:</span>
+    <span class="ms-1 font-mono text-meta text-tl-text">{{ onlySeries.label }}</span>
+  </p>
+}

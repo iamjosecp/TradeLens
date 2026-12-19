@@ -152,6 +152,9 @@
   "dashboard": {
     "title": "Panorama del comercio global",
     "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "series": {
+      "label": "Serie comercial"
+    },
     "views": {
       "label": "Vista del panel",
       "map": "Mapa",
@@ -163,7 +166,10 @@
     "topExporters": "Principales exportadores",
     "topProducts": "Principales productos",
     "tradeFlows": "Flujos comerciales",
-    "period": "Periodo"
+    "period": "Periodo",
+    "chart": {
+      "unavailable": "No se pudo mostrar esta gráfica en este navegador."
+    }
   },
   "countries": {
     "title": "Países",

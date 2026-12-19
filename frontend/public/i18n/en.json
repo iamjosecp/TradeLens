@@ -152,6 +152,9 @@
   "dashboard": {
     "title": "Global trade overview",
     "subtitle": "A clear view of trade flows across markets and time.",
+    "series": {
+      "label": "Trade series"
+    },
     "views": {
       "label": "Dashboard view",
       "map": "Map",
@@ -163,7 +166,10 @@
     "topExporters": "Leading exporters",
     "topProducts": "Leading products",
     "tradeFlows": "Trade flows",
-    "period": "Period"
+    "period": "Period",
+    "chart": {
+      "unavailable": "This chart could not be displayed in this browser."
+    }
   },
   "countries": {
     "title": "Countries",
