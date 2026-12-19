@@ -81,6 +81,30 @@ describe('TradeFilters', () => {
     fixture.destroy();
   });
 
+  it('keeps form controls shrinkable inside a narrow desktop filter column', () => {
+    const fixture = createFilters();
+    const ids = [
+      'trade-reporter-search',
+      'trade-partner-search',
+      'trade-product-search',
+      'trade-dataset-code',
+      'trade-flow-code',
+      'trade-frequency-code',
+      'trade-indicator-code',
+      'trade-from-date',
+      'trade-to-date',
+      'trade-min-value',
+      'trade-max-value',
+    ];
+
+    for (const id of ids) {
+      const input = fixture.nativeElement.querySelector(`#${id}`) as HTMLInputElement;
+      expect(input.classList.contains('min-w-0'), `${id} must be allowed to shrink`).toBe(true);
+      expect(input.classList.contains('w-full'), `${id} must fill its grid cell`).toBe(true);
+    }
+    fixture.destroy();
+  });
+
   it('applies supported filters, trims codes, and preserves zero and leading-zero product codes', () => {
     const fixture = createFilters();
     const applied: TradeObservationFilter[] = [];

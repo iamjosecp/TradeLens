@@ -49,7 +49,7 @@
       {{ 'trade.filters.datasetCode' | transloco }}
       <input
         id="trade-dataset-code"
-        class="min-h-11 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
         type="text"
         autocomplete="off"
         [value]="draft().datasetCode ?? ''"
@@ -70,7 +70,7 @@
       {{ 'trade.filters.flowCode' | transloco }}
       <input
         id="trade-flow-code"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
         type="text"
         autocomplete="off"
         [value]="draft().flow ?? ''"
@@ -85,7 +85,7 @@
       {{ 'trade.filters.frequencyCode' | transloco }}
       <input
         id="trade-frequency-code"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
         type="text"
         autocomplete="off"
         [value]="draft().frequency ?? ''"
@@ -100,7 +100,7 @@
       {{ 'trade.filters.indicatorCode' | transloco }}
       <input
         id="trade-indicator-code"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
         type="text"
         autocomplete="off"
         [value]="draft().indicator ?? ''"
@@ -121,7 +121,7 @@
       {{ 'trade.filters.from' | transloco }}
       <input
         id="trade-from-date"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
         type="date"
         [value]="draft().from ?? ''"
         [attr.aria-invalid]="hasInvalidDateRange()"
@@ -133,7 +133,7 @@
       {{ 'trade.filters.to' | transloco }}
       <input
         id="trade-to-date"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
         type="date"
         [value]="draft().to ?? ''"
         [attr.aria-invalid]="hasInvalidDateRange()"
@@ -156,7 +156,7 @@
       {{ 'trade.filters.minimum' | transloco }}
       <input
         id="trade-min-value"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
         type="number"
         step="any"
         [value]="draft().minValue ?? ''"
@@ -169,7 +169,7 @@
       {{ 'trade.filters.maximum' | transloco }}
       <input
         id="trade-max-value"
-        class="min-h-11 rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
         type="number"
         step="any"
         [value]="draft().maxValue ?? ''"
