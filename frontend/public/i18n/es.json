@@ -244,7 +244,10 @@
       "title": "Catálogo de productos",
       "loading": "Cargando productos…",
       "loadError": "No se pudo cargar la información de productos.",
-      "empty": "No hay productos disponibles."
+      "empty": "No hay productos disponibles.",
+      "pagination": "Paginación del catálogo de productos",
+      "previous": "Anterior",
+      "next": "Siguiente"
     },
     "profile": {
       "title": "Perfil del producto",

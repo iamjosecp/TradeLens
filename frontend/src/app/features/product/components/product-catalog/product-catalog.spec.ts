@@ -79,6 +79,29 @@ describe('ProductCatalog', () => {
     emptyFixture.destroy();
   });
 
+  it('renders the large catalog in pages of 20 without dropping products', () => {
+    const manyProducts = Array.from({ length: 45 }, (_, index) => ({
+      id: `${String(index).padStart(6, '0')}`,
+      name: `Product ${String(index).padStart(2, '0')}`,
+      description: `Description ${index}`,
+    }));
+    const fixture = createCatalog({ products: manyProducts });
+    expect(fixture.nativeElement.querySelectorAll('li')).toHaveLength(20);
+    expect(fixture.nativeElement.textContent).toContain('1 of 3');
+
+    (fixture.nativeElement.querySelector('[aria-label="Next"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('li')).toHaveLength(20);
+    expect(fixture.nativeElement.textContent).toContain('2 of 3');
+
+    (fixture.nativeElement.querySelector('[aria-label="Next"]') as HTMLButtonElement).click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelectorAll('li')).toHaveLength(5);
+    expect(fixture.nativeElement.textContent).toContain('3 of 3');
+    expect(fixture.nativeElement.textContent).toContain('Product 44');
+    fixture.destroy();
+  });
+
   it('offers retry after an API error', () => {
     const fixture = createCatalog({ products: [], hasError: true });
     let retried = false;
