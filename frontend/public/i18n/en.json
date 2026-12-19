@@ -152,6 +152,13 @@
   "dashboard": {
     "title": "Global trade overview",
     "subtitle": "A clear view of trade flows across markets and time.",
+    "views": {
+      "label": "Dashboard view",
+      "map": "Map",
+      "globe": "Globe",
+      "analytics": "Analytics",
+      "split": "Split"
+    },
     "totalTrade": "Total trade",
     "topExporters": "Leading exporters",
     "topProducts": "Leading products",

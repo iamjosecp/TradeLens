@@ -152,6 +152,13 @@
   "dashboard": {
     "title": "Panorama del comercio global",
     "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "views": {
+      "label": "Vista del panel",
+      "map": "Mapa",
+      "globe": "Globo",
+      "analytics": "Analítica",
+      "split": "Mixta"
+    },
     "totalTrade": "Comercio total",
     "topExporters": "Principales exportadores",
     "topProducts": "Principales productos",
