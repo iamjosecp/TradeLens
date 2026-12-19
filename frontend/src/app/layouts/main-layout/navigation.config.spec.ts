@@ -1,0 +1,28 @@
+import { describe, expect, it } from 'vitest';
+
+import { APPLICATION_PAGES, resolveApplicationPage } from './navigation.config';
+
+describe('application navigation', () => {
+  it('exposes only the public product routes and keeps ingestion internal', () => {
+    expect(APPLICATION_PAGES.map((page) => page.path)).toEqual([
+      '',
+      'dashboard',
+      'countries',
+      'products',
+      'trade',
+    ]);
+  });
+
+  it.each([
+    ['/dashboard#trends', 'dashboard'],
+    ['/countries?country=PE', 'countries'],
+    ['/products#markets', 'products'],
+    ['/trade?reporterId=PE', 'trade'],
+  ])('resolves %s to the correct page shell', (url, path) => {
+    expect(resolveApplicationPage(url).path).toBe(path);
+  });
+
+  it('falls back to Home for an unknown path', () => {
+    expect(resolveApplicationPage('/unknown').path).toBe('');
+  });
+});
