@@ -233,7 +233,13 @@
     "code": "Código SA",
     "tradeValue": "Valor comercial",
     "leadingMarkets": "Mercados principales",
-    "productCategory": "Categoría de producto"
+    "productCategory": "Categoría de producto",
+    "search": {
+      "label": "Buscar productos",
+      "placeholder": "Buscar por nombre, código SA/NC o descripción",
+      "resultsLabel": "Productos coincidentes",
+      "noResults": "No hay productos que coincidan con la búsqueda."
+    }
   },
   "trade": {
     "title": "Explorador comercial",

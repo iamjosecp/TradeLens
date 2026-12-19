@@ -233,7 +233,13 @@
     "code": "HS code",
     "tradeValue": "Trade value",
     "leadingMarkets": "Leading markets",
-    "productCategory": "Product category"
+    "productCategory": "Product category",
+    "search": {
+      "label": "Search products",
+      "placeholder": "Search by name, HS/CN code, or description",
+      "resultsLabel": "Matching products",
+      "noResults": "No products match your search."
+    }
   },
   "trade": {
     "title": "Trade explorer",
