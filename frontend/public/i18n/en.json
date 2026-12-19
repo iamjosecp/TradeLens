@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "countries": "Countries",
+    "products": "Products",
+    "trade": "Trade explorer"
+  },
+  "common": {
+    "appName": "TradeLens",
+    "loading": "Loading…",
+    "noData": "No data available",
+    "search": "Search",
+    "clear": "Clear",
+    "apply": "Apply",
+    "reset": "Reset filters",
+    "close": "Close",
+    "open": "Open",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "page": "Page",
+    "of": "of",
+    "rows": "Rows"
+  },
+  "home": {
+    "eyebrow": "Global trade intelligence",
+    "title": "See the world through trade",
+    "description": "Explore the connections, products and markets shaping international commerce.",
+    "exploreDashboard": "Explore the dashboard",
+    "updatedThrough": "Data available through {{date}}"
+  },
+  "dashboard": {
+    "title": "Global trade overview",
+    "subtitle": "A clear view of trade flows across markets and time.",
+    "totalTrade": "Total trade",
+    "topExporters": "Leading exporters",
+    "topProducts": "Leading products",
+    "tradeFlows": "Trade flows",
+    "period": "Period"
+  },
+  "countries": {
+    "title": "Countries",
+    "subtitle": "Compare trade performance across economies.",
+    "country": "Country",
+    "tradeValue": "Trade value",
+    "exports": "Exports",
+    "imports": "Imports",
+    "balance": "Trade balance",
+    "topPartners": "Top partners"
+  },
+  "products": {
+    "title": "Products",
+    "subtitle": "Understand the goods moving through global markets.",
+    "product": "Product",
+    "code": "HS code",
+    "tradeValue": "Trade value",
+    "leadingMarkets": "Leading markets",
+    "productCategory": "Product category"
+  },
+  "trade": {
+    "title": "Trade explorer",
+    "subtitle": "Build a focused view of reported trade observations.",
+    "declarant": "Reporting country",
+    "partner": "Trade partner",
+    "product": "Product",
+    "flow": "Trade flow",
+    "period": "Period",
+    "value": "Value",
+    "quantity": "Quantity",
+    "observationDate": "Observation date",
+    "results": "Results"
+  },
+  "filters": {
+    "title": "Filters",
+    "country": "Country",
+    "partner": "Partner",
+    "product": "Product",
+    "period": "Period",
+    "valueRange": "Value range",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "apply": "Apply filters",
+    "reset": "Reset filters"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "The service could not be reached. Check your connection.",
+    "notFound": "The requested information could not be found.",
+    "unavailable": "This information is temporarily unavailable.",
+    "translations": "Language resources could not be loaded. English will be used."
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Switch color theme",
+    "searchCountry": "Search for a country",
+    "searchProduct": "Search for a product",
+    "closeDialog": "Close dialog"
+  }
+}

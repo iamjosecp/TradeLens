@@ -1,0 +1,101 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "countries": "Países",
+    "products": "Productos",
+    "trade": "Explorador comercial"
+  },
+  "common": {
+    "appName": "TradeLens",
+    "loading": "Cargando…",
+    "noData": "No hay datos disponibles",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "apply": "Aplicar",
+    "reset": "Restablecer filtros",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "all": "Todos",
+    "from": "Desde",
+    "to": "Hasta",
+    "page": "Página",
+    "of": "de",
+    "rows": "Filas"
+  },
+  "home": {
+    "eyebrow": "Inteligencia del comercio global",
+    "title": "Observa el mundo a través del comercio",
+    "description": "Explora las conexiones, los productos y los mercados que configuran el comercio internacional.",
+    "exploreDashboard": "Explorar el panel",
+    "updatedThrough": "Datos disponibles hasta {{date}}"
+  },
+  "dashboard": {
+    "title": "Panorama del comercio global",
+    "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "totalTrade": "Comercio total",
+    "topExporters": "Principales exportadores",
+    "topProducts": "Principales productos",
+    "tradeFlows": "Flujos comerciales",
+    "period": "Periodo"
+  },
+  "countries": {
+    "title": "Países",
+    "subtitle": "Compara el desempeño comercial de distintas economías.",
+    "country": "País",
+    "tradeValue": "Valor comercial",
+    "exports": "Exportaciones",
+    "imports": "Importaciones",
+    "balance": "Saldo comercial",
+    "topPartners": "Principales socios"
+  },
+  "products": {
+    "title": "Productos",
+    "subtitle": "Analiza los bienes que circulan por los mercados globales.",
+    "product": "Producto",
+    "code": "Código SA",
+    "tradeValue": "Valor comercial",
+    "leadingMarkets": "Mercados principales",
+    "productCategory": "Categoría de producto"
+  },
+  "trade": {
+    "title": "Explorador comercial",
+    "subtitle": "Define una consulta precisa sobre las observaciones comerciales.",
+    "declarant": "País declarante",
+    "partner": "Socio comercial",
+    "product": "Producto",
+    "flow": "Flujo comercial",
+    "period": "Periodo",
+    "value": "Valor",
+    "quantity": "Cantidad",
+    "observationDate": "Fecha de observación",
+    "results": "Resultados"
+  },
+  "filters": {
+    "title": "Filtros",
+    "country": "País",
+    "partner": "Socio",
+    "product": "Producto",
+    "period": "Periodo",
+    "valueRange": "Intervalo de valor",
+    "minimum": "Mínimo",
+    "maximum": "Máximo",
+    "apply": "Aplicar filtros",
+    "reset": "Restablecer filtros"
+  },
+  "errors": {
+    "generic": "Se ha producido un error. Inténtalo de nuevo.",
+    "network": "No se pudo conectar con el servicio. Comprueba tu conexión.",
+    "notFound": "No se encontró la información solicitada.",
+    "unavailable": "Esta información no está disponible temporalmente.",
+    "translations": "No se pudieron cargar las traducciones. Se usará el inglés."
+  },
+  "accessibility": {
+    "skipToContent": "Saltar al contenido principal",
+    "changeLanguage": "Cambiar idioma",
+    "toggleTheme": "Cambiar el tema de color",
+    "searchCountry": "Buscar un país",
+    "searchProduct": "Buscar un producto",
+    "closeDialog": "Cerrar el cuadro de diálogo"
+  }
+}
