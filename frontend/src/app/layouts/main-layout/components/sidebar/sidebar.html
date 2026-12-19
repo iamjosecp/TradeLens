@@ -1,13 +1,22 @@
-<aside class="contextual-sidebar">
-  <h2 class="sidebar-title">{{ context().titleKey | transloco }}</h2>
+<aside
+  class="contextual-sidebar sticky top-[var(--layout-header-height,4.5rem)] max-h-[calc(100dvh_-_var(--layout-header-height,4.5rem))] overflow-auto border-e border-white/10 px-4 py-6 max-[860px]:static max-[860px]:max-h-none max-[860px]:overflow-x-auto max-[860px]:overflow-y-hidden max-[860px]:border-e-0 max-[860px]:border-b max-[860px]:py-3"
+>
+  <h2 class="sidebar-title mb-4 text-label font-semibold tracking-wider text-tl-sidebar-muted uppercase max-[860px]:mb-2">
+    {{ context().titleKey | transloco }}
+  </h2>
 
-  <nav class="section-navigation" [attr.aria-label]="'accessibility.sectionNavigation' | transloco">
+  <nav
+    class="section-navigation flex flex-col gap-1 max-[860px]:min-w-max max-[860px]:flex-row"
+    [attr.aria-label]="'accessibility.sectionNavigation' | transloco"
+  >
     @for (item of context().items; track item.id) {
       <a
-        class="section-link"
+        class="section-link flex min-h-11 items-center rounded-control px-3 py-2 text-sm text-tl-sidebar-muted no-underline transition-colors duration-150 hover:bg-tl-sidebar-hover hover:text-tl-sidebar-text max-[860px]:min-h-10"
         [routerLink]="['/', pagePath()]"
         [fragment]="item.id"
         [class.is-active]="activeItemId() === item.id"
+        [class.bg-tl-sidebar-active]="activeItemId() === item.id"
+        [class.text-tl-sidebar-text]="activeItemId() === item.id"
         [attr.aria-current]="activeItemId() === item.id ? 'location' : null"
       >
         {{ item.labelKey | transloco }}

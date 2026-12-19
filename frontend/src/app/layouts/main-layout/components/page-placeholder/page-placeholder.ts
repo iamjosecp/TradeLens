@@ -8,7 +8,6 @@ import type { SectionNavigationItem } from '../../navigation.config';
 @Component({
   imports: [TranslocoPipe],
   selector: 'app-page-placeholder',
-  styleUrl: './page-placeholder.css',
   templateUrl: './page-placeholder.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
 })
