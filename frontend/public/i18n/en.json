@@ -355,6 +355,18 @@
       "pageSize": "Rows per page",
       "previous": "Previous",
       "next": "Next"
+    },
+    "summary": {
+      "title": "Query summary",
+      "observations": "Matching observations",
+      "period": "Period queried",
+      "periodBetween": "From {{from}} through {{to}}",
+      "periodFrom": "From {{from}} onward",
+      "periodTo": "Through {{to}}",
+      "allPeriods": "All recorded periods",
+      "indicator": "Indicator",
+      "allIndicators": "All indicators",
+      "unitUnavailable": "The API does not return a unit label for this indicator."
     }
   },
   "filters": {

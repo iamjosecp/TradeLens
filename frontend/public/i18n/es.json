@@ -355,6 +355,18 @@
       "pageSize": "Filas por página",
       "previous": "Anterior",
       "next": "Siguiente"
+    },
+    "summary": {
+      "title": "Resumen de la consulta",
+      "observations": "Observaciones coincidentes",
+      "period": "Periodo consultado",
+      "periodBetween": "Desde {{from}} hasta {{to}}",
+      "periodFrom": "Desde {{from}} en adelante",
+      "periodTo": "Hasta {{to}}",
+      "allPeriods": "Todos los periodos registrados",
+      "indicator": "Indicador",
+      "allIndicators": "Todos los indicadores",
+      "unitUnavailable": "La API no devuelve la etiqueta de unidad de este indicador."
     }
   },
   "filters": {
