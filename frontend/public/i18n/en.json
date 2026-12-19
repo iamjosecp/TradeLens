@@ -256,6 +256,18 @@
       "periodHint": "Query the product's trade partners across recorded periods. Each row keeps its source, frequency, trade flow, and indicator separate.",
       "load": "Load partners",
       "invalidRange": "The start date must not be after the end date."
+    },
+    "comparison": {
+      "title": "Compare products",
+      "description": "Values align only when partner, source, frequency, trade flow, and indicator match. Missing records stay missing.",
+      "partner": "Trade partner",
+      "series": "Flow · indicator · source · frequency",
+      "loadError": "Product comparison could not be loaded.",
+      "truncated": "One or both result sets were truncated; the comparison is incomplete.",
+      "empty": "No trade groups are available to compare.",
+      "notRequested": "No product comparison has been requested.",
+      "tableCaption": "Trade comparison by partner",
+      "noMatchingRecords": "No matching records"
     }
   },
   "trade": {

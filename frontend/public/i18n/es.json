@@ -256,6 +256,18 @@
       "periodHint": "Consulta los socios comerciales del producto en los periodos registrados. Cada fila mantiene su fuente, frecuencia, flujo e indicador.",
       "load": "Consultar socios",
       "invalidRange": "La fecha inicial no puede ser posterior a la fecha final."
+    },
+    "comparison": {
+      "title": "Comparar productos",
+      "description": "Los valores se alinean solo cuando coinciden el socio, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "partner": "Socio comercial",
+      "series": "Flujo · indicador · fuente · frecuencia",
+      "loadError": "No se pudo cargar la comparación de productos.",
+      "truncated": "Uno o ambos resultados están truncados; la comparación está incompleta.",
+      "empty": "No hay grupos comerciales disponibles para comparar.",
+      "notRequested": "Aún no se ha solicitado una comparación de productos.",
+      "tableCaption": "Comparación del comercio por socio",
+      "noMatchingRecords": "Sin registros coincidentes"
     }
   },
   "trade": {
