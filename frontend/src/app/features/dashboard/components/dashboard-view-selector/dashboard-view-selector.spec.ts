@@ -48,6 +48,13 @@ describe('DashboardViewSelector', () => {
       'false',
       'false',
     ]);
+    expect(buttons.map((button) => button.classList.contains('bg-tl-action'))).toEqual([
+      false,
+      true,
+      false,
+      false,
+    ]);
+    expect(buttons[1]?.classList.contains('text-tl-on-action')).toBe(true);
   });
 
   it('emits the selected presentation without changing the selected filter state', () => {

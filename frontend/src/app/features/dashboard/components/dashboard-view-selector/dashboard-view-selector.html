@@ -5,8 +5,8 @@
 >
   <button
     class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
-    [class.bg-tl-primary]="view() === 'map'"
-    [class.text-white]="view() === 'map'"
+    [class.bg-tl-action]="view() === 'map'"
+    [class.text-tl-on-action]="view() === 'map'"
     [class.text-tl-muted]="view() !== 'map'"
     [class.hover:bg-tl-surface-alt]="view() !== 'map'"
     type="button"
@@ -18,8 +18,8 @@
   </button>
   <button
     class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
-    [class.bg-tl-primary]="view() === 'globe'"
-    [class.text-white]="view() === 'globe'"
+    [class.bg-tl-action]="view() === 'globe'"
+    [class.text-tl-on-action]="view() === 'globe'"
     [class.text-tl-muted]="view() !== 'globe'"
     [class.hover:bg-tl-surface-alt]="view() !== 'globe'"
     type="button"
@@ -31,8 +31,8 @@
   </button>
   <button
     class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
-    [class.bg-tl-primary]="view() === 'analytics'"
-    [class.text-white]="view() === 'analytics'"
+    [class.bg-tl-action]="view() === 'analytics'"
+    [class.text-tl-on-action]="view() === 'analytics'"
     [class.text-tl-muted]="view() !== 'analytics'"
     [class.hover:bg-tl-surface-alt]="view() !== 'analytics'"
     type="button"
@@ -44,8 +44,8 @@
   </button>
   <button
     class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
-    [class.bg-tl-primary]="view() === 'split'"
-    [class.text-white]="view() === 'split'"
+    [class.bg-tl-action]="view() === 'split'"
+    [class.text-tl-on-action]="view() === 'split'"
     [class.text-tl-muted]="view() !== 'split'"
     [class.hover:bg-tl-surface-alt]="view() !== 'split'"
     type="button"

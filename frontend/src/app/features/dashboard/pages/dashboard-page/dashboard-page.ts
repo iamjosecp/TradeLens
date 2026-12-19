@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { ActivatedRoute } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { catchError, forkJoin, of } from 'rxjs';
 
@@ -36,6 +37,7 @@ import { DashboardFacade } from '../../services/dashboard.facade';
 export class DashboardPage {
   readonly facade = inject(DashboardFacade);
 
+  private readonly route = inject(ActivatedRoute);
   private readonly countryService = inject(CountryService);
   private readonly productService = inject(ProductService);
 
@@ -45,6 +47,11 @@ export class DashboardPage {
   protected readonly catalogsError = signal(false);
 
   constructor() {
+    this.route.fragment.pipe(takeUntilDestroyed()).subscribe((fragment) => {
+      if (fragment === 'overview') this.facade.setView('globe');
+      if (fragment === 'flows') this.facade.setView('map');
+      if (fragment === 'trends') this.facade.setView('analytics');
+    });
     this.loadCatalogs();
     this.facade.load();
   }

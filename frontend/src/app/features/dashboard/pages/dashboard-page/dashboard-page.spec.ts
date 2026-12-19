@@ -1,19 +1,34 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
+import { ActivatedRoute } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { afterEach, beforeEach, describe, expect, it } from 'vitest';
+import { BehaviorSubject } from 'rxjs';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import type { TradeAggregateResponse, TradeAggregationDimension } from '../../../trade/models/trade-aggregate';
 import { DashboardPage } from './dashboard-page';
 
+const { initMock } = vi.hoisted(() => {
+  const chartMock = {
+    setOption: vi.fn(),
+    resize: vi.fn(),
+    dispose: vi.fn(),
+  };
+  return { initMock: vi.fn(() => chartMock) };
+});
+
+vi.mock('echarts/core', () => ({ init: initMock, use: vi.fn() }));
+
 describe('DashboardPage', () => {
   let http: HttpTestingController;
   let fixture: ReturnType<typeof TestBed.createComponent<DashboardPage>>;
+  let fragment: BehaviorSubject<string | null>;
 
   beforeEach(async () => {
+    fragment = new BehaviorSubject<string | null>(null);
     await TestBed.configureTestingModule({
       imports: [
         DashboardPage,
@@ -22,7 +37,11 @@ describe('DashboardPage', () => {
           translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en', fallbackLang: 'en', reRenderOnLangChange: true },
         }),
       ],
-      providers: [provideHttpClient(), provideHttpClientTesting()],
+      providers: [
+        provideHttpClient(),
+        provideHttpClientTesting(),
+        { provide: ActivatedRoute, useValue: { fragment: fragment.asObservable() } },
+      ],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
     fixture = TestBed.createComponent(DashboardPage);
@@ -77,6 +96,28 @@ describe('DashboardPage', () => {
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-trade-flow-map')).toHaveLength(1);
     http.expectNone('/api/v1/traders/aggregates');
+  });
+
+  it('opens the analytics view when the trends sidebar fragment is selected', () => {
+    flushInitialRequests();
+
+    fragment.next('trends');
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.facade.view()).toBe('analytics');
+    expect(fixture.nativeElement.querySelector('app-trade-trend-chart')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-top-partners')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-product-breakdown')).not.toBeNull();
+  });
+
+  it('opens the map view when the trade flows sidebar fragment is selected', () => {
+    flushInitialRequests();
+
+    fragment.next('flows');
+    fixture.detectChanges();
+
+    expect(fixture.componentInstance.facade.view()).toBe('map');
+    expect(fixture.nativeElement.querySelector('app-trade-flow-map')).not.toBeNull();
   });
 
   it('passes applied filters to all aggregate queries', () => {
