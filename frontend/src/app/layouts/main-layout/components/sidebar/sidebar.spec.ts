@@ -19,9 +19,9 @@ describe('Sidebar', () => {
   const context: ContextualNavigation = {
     titleKey: 'navigation.sections.dashboard',
     items: [
-      { id: 'overview', labelKey: 'navigation.sections.dashboardOverview' },
-      { id: 'flows', labelKey: 'navigation.sections.tradeFlows' },
-      { id: 'trends', labelKey: 'navigation.sections.trendsAndRankings' },
+      { id: 'overview', labelKey: 'navigation.sections.dashboardOverview', icon: 'globe' },
+      { id: 'flows', labelKey: 'navigation.sections.tradeFlows', icon: 'arrows' },
+      { id: 'trends', labelKey: 'navigation.sections.trendsAndRankings', icon: 'chart' },
     ],
   };
 
@@ -69,6 +69,9 @@ describe('Sidebar', () => {
     ]);
     expect(links[0].classList.contains('is-active')).toBe(true);
     expect(links[0].getAttribute('aria-current')).toBe('location');
+    expect(links[0].querySelector('svg[lucideGlobe]')).not.toBeNull();
+    expect(links[1].querySelector('svg[lucideArrowLeftRight]')).not.toBeNull();
+    expect(links[2].querySelector('svg[lucideChartLine]')).not.toBeNull();
   });
 
   it('navigates to the selected section and marks it as the current location', async () => {

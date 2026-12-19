@@ -1,6 +1,17 @@
 export interface SectionNavigationItem {
   readonly id: string;
   readonly labelKey: string;
+  readonly icon:
+    | 'globe'
+    | 'arrows'
+    | 'chart'
+    | 'map'
+    | 'pin'
+    | 'scale'
+    | 'package-search'
+    | 'package'
+    | 'filter'
+    | 'table';
 }
 
 export interface ContextualNavigation {
@@ -28,9 +39,9 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.dashboard',
       items: [
-        { id: 'overview', labelKey: 'navigation.sections.dashboardOverview' },
-        { id: 'flows', labelKey: 'navigation.sections.tradeFlows' },
-        { id: 'trends', labelKey: 'navigation.sections.trendsAndRankings' },
+        { id: 'overview', labelKey: 'navigation.sections.dashboardOverview', icon: 'globe' },
+        { id: 'flows', labelKey: 'navigation.sections.tradeFlows', icon: 'arrows' },
+        { id: 'trends', labelKey: 'navigation.sections.trendsAndRankings', icon: 'chart' },
       ],
     },
   },
@@ -41,9 +52,9 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.countries',
       items: [
-        { id: 'directory', labelKey: 'navigation.sections.countryDirectory' },
-        { id: 'profile', labelKey: 'navigation.sections.countryProfile' },
-        { id: 'comparison', labelKey: 'navigation.sections.countryComparison' },
+        { id: 'directory', labelKey: 'navigation.sections.countryDirectory', icon: 'map' },
+        { id: 'profile', labelKey: 'navigation.sections.countryProfile', icon: 'pin' },
+        { id: 'comparison', labelKey: 'navigation.sections.countryComparison', icon: 'scale' },
       ],
     },
   },
@@ -54,9 +65,9 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.products',
       items: [
-        { id: 'catalog', labelKey: 'navigation.sections.productCatalog' },
-        { id: 'product-profile', labelKey: 'navigation.sections.productProfile' },
-        { id: 'markets', labelKey: 'navigation.sections.leadingMarkets' },
+        { id: 'catalog', labelKey: 'navigation.sections.productCatalog', icon: 'package-search' },
+        { id: 'product-profile', labelKey: 'navigation.sections.productProfile', icon: 'package' },
+        { id: 'markets', labelKey: 'navigation.sections.leadingMarkets', icon: 'chart' },
       ],
     },
   },
@@ -67,8 +78,8 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.trade',
       items: [
-        { id: 'filters', labelKey: 'navigation.sections.tradeFilters' },
-        { id: 'observations', labelKey: 'navigation.sections.tradeObservations' },
+        { id: 'filters', labelKey: 'navigation.sections.tradeFilters', icon: 'filter' },
+        { id: 'observations', labelKey: 'navigation.sections.tradeObservations', icon: 'table' },
       ],
     },
   },

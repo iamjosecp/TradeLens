@@ -11,7 +11,7 @@
   >
     @for (item of context().items; track item.id) {
       <a
-        class="section-link flex min-h-11 items-center rounded-control px-3 py-2 text-sm text-tl-sidebar-muted no-underline transition-colors duration-150 hover:bg-tl-sidebar-hover hover:text-tl-sidebar-text max-[860px]:min-h-10"
+        class="section-link flex min-h-11 items-center gap-2 rounded-control px-3 py-2 text-sm text-tl-sidebar-muted no-underline transition-colors duration-150 hover:bg-tl-sidebar-hover hover:text-tl-sidebar-text max-[860px]:min-h-10"
         [routerLink]="['/', pagePath()]"
         [fragment]="item.id"
         [class.is-active]="activeItemId() === item.id"
@@ -19,6 +19,38 @@
         [class.text-tl-sidebar-text]="activeItemId() === item.id"
         [attr.aria-current]="activeItemId() === item.id ? 'location' : null"
       >
+        @switch (item.icon) {
+          @case ('globe') {
+            <svg lucideGlobe aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('arrows') {
+            <svg lucideArrowLeftRight aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('chart') {
+            <svg lucideChartLine aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('map') {
+            <svg lucideMap aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('pin') {
+            <svg lucideMapPin aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('scale') {
+            <svg lucideScale aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('package-search') {
+            <svg lucidePackageSearch aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('package') {
+            <svg lucidePackage aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('filter') {
+            <svg lucideListFilter aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('table') {
+            <svg lucideTable aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+        }
         {{ item.labelKey | transloco }}
       </a>
     }

@@ -2,12 +2,37 @@ import { ChangeDetectionStrategy, Component, computed, inject, input } from '@an
 import { toSignal } from '@angular/core/rxjs-interop';
 import { NavigationEnd, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import {
+  LucideArrowLeftRight,
+  LucideChartLine,
+  LucideGlobe,
+  LucideListFilter,
+  LucideMap,
+  LucideMapPin,
+  LucidePackage,
+  LucidePackageSearch,
+  LucideScale,
+  LucideTable,
+} from '@lucide/angular';
 import { filter, map } from 'rxjs';
 
 import type { ContextualNavigation } from '../../navigation.config';
 
 @Component({
-  imports: [RouterLink, TranslocoPipe],
+  imports: [
+    LucideArrowLeftRight,
+    LucideChartLine,
+    LucideGlobe,
+    LucideListFilter,
+    LucideMap,
+    LucideMapPin,
+    LucidePackage,
+    LucidePackageSearch,
+    LucideScale,
+    LucideTable,
+    RouterLink,
+    TranslocoPipe,
+  ],
   selector: 'app-sidebar',
   styleUrl: './sidebar.css',
   templateUrl: './sidebar.html',
