@@ -20,7 +20,7 @@
       (focus)="onFocus()"
       (keydown)="onKeydown($event)"
     />
-    @if (query()) {
+    @if (displayValue()) {
       <button
         class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-tl-primary underline-offset-2 hover:underline"
         type="button"

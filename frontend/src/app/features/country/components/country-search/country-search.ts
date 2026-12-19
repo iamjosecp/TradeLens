@@ -87,7 +87,7 @@ export class CountrySearch {
   }
 
   protected selectCountry(country: Country): void {
-    this.query.set(country.name);
+    this.query.set('');
     this.isOpen.set(false);
     this.countrySelected.emit(country);
   }

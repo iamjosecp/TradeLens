@@ -42,6 +42,9 @@ describe('CountrySearch', () => {
     fixture.componentRef.setInput('inputId', inputId);
     fixture.componentRef.setInput('labelKey', labelKey);
     fixture.detectChanges();
+    fixture.componentInstance.countrySelected.subscribe((country) =>
+      fixture.componentRef.setInput('selectedId', country?.id ?? null),
+    );
     const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
     return { fixture, input };
   }
@@ -62,6 +65,7 @@ describe('CountrySearch', () => {
     input.focus();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[role="option"]')?.id).toBe('trade-partner-search-option-0');
+    expect(fixture.nativeElement.querySelector('#trade-partner-search-option-1')?.getAttribute('aria-selected')).toBe('true');
     fixture.destroy();
   });
 
@@ -79,14 +83,14 @@ describe('CountrySearch', () => {
     fixture.destroy();
   });
 
-  it('matches country codes case-insensitively and marks the selected country', () => {
+  it('matches country codes case-insensitively and clears a previous selection while typing', () => {
     const { fixture, input } = createSearch('CL');
     input.value = 'cl';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     const option = fixture.nativeElement.querySelector('[role="option"]') as HTMLButtonElement;
     expect(option.textContent).toContain('Chile');
-    expect(option.getAttribute('aria-selected')).toBe('true');
+    expect(option.getAttribute('aria-selected')).toBe('false');
     fixture.destroy();
   });
 
@@ -129,10 +133,7 @@ describe('CountrySearch', () => {
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     const selected: Array<Country | null> = [];
-    fixture.componentInstance.countrySelected.subscribe((country) => {
-      selected.push(country);
-      fixture.componentRef.setInput('selectedId', country?.id ?? null);
-    });
+    fixture.componentInstance.countrySelected.subscribe((country) => selected.push(country));
     (fixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
     fixture.detectChanges();
     expect(input.value).toBe('');
