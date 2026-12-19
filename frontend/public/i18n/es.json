@@ -179,6 +179,15 @@
       "chartLabel": "{{series}} · {{count}} periodos",
       "loadError": "No se pudo cargar la evolución comercial.",
       "empty": "No hay observaciones temporales para esta consulta."
+    },
+    "partners": {
+      "title": "Principales socios comerciales",
+      "description": "Economías socias principales en la serie compatible seleccionada.",
+      "selectLabel": "Filtrar por socio",
+      "selectPlaceholder": "Selecciona un socio para filtrar",
+      "chartLabel": "Principales socios · {{count}} economías",
+      "loadError": "No se pudieron cargar los socios comerciales.",
+      "empty": "No hay agregados de socios para esta consulta."
     }
   },
   "countries": {

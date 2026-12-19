@@ -179,6 +179,15 @@
       "chartLabel": "{{series}} · {{count}} periods",
       "loadError": "The trade trend could not be loaded.",
       "empty": "No time-series observations match this query."
+    },
+    "partners": {
+      "title": "Top trading partners",
+      "description": "Leading partner economies in the selected compatible series.",
+      "selectLabel": "Filter by a partner",
+      "selectPlaceholder": "Select a partner to filter",
+      "chartLabel": "Top trading partners · {{count}} economies",
+      "loadError": "Trading partners could not be loaded.",
+      "empty": "No partner aggregates match this query."
     }
   },
   "countries": {
