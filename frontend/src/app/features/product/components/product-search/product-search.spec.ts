@@ -31,11 +31,20 @@ describe('ProductSearch', () => {
     }).compileComponents();
   });
 
-  function createSearch(selectedId: string | null = null) {
+  function createSearch(
+    selectedId: string | null = null,
+    inputId = 'product-search',
+    labelKey = 'products.search.label',
+  ) {
     const fixture = TestBed.createComponent(ProductSearch);
     fixture.componentRef.setInput('products', products);
     fixture.componentRef.setInput('selectedId', selectedId);
+    fixture.componentRef.setInput('inputId', inputId);
+    fixture.componentRef.setInput('labelKey', labelKey);
     fixture.detectChanges();
+    fixture.componentInstance.productSelected.subscribe((product) =>
+      fixture.componentRef.setInput('selectedId', product?.id ?? null),
+    );
     return { fixture, input: fixture.nativeElement.querySelector('input') as HTMLInputElement };
   }
 
@@ -43,6 +52,18 @@ describe('ProductSearch', () => {
     const { fixture, input } = createSearch();
     expect(fixture.nativeElement.textContent).toContain('Search products');
     expect(input.getAttribute('role')).toBe('combobox');
+    fixture.destroy();
+  });
+
+  it('supports independent accessible IDs and displays an externally selected product', () => {
+    const { fixture, input } = createSearch('090111', 'comparison-product-first', 'products.comparison.firstProduct');
+    expect(input.id).toBe('comparison-product-first');
+    expect(input.getAttribute('aria-controls')).toBe('comparison-product-first-listbox');
+    expect(input.value).toBe('090111 · Coffee beans');
+    expect(fixture.nativeElement.textContent).toContain('First product');
+    input.focus();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[role="option"]')?.id).toBe('comparison-product-first-option-0');
     fixture.destroy();
   });
 
@@ -70,12 +91,16 @@ describe('ProductSearch', () => {
 
   it('matches codes and preserves leading zeros as text', () => {
     const { fixture, input } = createSearch('090111');
+    input.focus();
+    fixture.detectChanges();
+    const selectedOption = fixture.nativeElement.querySelector('[role="option"]') as HTMLButtonElement;
+    expect(selectedOption.getAttribute('aria-selected')).toBe('true');
+
     input.value = '090111';
     input.dispatchEvent(new Event('input'));
     fixture.detectChanges();
     const option = fixture.nativeElement.querySelector('[role="option"]') as HTMLButtonElement;
     expect(option.textContent).toContain('090111');
-    expect(option.getAttribute('aria-selected')).toBe('true');
     expect(typeof products[0]?.id).toBe('string');
     fixture.destroy();
   });

@@ -13,11 +13,19 @@ import type { Product } from '../../models/product';
 export class ProductSearch {
   readonly products = input<readonly Product[]>([]);
   readonly selectedId = input<string | null>(null);
+  readonly inputId = input('product-search');
+  readonly labelKey = input('products.search.label');
+  readonly placeholderKey = input('products.search.placeholder');
   readonly productSelected = output<Product | null>();
 
   protected readonly query = signal('');
   protected readonly isOpen = signal(false);
   protected readonly activeIndex = signal(0);
+  protected readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  protected readonly displayValue = computed(() => {
+    const selectedProduct = this.products().find((product) => product.id === this.selectedId());
+    return selectedProduct ? `${selectedProduct.id} · ${selectedProduct.name}` : this.query();
+  });
   protected readonly results = computed(() => {
     const query = normalize(this.query());
     const products = this.products();
@@ -76,7 +84,7 @@ export class ProductSearch {
   }
 
   protected selectProduct(product: Product): void {
-    this.query.set(`${product.id} · ${product.name}`);
+    this.query.set('');
     this.isOpen.set(false);
     this.productSelected.emit(product);
   }

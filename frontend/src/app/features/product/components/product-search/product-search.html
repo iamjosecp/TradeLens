@@ -1,21 +1,21 @@
 <div class="grid gap-2" (focusout)="onFocusOut($event)">
-  <label for="product-search" class="text-label font-semibold text-tl-muted">
-    {{ 'products.search.label' | transloco }}
+  <label [for]="inputId()" class="text-label font-semibold text-tl-muted">
+    {{ labelKey() | transloco }}
   </label>
 
   <div class="relative">
     <input
-      id="product-search"
+      [id]="inputId()"
       class="min-h-11 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 pr-20 text-tl-text placeholder:text-tl-muted"
       type="search"
       role="combobox"
       autocomplete="off"
       aria-autocomplete="list"
-      aria-controls="product-search-listbox"
+      [attr.aria-controls]="listboxId()"
       [attr.aria-expanded]="isOpen()"
-      [attr.aria-activedescendant]="isOpen() && results().length ? 'product-search-option-' + activeIndex() : null"
-      [attr.placeholder]="'products.search.placeholder' | transloco"
-      [value]="query()"
+      [attr.aria-activedescendant]="isOpen() && results().length ? inputId() + '-option-' + activeIndex() : null"
+      [attr.placeholder]="placeholderKey() | transloco"
+      [value]="displayValue()"
       (input)="onInput($event)"
       (focus)="onFocus()"
       (keydown)="onKeydown($event)"
@@ -32,7 +32,7 @@
 
     @if (isOpen()) {
       <div
-        id="product-search-listbox"
+        [id]="listboxId()"
         class="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto border border-tl-border bg-tl-surface text-tl-text shadow-panel"
         role="listbox"
         [attr.aria-label]="'products.search.resultsLabel' | transloco"
@@ -42,7 +42,7 @@
             <button
               class="grid min-h-12 w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 px-3 py-2 text-left transition-colors hover:bg-tl-surface-alt"
               [class.bg-tl-surface-alt]="index === activeIndex()"
-              [id]="'product-search-option-' + index"
+              [id]="inputId() + '-option-' + index"
               [attr.aria-selected]="product.id === selectedId()"
               role="option"
               type="button"
