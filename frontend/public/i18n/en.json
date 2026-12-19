@@ -177,6 +177,11 @@
       "loading": "Loading countries…",
       "loadError": "Country information could not be loaded.",
       "empty": "No countries are available."
+    },
+    "profile": {
+      "title": "Country profile",
+      "code": "Code",
+      "empty": "Select a country from the directory."
     }
   },
   "products": {
