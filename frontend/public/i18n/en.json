@@ -152,6 +152,21 @@
   "dashboard": {
     "title": "Global trade overview",
     "subtitle": "A clear view of trade flows across markets and time.",
+    "map": {
+      "title": "Trade relationships",
+      "description": "Reported commercial links between economies; lines do not represent transport routes.",
+      "accessibleLabel": "Interactive map of reported trade relationships",
+      "loadError": "Trade relationships could not be loaded.",
+      "unavailable": "This browser cannot display the interactive map. The selected trade series remains available in the analysis view.",
+      "truncated": "Showing at most the first {{limit}} relationships returned by the API.",
+      "relationshipCount": "{{count}} mapped relationships",
+      "unmapped": "{{count}} relationship(s) use geographic codes not present in the map data.",
+      "legend": "Highlighted countries have a reported relationship in this series.",
+      "attribution": "Map: Natural Earth",
+      "zoomIn": "Zoom in on the map",
+      "zoomOut": "Zoom out on the map",
+      "reset": "Reset map view"
+    },
     "series": {
       "label": "Trade series"
     },

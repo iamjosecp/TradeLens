@@ -152,6 +152,21 @@
   "dashboard": {
     "title": "Panorama del comercio global",
     "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "map": {
+      "title": "Relaciones comerciales",
+      "description": "Vínculos comerciales declarados entre economías; las líneas no representan rutas de transporte.",
+      "accessibleLabel": "Mapa interactivo de relaciones comerciales declaradas",
+      "loadError": "No se pudieron cargar las relaciones comerciales.",
+      "unavailable": "Este navegador no puede mostrar el mapa interactivo. La serie seleccionada sigue disponible en la vista analítica.",
+      "truncated": "Se muestran como máximo las primeras {{limit}} relaciones devueltas por la API.",
+      "relationshipCount": "{{count}} relaciones ubicadas",
+      "unmapped": "{{count}} relación(es) usan códigos geográficos que no están en los datos del mapa.",
+      "legend": "Los países resaltados tienen una relación declarada en esta serie.",
+      "attribution": "Mapa: Natural Earth",
+      "zoomIn": "Acercar el mapa",
+      "zoomOut": "Alejar el mapa",
+      "reset": "Restablecer vista del mapa"
+    },
     "series": {
       "label": "Serie comercial"
     },
