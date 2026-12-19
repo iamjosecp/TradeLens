@@ -112,6 +112,28 @@
       "quarantined": "Quarantined",
       "openDataset": "Open dataset in Eurostat"
     },
+    "explore": {
+      "title": "Choose your next view",
+      "description": "Start with the broad picture, then focus on economies, product groups or reported transactions.",
+      "dashboard": {
+        "title": "Global overview",
+        "description": "Compare trade patterns across markets and time."
+      },
+      "items": {
+        "countries": {
+          "title": "Countries",
+          "description": "Explore reporting economies and their trade partners."
+        },
+        "products": {
+          "title": "Products",
+          "description": "Browse product classifications and recorded trade."
+        },
+        "trade": {
+          "title": "Trade Explorer",
+          "description": "Open reported trade observations and compare records."
+        }
+      }
+    },
     "globe": {
       "accessibleLabel": "Interactive globe with country outlines",
       "loading": "Loading the map…",

@@ -112,6 +112,28 @@
       "quarantined": "En cuarentena",
       "openDataset": "Abrir conjunto de datos en Eurostat"
     },
+    "explore": {
+      "title": "Elige tu próxima vista",
+      "description": "Empieza con el panorama general y después enfócate en economías, grupos de productos u operaciones declaradas.",
+      "dashboard": {
+        "title": "Panorama global",
+        "description": "Compara patrones comerciales entre mercados y periodos."
+      },
+      "items": {
+        "countries": {
+          "title": "Países",
+          "description": "Explora economías declarantes y sus socios comerciales."
+        },
+        "products": {
+          "title": "Productos",
+          "description": "Consulta clasificaciones de productos y comercio registrado."
+        },
+        "trade": {
+          "title": "Explorador comercial",
+          "description": "Abre observaciones comerciales declaradas y compara registros."
+        }
+      }
+    },
     "globe": {
       "accessibleLabel": "Globo interactivo con contornos de países",
       "loading": "Cargando el mapa…",
