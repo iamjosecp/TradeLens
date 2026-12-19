@@ -47,6 +47,11 @@
     "description": "Explore the connections, products and markets shaping international commerce.",
     "exploreDashboard": "Explore the dashboard",
     "updatedThrough": "Data available through {{date}}",
+    "exploreTrade": "Explore Trade Explorer",
+    "hero": {
+      "actions": "Explore TradeLens",
+      "source": "Source: Eurostat"
+    },
     "globe": {
       "accessibleLabel": "Interactive globe with country outlines",
       "loading": "Loading the map…",

@@ -47,6 +47,11 @@
     "description": "Explora las conexiones, los productos y los mercados que configuran el comercio internacional.",
     "exploreDashboard": "Explorar el panel",
     "updatedThrough": "Datos disponibles hasta {{date}}",
+    "exploreTrade": "Abrir el explorador comercial",
+    "hero": {
+      "actions": "Explorar TradeLens",
+      "source": "Fuente: Eurostat"
+    },
     "globe": {
       "accessibleLabel": "Globo interactivo con contornos de países",
       "loading": "Cargando el mapa…",
