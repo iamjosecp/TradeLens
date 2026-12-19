@@ -52,6 +52,35 @@
       "actions": "Explore TradeLens",
       "source": "Source: Eurostat"
     },
+    "features": {
+      "title": "Read trade across markets and time",
+      "description": "Move from a reporting economy to its partners, product groups, and recorded periods.",
+      "analysis": {
+        "title": "International trade analysis",
+        "description": "Compare reported imports and exports with the country, product, direction, and period in view.",
+        "action": "Open Dashboard"
+      },
+      "countries": {
+        "title": "Country intelligence",
+        "description": "Explore reporting economies and the partners represented in the trade data.",
+        "action": "Explore countries"
+      },
+      "products": {
+        "title": "Product classification and rankings",
+        "description": "Follow HS product groups across the markets and periods represented in the dataset.",
+        "action": "Browse products"
+      },
+      "relationships": {
+        "title": "Trade relationships",
+        "description": "Inspect bilateral reporting between a country and its trade partner.",
+        "action": "Open Trade Explorer"
+      },
+      "history": {
+        "title": "Historical observations",
+        "description": "Compare reported periods while keeping each indicator and unit in context.",
+        "action": "View trade over time"
+      }
+    },
     "globe": {
       "accessibleLabel": "Interactive globe with country outlines",
       "loading": "Loading the map…",

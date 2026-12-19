@@ -52,6 +52,35 @@
       "actions": "Explorar TradeLens",
       "source": "Fuente: Eurostat"
     },
+    "features": {
+      "title": "Lee el comercio entre mercados y periodos",
+      "description": "Pasa de una economía declarante a sus socios, grupos de productos y periodos registrados.",
+      "analysis": {
+        "title": "Análisis del comercio internacional",
+        "description": "Compara importaciones y exportaciones declaradas según país, producto, flujo y periodo.",
+        "action": "Abrir el panel"
+      },
+      "countries": {
+        "title": "Inteligencia por país",
+        "description": "Explora las economías declarantes y los socios representados en los datos comerciales.",
+        "action": "Explorar países"
+      },
+      "products": {
+        "title": "Clasificación y rankings de productos",
+        "description": "Sigue los grupos de productos HS en los mercados y periodos incluidos en el conjunto de datos.",
+        "action": "Consultar productos"
+      },
+      "relationships": {
+        "title": "Relaciones comerciales",
+        "description": "Consulta la declaración bilateral entre un país y su socio comercial.",
+        "action": "Abrir el explorador comercial"
+      },
+      "history": {
+        "title": "Observaciones históricas",
+        "description": "Compara los periodos declarados manteniendo cada indicador y unidad en su contexto.",
+        "action": "Ver comercio en el tiempo"
+      }
+    },
     "globe": {
       "accessibleLabel": "Globo interactivo con contornos de países",
       "loading": "Cargando el mapa…",
