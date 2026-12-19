@@ -1,0 +1,49 @@
+<section aria-labelledby="country-catalog-title">
+  <header class="mb-3 flex items-baseline justify-between gap-4 border-b border-tl-border pb-3">
+    <h2 id="country-catalog-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'countries.catalog.title' | transloco }}
+    </h2>
+    @if (!loading() && !hasError()) {
+      <span class="text-meta tabular-nums text-tl-muted">{{ sortedCountries().length }}</span>
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'countries.catalog.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 py-5" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'countries.catalog.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (sortedCountries().length === 0) {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.catalog.empty' | transloco }}</p>
+  } @else {
+    <ul class="m-0 list-none divide-y divide-tl-border p-0">
+      @for (country of sortedCountries(); track country.id) {
+        <li>
+          <button
+            class="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-2 py-3 text-left transition-colors hover:bg-tl-surface-alt"
+            [class.bg-tl-primary-container]="country.id === selectedId()"
+            [attr.aria-pressed]="country.id === selectedId()"
+            type="button"
+            (click)="select(country)"
+          >
+            <span class="truncate font-medium text-tl-text">{{ country.name }}</span>
+            <span class="row-span-2 self-center font-mono text-meta text-tl-muted">{{ country.id }}</span>
+            <span class="col-start-1 line-clamp-2 text-sm leading-5 text-tl-muted">
+              {{ country.description }}
+            </span>
+          </button>
+        </li>
+      }
+    </ul>
+  }
+</section>

@@ -39,6 +39,7 @@
     "page": "Página",
     "of": "de",
     "rows": "Filas",
+    "retry": "Reintentar",
     "routePlaceholder": "Esta ruta queda preparada para la siguiente fase de implementación."
   },
   "home": {
@@ -170,6 +171,12 @@
       "placeholder": "Buscar por nombre o código ISO",
       "resultsLabel": "Países coincidentes",
       "noResults": "No hay países que coincidan con la búsqueda."
+    },
+    "catalog": {
+      "title": "Directorio de países",
+      "loading": "Cargando países…",
+      "loadError": "No se pudo cargar la información de países.",
+      "empty": "No hay países disponibles."
     }
   },
   "products": {

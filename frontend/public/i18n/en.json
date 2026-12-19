@@ -39,6 +39,7 @@
     "page": "Page",
     "of": "of",
     "rows": "Rows",
+    "retry": "Retry",
     "routePlaceholder": "This route is prepared for the next implementation phase."
   },
   "home": {
@@ -170,6 +171,12 @@
       "placeholder": "Search by name or ISO code",
       "resultsLabel": "Matching countries",
       "noResults": "No countries match your search."
+    },
+    "catalog": {
+      "title": "Country directory",
+      "loading": "Loading countries…",
+      "loadError": "Country information could not be loaded.",
+      "empty": "No countries are available."
     }
   },
   "products": {
