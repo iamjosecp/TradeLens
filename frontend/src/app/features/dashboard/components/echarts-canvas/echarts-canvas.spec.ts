@@ -13,9 +13,8 @@ const { chartMock, initMock } = vi.hoisted(() => {
   return { chartMock, initMock: vi.fn(() => chartMock) };
 });
 
-vi.mock('echarts/core', async (importOriginal) => {
-  const original = await importOriginal<typeof import('echarts/core')>();
-  return { ...original, init: initMock, use: vi.fn() };
+vi.mock('echarts/core', () => {
+  return { init: initMock, use: vi.fn() };
 });
 
 describe('EChartsCanvas', () => {
