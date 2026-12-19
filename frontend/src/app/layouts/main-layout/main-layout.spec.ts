@@ -34,19 +34,44 @@ describe('MainLayout', () => {
 
   afterEach(() => http.verify());
 
+  function flushDashboardRequests(): void {
+    http.expectOne('/api/v1/countries').flush([]);
+    http.expectOne('/api/v1/products').flush([]);
+    for (const groupBy of ['PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP']) {
+      http
+        .expectOne(
+          (request) =>
+            request.url === '/api/v1/traders/aggregates' && request.params.get('groupBy') === groupBy,
+        )
+        .flush({
+          content: [{
+            groupBy,
+            datasetCode: 'DS-045409', frequency: 'A', flow: 'EXPORT', indicator: 'TRADE_VALUE',
+            reporterId: 'FR', partnerId: 'DE', productId: '090111', period: '2025-01-01',
+            value: 250, observationCount: 1,
+          }],
+          truncated: false,
+          limit: 500,
+        });
+    }
+  }
+
   it('keeps one global header and shows contextual navigation on analysis routes', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
+    flushDashboardRequests();
+    harness.detectChanges();
 
     expect(harness.routeNativeElement?.querySelectorAll('app-header')).toHaveLength(1);
     expect(harness.routeNativeElement?.querySelector('app-sidebar')).not.toBeNull();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
       'Global trade overview',
     );
-    expect(harness.routeNativeElement?.querySelector('main input, main select')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-dashboard-page')).not.toBeNull();
   });
 
   it('supports all requested public routes and marks the active header link', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
+    flushDashboardRequests();
     const routeTitles = [
       { path: '/dashboard', title: 'Global trade overview' },
       { path: '/countries', title: 'Countries' },
@@ -109,6 +134,7 @@ describe('MainLayout', () => {
 
   it('uses the contextual sidebar to navigate to a section fragment', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
+    flushDashboardRequests();
     const flowsLink = harness.routeNativeElement?.querySelector(
       '.section-navigation a[href="/dashboard#flows"]',
     ) as HTMLAnchorElement;

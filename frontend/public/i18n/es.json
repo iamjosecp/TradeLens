@@ -152,6 +152,16 @@
   "dashboard": {
     "title": "Panorama del comercio global",
     "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "eyebrow": "Inteligencia comercial",
+    "loadError": "No se pudieron cargar los agregados del panel.",
+    "empty": "Ningún agregado comercial coincide con estos filtros.",
+    "catalogs": {
+      "loadError": "No se pudieron cargar los listados de países y productos; los filtros no están disponibles."
+    },
+    "globe": {
+      "title": "Conexiones comerciales globales",
+      "description": "Vínculos bilaterales declarados en los resultados seleccionados. Las líneas no representan rutas de transporte."
+    },
     "map": {
       "title": "Relaciones comerciales",
       "description": "Vínculos comerciales declarados entre economías; las líneas no representan rutas de transporte.",

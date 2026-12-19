@@ -15,7 +15,14 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/home/pages/home-page/home-page').then(({ HomePage }) => HomePage),
           }
-        : page.path === 'countries'
+        : page.path === 'dashboard'
+          ? {
+              loadComponent: () =>
+                import('./features/dashboard/pages/dashboard-page/dashboard-page').then(
+                  ({ DashboardPage }) => DashboardPage,
+                ),
+            }
+          : page.path === 'countries'
           ? {
               loadComponent: () =>
                 import('./features/country/pages/country-page/country-page').then(

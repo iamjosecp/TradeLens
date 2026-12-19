@@ -152,6 +152,16 @@
   "dashboard": {
     "title": "Global trade overview",
     "subtitle": "A clear view of trade flows across markets and time.",
+    "eyebrow": "Trade intelligence",
+    "loadError": "The dashboard aggregates could not be loaded.",
+    "empty": "No trade aggregates match these filters.",
+    "catalogs": {
+      "loadError": "Country and product lists could not be loaded, so filters are unavailable."
+    },
+    "globe": {
+      "title": "Global trade connections",
+      "description": "Bilateral links reported in the selected results. Lines do not represent transport routes."
+    },
     "map": {
       "title": "Trade relationships",
       "description": "Reported commercial links between economies; lines do not represent transport routes.",
