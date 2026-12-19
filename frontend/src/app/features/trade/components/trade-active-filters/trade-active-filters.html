@@ -1,0 +1,47 @@
+@if (activeFilters().length > 0) {
+  <section class="grid gap-3" aria-labelledby="trade-active-filters-title" aria-live="polite">
+    <header
+      class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2 border-b border-tl-border pb-2"
+    >
+      <h2 id="trade-active-filters-title" class="m-0 text-label font-semibold text-tl-text">
+        {{ 'trade.activeFilters.title' | transloco }}
+        <span class="ml-1 font-mono text-meta font-normal text-tl-muted">{{
+          activeFilters().length
+        }}</span>
+      </h2>
+      <button
+        class="min-h-8 border-b border-tl-border-strong text-sm text-tl-muted hover:border-tl-primary hover:text-tl-primary"
+        type="button"
+        (click)="clearFilters()"
+      >
+        {{ 'trade.activeFilters.clearAll' | transloco }}
+      </button>
+    </header>
+
+    <ul class="m-0 flex list-none flex-wrap gap-x-4 gap-y-2 p-0">
+      @for (filter of activeFilters(); track filter.key) {
+        <li class="inline-flex min-h-9 items-center gap-1 border-b border-tl-border px-1 py-1">
+          <span [id]="'active-filter-' + filter.key + '-label'" class="text-meta text-tl-muted">
+            {{ filter.labelKey | transloco }}
+          </span>
+          <span
+            [id]="'active-filter-' + filter.key + '-value'"
+            class="text-sm font-medium text-tl-text"
+          >
+            {{ filter.value }}
+          </span>
+          <button
+            class="grid min-h-8 min-w-8 place-items-center text-tl-muted hover:bg-tl-surface-alt hover:text-tl-text"
+            type="button"
+            [attr.aria-labelledby]="
+              'active-filter-' + filter.key + '-label active-filter-' + filter.key + '-value'
+            "
+            (click)="removeFilter(filter.key)"
+          >
+            <svg lucideX aria-hidden="true" [size]="15" [strokeWidth]="1.8"></svg>
+          </button>
+        </li>
+      }
+    </ul>
+  </section>
+}

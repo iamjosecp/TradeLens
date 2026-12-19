@@ -321,6 +321,13 @@
       "invalidValueRange": "Enter finite values and ensure the minimum does not exceed the maximum.",
       "apply": "Apply filters",
       "reset": "Reset filters"
+    },
+    "activeFilters": {
+      "title": "Applied criteria",
+      "clearAll": "Clear all",
+      "reporterName": "Reporting country name",
+      "minimumValue": "Minimum value",
+      "maximumValue": "Maximum value"
     }
   },
   "filters": {
