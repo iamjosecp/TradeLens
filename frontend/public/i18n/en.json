@@ -164,7 +164,13 @@
     "exports": "Exports",
     "imports": "Imports",
     "balance": "Trade balance",
-    "topPartners": "Top partners"
+    "topPartners": "Top partners",
+    "search": {
+      "label": "Find a country",
+      "placeholder": "Search by name or ISO code",
+      "resultsLabel": "Matching countries",
+      "noResults": "No countries match your search."
+    }
   },
   "products": {
     "title": "Products",

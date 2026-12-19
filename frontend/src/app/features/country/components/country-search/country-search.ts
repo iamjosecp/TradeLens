@@ -1,0 +1,100 @@
+import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { TranslocoPipe } from '@jsverse/transloco';
+
+import type { Country } from '../../models/country';
+
+@Component({
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  imports: [TranslocoPipe],
+  selector: 'app-country-search',
+  templateUrl: './country-search.html',
+  host: { class: 'block' },
+})
+export class CountrySearch {
+  readonly countries = input<readonly Country[]>([]);
+  readonly selectedId = input<string | null>(null);
+  readonly countrySelected = output<Country | null>();
+
+  protected readonly query = signal('');
+  protected readonly isOpen = signal(false);
+  protected readonly activeIndex = signal(0);
+  protected readonly results = computed(() => {
+    const query = normalize(this.query());
+    const countries = this.countries();
+    const matches = query
+      ? countries.filter((country) =>
+          normalize(`${country.name} ${country.id} ${country.description}`).includes(query),
+        )
+      : countries;
+    return matches.slice(0, 8);
+  });
+
+  protected onInput(event: Event): void {
+    this.query.set((event.target as HTMLInputElement).value);
+    this.activeIndex.set(0);
+    this.isOpen.set(true);
+    this.countrySelected.emit(null);
+  }
+
+  protected onFocus(): void {
+    this.isOpen.set(true);
+  }
+
+  protected onFocusOut(event: FocusEvent): void {
+    const nextTarget = event.relatedTarget;
+    const currentTarget = event.currentTarget;
+    if (
+      !(nextTarget instanceof Node) ||
+      !(currentTarget instanceof HTMLElement) ||
+      !currentTarget.contains(nextTarget)
+    ) {
+      this.isOpen.set(false);
+    }
+  }
+
+  protected onKeydown(event: KeyboardEvent): void {
+    if (event.key === 'Escape') {
+      this.isOpen.set(false);
+      return;
+    }
+
+    if (event.key === 'ArrowDown') {
+      event.preventDefault();
+      this.isOpen.set(true);
+      this.activeIndex.update((index) => Math.min(index + 1, Math.max(this.results().length - 1, 0)));
+      return;
+    }
+
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      this.activeIndex.update((index) => Math.max(index - 1, 0));
+      return;
+    }
+
+    if (event.key === 'Enter' && this.isOpen()) {
+      event.preventDefault();
+      const country = this.results()[this.activeIndex()];
+      if (country) this.selectCountry(country);
+    }
+  }
+
+  protected selectCountry(country: Country): void {
+    this.query.set(country.name);
+    this.isOpen.set(false);
+    this.countrySelected.emit(country);
+  }
+
+  protected clear(): void {
+    this.query.set('');
+    this.activeIndex.set(0);
+    this.isOpen.set(false);
+    this.countrySelected.emit(null);
+  }
+}
+
+function normalize(value: string): string {
+  return value
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .toLocaleLowerCase();
+}

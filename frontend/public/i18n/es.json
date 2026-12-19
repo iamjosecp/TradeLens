@@ -164,7 +164,13 @@
     "exports": "Exportaciones",
     "imports": "Importaciones",
     "balance": "Saldo comercial",
-    "topPartners": "Principales socios"
+    "topPartners": "Principales socios",
+    "search": {
+      "label": "Buscar un país",
+      "placeholder": "Buscar por nombre o código ISO",
+      "resultsLabel": "Países coincidentes",
+      "noResults": "No hay países que coincidan con la búsqueda."
+    }
   },
   "products": {
     "title": "Productos",
