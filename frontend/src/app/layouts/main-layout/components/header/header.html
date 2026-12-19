@@ -12,7 +12,9 @@
       (click)="closeMobileNavigation()"
     >
       <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
-      <span class="brand-name text-xl font-bold tracking-[-0.035em] max-[860px]:text-lg">TradeLens</span>
+      <span class="brand-name text-xl font-bold tracking-[-0.035em] max-[860px]:text-lg"
+        >TradeLens</span
+      >
     </a>
 
     <nav
@@ -26,7 +28,12 @@
           class="navigation-link relative inline-flex items-center px-2 text-sm font-medium text-tl-sidebar-muted no-underline transition-colors duration-150 hover:text-tl-sidebar-text max-[860px]:min-h-11 max-[860px]:rounded-control max-[860px]:px-3"
           [routerLink]="item.path"
           routerLinkActive="is-active"
-          [routerLinkActiveOptions]="{ exact: true }"
+          [routerLinkActiveOptions]="{
+            paths: 'exact',
+            queryParams: 'ignored',
+            matrixParams: 'ignored',
+            fragment: 'ignored',
+          }"
           ariaCurrentWhenActive="page"
           (click)="closeMobileNavigation()"
         >
@@ -35,7 +42,9 @@
       }
     </nav>
 
-    <div class="global-controls flex shrink-0 items-center gap-2 max-[860px]:ml-auto max-[860px]:gap-1">
+    <div
+      class="global-controls flex shrink-0 items-center gap-2 max-[860px]:ml-auto max-[860px]:gap-1"
+    >
       <div
         class="language-selector inline-flex items-center rounded-control border border-white/25 p-0.5"
         role="group"
@@ -67,7 +76,12 @@
         mat-icon-button
         class="icon-control theme-control text-tl-sidebar-text"
         type="button"
-        [attr.aria-label]="(theme() === 'dark' ? 'accessibility.switchToLightTheme' : 'accessibility.switchToDarkTheme') | transloco"
+        [attr.aria-label]="
+          (theme() === 'dark'
+            ? 'accessibility.switchToLightTheme'
+            : 'accessibility.switchToDarkTheme'
+          ) | transloco
+        "
         (click)="toggleTheme()"
       >
         @if (theme() === 'dark') {
@@ -84,7 +98,12 @@
         type="button"
         [attr.aria-expanded]="mobileNavigationOpen()"
         aria-controls="primary-navigation"
-        [attr.aria-label]="(mobileNavigationOpen() ? 'accessibility.closeNavigation' : 'accessibility.openNavigation') | transloco"
+        [attr.aria-label]="
+          (mobileNavigationOpen()
+            ? 'accessibility.closeNavigation'
+            : 'accessibility.openNavigation'
+          ) | transloco
+        "
         (click)="toggleMobileNavigation()"
       >
         @if (mobileNavigationOpen()) {

@@ -20,6 +20,7 @@
       "productProfile": "Perfil del producto",
       "leadingMarkets": "Mercados principales",
       "tradeObservations": "Observaciones",
+      "tradeFilters": "Filtros",
       "tradeBalance": "Balanza comercial"
     }
   },
@@ -367,6 +368,11 @@
       "indicator": "Indicador",
       "allIndicators": "Todos los indicadores",
       "unitUnavailable": "La API no devuelve la etiqueta de unidad de este indicador."
+    },
+    "catalogs": {
+      "loading": "Cargando los filtros de países y productos…",
+      "countriesUnavailable": "No se pudo cargar la lista de países.",
+      "productsUnavailable": "No se pudo cargar la lista de productos."
     }
   },
   "filters": {

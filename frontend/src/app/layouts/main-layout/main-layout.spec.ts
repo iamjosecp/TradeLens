@@ -39,7 +39,9 @@ describe('MainLayout', () => {
 
     expect(harness.routeNativeElement?.querySelectorAll('app-header')).toHaveLength(1);
     expect(harness.routeNativeElement?.querySelector('app-sidebar')).not.toBeNull();
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Global trade overview');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'Global trade overview',
+    );
     expect(harness.routeNativeElement?.querySelector('main input, main select')).toBeNull();
   });
 
@@ -61,12 +63,33 @@ describe('MainLayout', () => {
         http.expectOne('/api/v1/products').flush([]);
         http.expectOne('/api/v1/countries').flush([]);
       }
+      if (route.path === '/trade') {
+        http.expectOne('/api/v1/countries').flush([]);
+        http.expectOne('/api/v1/products').flush([]);
+        http
+          .expectOne((request) => request.url === '/api/v1/traders/search')
+          .flush({
+            content: [],
+            page: { number: 0, size: 50, totalElements: 0, totalPages: 0 },
+          });
+      }
       harness.detectChanges();
 
       expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(route.title);
       expect(harness.routeNativeElement?.querySelector('app-sidebar')).not.toBeNull();
-      expect(harness.routeNativeElement?.querySelector('.primary-navigation a[aria-current="page"]')?.textContent)
-        .toContain(route.title === 'Global trade overview' ? 'Dashboard' : route.title);
+      expect(
+        harness.routeNativeElement?.querySelector('.primary-navigation a[aria-current="page"]')
+          ?.textContent,
+      ).toContain(route.title === 'Global trade overview' ? 'Dashboard' : route.title);
+      if (route.path === '/trade') {
+        expect(harness.routeNativeElement?.querySelector('#filters')).not.toBeNull();
+        expect(harness.routeNativeElement?.querySelector('#observations')).not.toBeNull();
+        expect(
+          harness.routeNativeElement?.querySelector(
+            '.section-navigation a[href="/trade#trade-flows"]',
+          ),
+        ).toBeNull();
+      }
     }
 
     await harness.navigateByUrl('/');
@@ -77,7 +100,9 @@ describe('MainLayout', () => {
     harness.detectChanges();
 
     expect(harness.routeNativeElement?.querySelector('app-sidebar')).toBeNull();
-    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('See the world through trade');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(
+      'See the world through trade',
+    );
     expect(harness.routeNativeElement?.querySelectorAll('.primary-navigation a')).toHaveLength(5);
     expect(harness.routeNativeElement?.textContent).not.toContain('Ingestions');
   });

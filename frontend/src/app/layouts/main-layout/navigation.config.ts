@@ -67,9 +67,8 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.trade',
       items: [
+        { id: 'filters', labelKey: 'navigation.sections.tradeFilters' },
         { id: 'observations', labelKey: 'navigation.sections.tradeObservations' },
-        { id: 'trade-flows', labelKey: 'navigation.sections.tradeFlows' },
-        { id: 'balance', labelKey: 'navigation.sections.tradeBalance' },
       ],
     },
   },

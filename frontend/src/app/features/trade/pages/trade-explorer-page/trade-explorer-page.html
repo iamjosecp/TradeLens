@@ -1,0 +1,89 @@
+<div class="mx-auto grid min-w-0 max-w-[96rem] gap-8">
+  <header class="max-w-[72ch]">
+    <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+      {{ 'trade.title' | transloco }}
+    </h1>
+    <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'trade.subtitle' | transloco }}</p>
+  </header>
+
+  <section id="filters" class="grid min-w-0 gap-4 border-b border-tl-border pb-6 scroll-mt-6">
+    @if (countriesLoading() || productsLoading()) {
+      <p class="m-0 text-sm text-tl-muted" role="status" aria-live="polite">
+        {{ 'trade.catalogs.loading' | transloco }}
+      </p>
+    }
+    @if (countriesError()) {
+      <div class="flex flex-wrap items-center justify-between gap-3" role="alert">
+        <p class="m-0 text-sm text-tl-muted">
+          {{ 'trade.catalogs.countriesUnavailable' | transloco }}
+        </p>
+        <button
+          class="min-h-9 border-b border-tl-primary text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+          type="button"
+          (click)="retryCountries()"
+        >
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
+    }
+    @if (productsError()) {
+      <div class="flex flex-wrap items-center justify-between gap-3" role="alert">
+        <p class="m-0 text-sm text-tl-muted">
+          {{ 'trade.catalogs.productsUnavailable' | transloco }}
+        </p>
+        <button
+          class="min-h-9 border-b border-tl-primary text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+          type="button"
+          (click)="retryProducts()"
+        >
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
+    }
+
+    <app-trade-filters
+      [countries]="countries()"
+      [products]="products()"
+      [filters]="facade.filters()"
+      (filtersApplied)="applyFilters($event)"
+      (filtersReset)="resetFilters()"
+    />
+  </section>
+
+  <section id="observations" class="grid min-w-0 gap-5 scroll-mt-6">
+    <app-trade-active-filters
+      [filters]="facade.filters()"
+      [countries]="countries()"
+      [products]="products()"
+      (filterRemoved)="removeFilter($event)"
+      (filtersCleared)="resetFilters()"
+    />
+
+    <app-trade-results-summary
+      [metadata]="facade.pageResponse()"
+      [filters]="facade.filters()"
+      [hasSearched]="facade.hasSearched()"
+      [loading]="facade.loading()"
+      [hasError]="facade.error() !== null"
+    />
+
+    <app-trade-observation-table
+      [observations]="facade.results()"
+      [countries]="countries()"
+      [products]="products()"
+      [loading]="facade.loading()"
+      [hasError]="facade.error() !== null"
+      [hasSearched]="facade.hasSearched()"
+      [sort]="facade.sort()"
+      (sortChanged)="setSort($event)"
+      (retry)="retrySearch()"
+    />
+
+    <app-trade-pagination
+      [metadata]="facade.pageResponse()"
+      [loading]="facade.loading()"
+      (pageChanged)="setPage($event)"
+      (pageSizeChanged)="setPageSize($event)"
+    />
+  </section>
+</div>

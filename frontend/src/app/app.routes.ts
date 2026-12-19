@@ -18,7 +18,9 @@ export const routes: Routes = [
         : page.path === 'countries'
           ? {
               loadComponent: () =>
-                import('./features/country/pages/country-page/country-page').then(({ CountryPage }) => CountryPage),
+                import('./features/country/pages/country-page/country-page').then(
+                  ({ CountryPage }) => CountryPage,
+                ),
             }
           : page.path === 'products'
             ? {
@@ -27,7 +29,14 @@ export const routes: Routes = [
                     ({ ProductPage }) => ProductPage,
                   ),
               }
-            : { component: PagePlaceholder }),
+            : page.path === 'trade'
+              ? {
+                  loadComponent: () =>
+                    import('./features/trade/pages/trade-explorer-page/trade-explorer-page').then(
+                      ({ TradeExplorerPage }) => TradeExplorerPage,
+                    ),
+                }
+              : { component: PagePlaceholder }),
       data: {
         titleKey: page.titleKey,
         sections: page.contextualNavigation?.items ?? [],
