@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TradeLens · Estados de análisis</title>
+<style>
+  :root{font:14px/1.5 Inter,system-ui,sans-serif;color:#122a34;background:#e8f0f2;font-variant-numeric:tabular-nums}
+  *{box-sizing:border-box}
+  body{margin:0}
+  header{background:#101b32;color:#eaf6f7;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  header strong{font-size:20px}
+  header a{color:#eaf6f7}
+  main{max-width:1120px;margin:auto;padding:24px}
+  h1{font-size:26px;margin:0 0 4px;line-height:1.2}
+  h2{font-size:18px;margin:0 0 8px}
+  p{margin:0 0 12px;color:var(--muted,#4f6672)}
+  .themes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:24px}
+  .theme{background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:16px;min-width:0}
+  .light{--bg:#edf5f6;--surface:#fff;--line:#d8e3e4;--text:#122a34;--muted:#4f6672;--focus:#00696d;--action:#f0a77c;--on-action:#0b1922;--link:#00696d;--error:#a32d49;--skeleton:#e8f0f2}
+  .dark{--bg:#0b1922;--surface:#112631;--line:#2d454c;--text:#eaf6f7;--muted:#9fb9c2;--focus:#64d8cf;--action:#f0a77c;--on-action:#0b1922;--link:#64d8cf;--error:#f2879e;--skeleton:#183441;color-scheme:dark}
+  .states{background:var(--surface);border:1px solid var(--line);border-radius:6px}
+  section article{padding:16px}
+  article+article{border-top:1px solid var(--line)}
+  h3{margin:0 0 6px;font-size:14px}
+  .filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+  .tag{border:1px solid var(--line);border-radius:4px;padding:4px 8px;color:var(--text);font-size:12px}
+  a{text-underline-offset:3px;color:var(--link,#245bd8)}
+  a:focus-visible,summary:focus-visible,.focus{outline:none;box-shadow:none;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:3px}
+  .action{background:var(--action);color:var(--on-action);border:1px solid transparent;border-radius:4px;font-weight:650;padding:7px 12px;display:inline-block}
+  summary{cursor:pointer;width:fit-content}
+  .lines{display:grid;gap:8px}
+  .lines i{display:block;height:10px;border-radius:4px;background:var(--skeleton)}
+  .lines i:nth-child(2){width:78%}
+  .lines i:nth-child(3){width:91%}
+  .error{color:var(--error)}
+  @media(max-width:700px){.themes{grid-template-columns:1fr}main{padding:16px}}
+</style>
+<header><strong>TradeLens</strong><a href="prototype.html">Abrir prototipo de diseño</a></header>
+<main>
+  <h1>Estados de análisis</h1>
+  <p>Ejemplos de foco, filtros y mensajes en ambos temas.</p>
+  <div class="themes">
+    <section class="theme light" aria-labelledby="light">
+      <h2 id="light">Tema claro</h2>
+      <div class="states">
+        <article><h3>Foco por teclado</h3><button class="action focus" type="button">Aplicar filtros</button></article>
+        <article><h3>Filtros aplicados</h3><details><summary>2 filtros activos</summary><p class="filters"><span class="tag">Declarante: España</span><span class="tag">Periodo: ene–mar 2026</span></p></details></article>
+        <article><h3>Cargando observaciones</h3><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></article>
+        <article><h3>Sin observaciones</h3><p>Amplía el periodo o quita un filtro para buscar de nuevo.</p></article>
+        <article><h3 class="error">Error al cargar las observaciones</h3><p>Los filtros siguen aplicados. Puedes reintentar la consulta.</p><span class="action">Reintentar</span></article>
+      </div>
+    </section>
+    <section class="theme dark" aria-labelledby="dark">
+      <h2 id="dark">Tema oscuro</h2>
+      <div class="states">
+        <article><h3>Foco por teclado</h3><button class="action focus" type="button">Aplicar filtros</button></article>
+        <article><h3>Filtros aplicados</h3><details><summary>2 filtros activos</summary><p class="filters"><span class="tag">Declarante: España</span><span class="tag">Periodo: ene–mar 2026</span></p></details></article>
+        <article><h3>Cargando observaciones</h3><div class="lines" aria-hidden="true"><i></i><i></i><i></i></div></article>
+        <article><h3>Sin observaciones</h3><p>Amplía el periodo o quita un filtro para buscar de nuevo.</p></article>
+        <article><h3 class="error">Error al cargar las observaciones</h3><p>Los filtros siguen aplicados. Puedes reintentar la consulta.</p><span class="action">Reintentar</span></article>
+      </div>
+    </section>
+  </div>
+</main>
+</html>
