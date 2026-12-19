@@ -1,0 +1,112 @@
+<div class="mx-auto grid min-w-0 max-w-[88rem] gap-12">
+  <section
+    id="catalog"
+    class="grid min-w-0 gap-8 lg:grid-cols-[minmax(16rem,0.72fr)_minmax(0,1.28fr)] lg:items-start"
+  >
+    <header class="min-w-0 max-w-[35rem]">
+      <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+        {{ 'products.title' | transloco }}
+      </h1>
+      <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'products.subtitle' | transloco }}</p>
+      <app-product-search
+        class="mt-6 min-w-0"
+        [products]="facade.products()"
+        [selectedId]="facade.selectedProductId()"
+        (productSelected)="selectProduct($event)"
+      />
+    </header>
+
+    <app-product-catalog
+      [products]="facade.products()"
+      [selectedId]="facade.selectedProductId()"
+      [loading]="facade.productsLoading()"
+      [hasError]="facade.productsError() !== null"
+      (productSelected)="selectProduct($event)"
+      (retry)="retryProducts()"
+    />
+  </section>
+
+  <section id="product-profile" class="grid min-w-0 gap-7 scroll-mt-6">
+    @if (facade.productLoading()) {
+      <p class="m-0 py-4 text-sm text-tl-muted" role="status" aria-live="polite">
+        {{ 'products.profile.loading' | transloco }}
+      </p>
+    } @else if (facade.productError()) {
+      <div
+        class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-4"
+        role="alert"
+      >
+        <p class="m-0 text-sm text-tl-muted">{{ 'products.profile.loadError' | transloco }}</p>
+        <button
+          class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+          type="button"
+          (click)="retryProduct()"
+        >
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
+    } @else {
+      <app-product-overview [product]="facade.selectedProduct()" />
+    }
+
+    @if (facade.selectedProduct()) {
+      <app-product-trade-analysis
+        [aggregates]="facade.tradeAggregates()"
+        [countries]="countries()"
+        [loading]="facade.aggregatesLoading()"
+        [hasError]="facade.aggregatesError() !== null"
+        (load)="loadTradeAnalysis($event)"
+        (retry)="retryTradeAnalysis()"
+      />
+    }
+  </section>
+
+  <section id="markets" class="grid min-w-0 gap-6 scroll-mt-6">
+    <div class="grid min-w-0 gap-4 border-b border-tl-border pb-5">
+      <header class="min-w-0">
+        <h2 class="m-0 text-section font-semibold text-tl-text">
+          {{ 'products.comparison.title' | transloco }}
+        </h2>
+        <p class="mb-0 mt-2 min-w-0 max-w-[72ch] text-sm leading-6 text-tl-muted">
+          {{ 'products.comparison.selectorHint' | transloco }}
+        </p>
+      </header>
+
+      <div class="grid min-w-0 gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+        <app-product-search
+          class="min-w-0"
+          inputId="product-comparison-search-first"
+          labelKey="products.comparison.firstProduct"
+          [products]="facade.products()"
+          [selectedId]="firstComparisonProduct() || null"
+          (productSelected)="setComparisonProduct(0, $event)"
+        />
+        <app-product-search
+          class="min-w-0"
+          inputId="product-comparison-search-second"
+          labelKey="products.comparison.secondProduct"
+          [products]="facade.products()"
+          [selectedId]="secondComparisonProduct() || null"
+          (productSelected)="setComparisonProduct(1, $event)"
+        />
+        <button
+          class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="facade.comparisonProductIds().length !== 2 || facade.comparisonLoading()"
+          (click)="loadComparison()"
+        >
+          {{ 'products.comparison.compare' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    <app-product-comparison
+      [comparison]="facade.comparisonAggregates()"
+      [products]="facade.products()"
+      [countries]="countries()"
+      [loading]="facade.comparisonLoading()"
+      [hasError]="facade.comparisonError() !== null"
+      (retry)="retryComparison()"
+    />
+  </section>
+</div>

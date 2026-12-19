@@ -1,14 +1,16 @@
-<section class="grid gap-5" aria-labelledby="product-analysis-filters-title">
-  <div class="grid gap-4 border-b border-tl-border pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
-    <div>
+<section class="grid min-w-0 gap-5" aria-labelledby="product-analysis-filters-title">
+  <div
+    class="grid min-w-0 gap-4 border-b border-tl-border pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end"
+  >
+    <div class="min-w-0">
       <h2 id="product-analysis-filters-title" class="m-0 text-section font-semibold text-tl-text">
         {{ 'products.analysis.title' | transloco }}
       </h2>
-      <p class="mb-0 mt-2 max-w-[68ch] text-sm leading-6 text-tl-muted">
+      <p class="mb-0 mt-2 min-w-0 max-w-[68ch] text-sm leading-6 text-tl-muted">
         {{ 'products.analysis.periodHint' | transloco }}
       </p>
     </div>
-    <div class="grid gap-3 sm:grid-cols-[10rem_10rem_auto] sm:items-end">
+    <div class="grid min-w-0 gap-3 sm:grid-cols-[10rem_10rem_auto] sm:items-end">
       <label class="grid gap-1 text-label text-tl-muted">
         {{ 'common.from' | transloco }}
         <input

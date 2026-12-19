@@ -89,6 +89,23 @@ describe('ProductComparison', () => {
     fixture.destroy();
   });
 
+  it('keeps different datasets, frequencies, and indicators in separate rows', () => {
+    const additionalSeries = [
+      { ...leftResponse.content[0]!, datasetCode: 'ANOTHER_DATASET' },
+      { ...leftResponse.content[0]!, frequency: 'M' },
+      { ...leftResponse.content[0]!, indicator: 'QUANTITY_IN_KG' },
+    ];
+    const fixture = createComparison({
+      ...comparison,
+      responses: [
+        { ...leftResponse, content: [...leftResponse.content, ...additionalSeries] },
+        rightResponse,
+      ],
+    });
+    expect(fixture.nativeElement.querySelectorAll('tbody tr')).toHaveLength(4);
+    fixture.destroy();
+  });
+
   it('shows missing records as a dash instead of zero', () => {
     const oneSided: ProductComparisonAggregates = {
       ...comparison,

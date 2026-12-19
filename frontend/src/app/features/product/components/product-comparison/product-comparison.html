@@ -1,9 +1,9 @@
-<section aria-labelledby="product-comparison-title">
-  <header class="mb-3 border-b border-tl-border pb-3">
+<section class="min-w-0" aria-labelledby="product-comparison-title">
+  <header class="mb-3 min-w-0 border-b border-tl-border pb-3">
     <h2 id="product-comparison-title" class="m-0 text-section font-semibold text-tl-text">
-      {{ 'products.comparison.title' | transloco }}
+      {{ 'products.comparison.resultsTitle' | transloco }}
     </h2>
-    <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
+    <p class="mb-0 mt-2 min-w-0 max-w-[72ch] text-sm leading-6 text-tl-muted">
       {{ 'products.comparison.description' | transloco }}
     </p>
   </header>
@@ -30,7 +30,7 @@
       </p>
     }
     @if (rows().length) {
-      <div class="overflow-x-auto">
+      <div class="min-w-0 overflow-x-auto">
         <table class="w-full min-w-[42rem] border-collapse text-sm">
           <caption class="sr-only">{{ 'products.comparison.tableCaption' | transloco }}</caption>
           <thead>

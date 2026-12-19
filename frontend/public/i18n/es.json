@@ -252,7 +252,9 @@
     "profile": {
       "title": "Perfil del producto",
       "code": "Código SA/NC",
-      "empty": "Selecciona un producto del catálogo."
+      "empty": "Selecciona un producto del catálogo.",
+      "loading": "Cargando el perfil del producto…",
+      "loadError": "No se pudo cargar el perfil del producto."
     },
     "analysis": {
       "title": "Análisis comercial del producto",
@@ -262,7 +264,12 @@
     },
     "comparison": {
       "title": "Comparar productos",
+      "resultsTitle": "Comercio comparado por socio",
       "description": "Los valores se alinean solo cuando coinciden el socio, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "selectorHint": "Selecciona dos productos para comparar sus socios comerciales usando el mismo periodo aplicado en el análisis.",
+      "firstProduct": "Primer producto",
+      "secondProduct": "Segundo producto",
+      "compare": "Comparar datos",
       "partner": "Socio comercial",
       "series": "Flujo · indicador · fuente · frecuencia",
       "loadError": "No se pudo cargar la comparación de productos.",

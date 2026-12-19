@@ -20,7 +20,14 @@ export const routes: Routes = [
               loadComponent: () =>
                 import('./features/country/pages/country-page/country-page').then(({ CountryPage }) => CountryPage),
             }
-          : { component: PagePlaceholder }),
+          : page.path === 'products'
+            ? {
+                loadComponent: () =>
+                  import('./features/product/pages/product-page/product-page').then(
+                    ({ ProductPage }) => ProductPage,
+                  ),
+              }
+            : { component: PagePlaceholder }),
       data: {
         titleKey: page.titleKey,
         sections: page.contextualNavigation?.items ?? [],

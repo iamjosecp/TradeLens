@@ -57,6 +57,10 @@ describe('MainLayout', () => {
       if (route.path === '/countries') {
         http.expectOne('/api/v1/countries').flush([]);
       }
+      if (route.path === '/products') {
+        http.expectOne('/api/v1/products').flush([]);
+        http.expectOne('/api/v1/countries').flush([]);
+      }
       harness.detectChanges();
 
       expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(route.title);
