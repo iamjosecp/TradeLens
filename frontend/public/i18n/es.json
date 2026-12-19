@@ -81,6 +81,37 @@
         "action": "Ver comercio en el tiempo"
       }
     },
+    "data": {
+      "title": "Una lectura clara del alcance de los datos",
+      "description": "TradeLens mantiene visible el contexto de la fuente y separa el alcance del conjunto de datos de su procesamiento.",
+      "source": "Fuente",
+      "coverage": "Alcance geográfico",
+      "coverageDescription": "La cobertura de países y los periodos disponibles dependen de los registros del conjunto de datos Eurostat configurado.",
+      "classification": "Clasificación de productos",
+      "datasetDescriptionKnown": "Comercio de la UE desde 1988 por HS2, HS4, HS6 y CN8.",
+      "datasetDescription": "Los códigos de producto se conservan tal como los entrega el conjunto de datos de origen.",
+      "periods": "Periodos",
+      "periodsDescription": "La cobertura histórica depende de los periodos declarados por el conjunto de datos seleccionado.",
+      "latestRun": "Último procesamiento de datos",
+      "loading": "Consultando el último registro de ingesta…",
+      "loadError": "No se pudo cargar la información del último procesamiento.",
+      "retry": "Reintentar",
+      "noRuns": "Todavía no hay ejecuciones de ingesta disponibles.",
+      "dataset": "Conjunto de datos",
+      "statusLabel": "Estado",
+      "status": {
+        "completed": "Completada",
+        "failed": "Fallida",
+        "running": "En curso"
+      },
+      "sourceUpdated": "Actualización de la fuente",
+      "processedAt": "Recuperado",
+      "notReported": "No informado",
+      "inserted": "Insertados",
+      "updated": "Actualizados",
+      "quarantined": "En cuarentena",
+      "openDataset": "Abrir conjunto de datos en Eurostat"
+    },
     "globe": {
       "accessibleLabel": "Globo interactivo con contornos de países",
       "loading": "Cargando el mapa…",

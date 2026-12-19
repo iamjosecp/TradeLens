@@ -1,0 +1,138 @@
+<section
+  class="bg-tl-surface px-[clamp(1.25rem,5vw,4.5rem)] py-16 text-tl-text md:py-20"
+  aria-labelledby="home-data-title"
+>
+  <div class="mx-auto max-w-[88rem]">
+    <header
+      class="grid gap-5 md:grid-cols-[minmax(15rem,0.8fr)_minmax(20rem,1fr)] md:items-end md:gap-10"
+    >
+      <h2
+        id="home-data-title"
+        class="m-0 max-w-[15ch] text-[clamp(1.875rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]"
+      >
+        {{ 'home.data.title' | transloco }}
+      </h2>
+      <p class="mb-1 mt-0 max-w-[45rem] text-base leading-7 text-tl-muted">
+        {{ 'home.data.description' | transloco }}
+      </p>
+    </header>
+
+    <div
+      class="mt-12 grid gap-10 border-t border-tl-border pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-16"
+    >
+      <div>
+        <dl class="m-0 grid">
+          <div
+            class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+          >
+            <dt class="text-sm font-semibold">{{ 'home.data.source' | transloco }}</dt>
+            <dd class="m-0 text-sm leading-6 text-tl-muted">Eurostat</dd>
+          </div>
+          <div
+            class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+          >
+            <dt class="text-sm font-semibold">{{ 'home.data.coverage' | transloco }}</dt>
+            <dd class="m-0 text-sm leading-6 text-tl-muted">
+              {{ 'home.data.coverageDescription' | transloco }}
+            </dd>
+          </div>
+          <div
+            class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+          >
+            <dt class="text-sm font-semibold">{{ 'home.data.classification' | transloco }}</dt>
+            <dd class="m-0 text-sm leading-6 text-tl-muted">
+              {{ datasetDescriptionKey() | transloco }}
+            </dd>
+          </div>
+          <div
+            class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+          >
+            <dt class="text-sm font-semibold">{{ 'home.data.periods' | transloco }}</dt>
+            <dd class="m-0 text-sm leading-6 text-tl-muted">
+              {{ 'home.data.periodsDescription' | transloco }}
+            </dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="border-t border-tl-border pt-6 lg:border-t-0 lg:pt-0" aria-labelledby="home-run-title">
+        <h3 id="home-run-title" class="m-0 text-lg font-semibold leading-snug">
+          {{ 'home.data.latestRun' | transloco }}
+        </h3>
+
+        @if (isLoading()) {
+          <p class="mb-0 mt-4 text-sm text-tl-muted" role="status">
+            {{ 'home.data.loading' | transloco }}
+          </p>
+        } @else if (hasError()) {
+          <div class="mt-4" role="alert">
+            <p class="mb-3 mt-0 text-sm leading-6 text-tl-negative">
+              {{ 'home.data.loadError' | transloco }}
+            </p>
+            <button
+              class="inline-flex min-h-9 items-center rounded-control border border-tl-border-strong px-3 text-sm font-semibold text-tl-text hover:bg-tl-surface-alt"
+              type="button"
+              (click)="loadLatestRun()"
+            >
+              {{ 'home.data.retry' | transloco }}
+            </button>
+          </div>
+        } @else if (latestRun(); as run) {
+          <dl class="m-0 mt-4 grid grid-cols-[minmax(8rem,0.7fr)_minmax(0,1fr)] gap-x-4 gap-y-3 text-sm">
+            <dt class="text-tl-muted">{{ 'home.data.dataset' | transloco }}</dt>
+            <dd class="m-0 font-mono text-xs font-medium">{{ run.datasetCode }}</dd>
+
+            <dt class="text-tl-muted">{{ 'home.data.statusLabel' | transloco }}</dt>
+            <dd class="m-0 font-semibold" [class]="statusTone()">
+              @if (statusTranslationKey(); as statusKey) {
+                {{ statusKey | transloco }}
+              } @else {
+                {{ run.status }}
+              }
+            </dd>
+
+            <dt class="text-tl-muted">{{ 'home.data.sourceUpdated' | transloco }}</dt>
+            <dd class="m-0">
+              {{ sourceUpdatedAt() ?? ('home.data.notReported' | transloco) }}
+            </dd>
+
+            <dt class="text-tl-muted">{{ 'home.data.processedAt' | transloco }}</dt>
+            <dd class="m-0">
+              {{ retrievedAt() ?? ('home.data.notReported' | transloco) }}
+            </dd>
+          </dl>
+
+          <dl class="m-0 mt-7 grid grid-cols-3 gap-3 border-t border-tl-border pt-4">
+            <div>
+              <dt class="text-xs leading-5 text-tl-muted">{{ 'home.data.inserted' | transloco }}</dt>
+              <dd class="m-0 mt-1 text-lg font-semibold">{{ formatCount(run.recordsInserted) }}</dd>
+            </div>
+            <div>
+              <dt class="text-xs leading-5 text-tl-muted">{{ 'home.data.updated' | transloco }}</dt>
+              <dd class="m-0 mt-1 text-lg font-semibold">{{ formatCount(run.recordsUpdated) }}</dd>
+            </div>
+            <div>
+              <dt class="text-xs leading-5 text-tl-muted">{{ 'home.data.quarantined' | transloco }}</dt>
+              <dd class="m-0 mt-1 text-lg font-semibold">{{ formatCount(run.recordsQuarantined) }}</dd>
+            </div>
+          </dl>
+
+          @if (eurostatDatasetUrl(); as datasetUrl) {
+            <a
+              class="mt-5 inline-flex min-h-9 items-center text-sm font-semibold text-tl-primary underline-offset-4 hover:underline"
+              [href]="datasetUrl"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {{ 'home.data.openDataset' | transloco }}
+            </a>
+          }
+        } @else {
+          <p class="mb-0 mt-4 text-sm leading-6 text-tl-muted">
+            {{ 'home.data.noRuns' | transloco }}
+          </p>
+        }
+      </div>
+    </div>
+  </div>
+</section>

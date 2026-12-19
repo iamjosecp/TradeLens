@@ -81,6 +81,37 @@
         "action": "View trade over time"
       }
     },
+    "data": {
+      "title": "A clear record of what the data covers",
+      "description": "TradeLens keeps source context visible, so dataset scope and processing history stay distinct from analysis.",
+      "source": "Source",
+      "coverage": "Geographic scope",
+      "coverageDescription": "Country coverage and available periods follow the records in the configured Eurostat dataset.",
+      "classification": "Product classification",
+      "datasetDescriptionKnown": "EU trade since 1988 by HS2, HS4, HS6 and CN8.",
+      "datasetDescription": "Product codes are preserved as supplied by the configured source dataset.",
+      "periods": "Time periods",
+      "periodsDescription": "Historical coverage depends on the periods reported by the selected dataset.",
+      "latestRun": "Latest data processing",
+      "loading": "Checking the latest ingestion record…",
+      "loadError": "Latest processing details could not be loaded.",
+      "retry": "Retry",
+      "noRuns": "No ingestion run is available yet.",
+      "dataset": "Dataset",
+      "statusLabel": "Status",
+      "status": {
+        "completed": "Completed",
+        "failed": "Failed",
+        "running": "Running"
+      },
+      "sourceUpdated": "Source updated",
+      "processedAt": "Retrieved",
+      "notReported": "Not reported",
+      "inserted": "Inserted",
+      "updated": "Updated",
+      "quarantined": "Quarantined",
+      "openDataset": "Open dataset in Eurostat"
+    },
     "globe": {
       "accessibleLabel": "Interactive globe with country outlines",
       "loading": "Loading the map…",
