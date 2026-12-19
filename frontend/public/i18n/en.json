@@ -181,16 +181,22 @@
     "profile": {
       "title": "Country profile",
       "code": "Code",
-      "empty": "Select a country from the directory."
+      "empty": "Select a country from the directory.",
+      "loading": "Loading country profile…",
+      "loadError": "The country profile could not be loaded."
     },
     "analysis": {
       "title": "Reported trade groups",
-      "description": "Aggregated values keep dataset, frequency, trade flow, and indicator separate. Each row summarizes observations matching the query.",
+      "description": "Each row sums observations matching the selected period and keeps dataset, frequency, trade flow, and indicator separate.",
       "loadError": "The trade analysis could not be loaded.",
       "truncated": "The server returned at most {{limit}} groups; results are incomplete.",
       "empty": "No grouped trade observations are available for these criteria.",
       "notRequested": "Trade aggregates have not been requested.",
       "tableCaption": "Grouped trade values",
+      "filtersTitle": "Filter the period",
+      "periodHint": "Leave dates blank to query all recorded periods. Each row keeps its own trade flow and indicator.",
+      "load": "Load partners",
+      "invalidRange": "The start date must not be after the end date.",
       "group": "Group",
       "partner": "Partner",
       "product": "Product",
@@ -205,6 +211,11 @@
     "comparison": {
       "title": "Compare countries",
       "description": "Values align only when the trade group, source, frequency, flow, and indicator match. Missing records stay missing.",
+      "selectorHint": "Choose two countries to compare their product groups with the same period filter.",
+      "firstCountry": "First country",
+      "secondCountry": "Second country",
+      "chooseCountry": "Select a country",
+      "compare": "Compare data",
       "loadError": "Country comparison could not be loaded.",
       "truncated": "One or both result sets were truncated; the comparison is incomplete.",
       "empty": "No trade groups are available to compare.",

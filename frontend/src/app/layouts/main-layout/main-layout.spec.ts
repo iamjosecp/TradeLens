@@ -1,3 +1,5 @@
+import { provideHttpClient } from '@angular/common/http';
+import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -9,6 +11,8 @@ import spanish from '../../../../public/i18n/es.json';
 import { routes } from '../../app.routes';
 
 describe('MainLayout', () => {
+  let http: HttpTestingController;
+
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       imports: [
@@ -23,9 +27,12 @@ describe('MainLayout', () => {
           },
         }),
       ],
-      providers: [provideRouter(routes)],
+      providers: [provideRouter(routes), provideHttpClient(), provideHttpClientTesting()],
     }).compileComponents();
+    http = TestBed.inject(HttpTestingController);
   });
+
+  afterEach(() => http.verify());
 
   it('keeps one global header and shows contextual navigation on analysis routes', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
@@ -47,6 +54,9 @@ describe('MainLayout', () => {
 
     for (const route of routeTitles) {
       await harness.navigateByUrl(route.path);
+      if (route.path === '/countries') {
+        http.expectOne('/api/v1/countries').flush([]);
+      }
       harness.detectChanges();
 
       expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(route.title);
@@ -56,6 +66,10 @@ describe('MainLayout', () => {
     }
 
     await harness.navigateByUrl('/');
+    http.expectOne('/api/v1/ingestions?page=0&size=1').flush({
+      content: [],
+      page: { number: 0, size: 1, totalElements: 0, totalPages: 0 },
+    });
     harness.detectChanges();
 
     expect(harness.routeNativeElement?.querySelector('app-sidebar')).toBeNull();

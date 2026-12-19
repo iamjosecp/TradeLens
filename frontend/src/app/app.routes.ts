@@ -15,7 +15,12 @@ export const routes: Routes = [
             loadComponent: () =>
               import('./features/home/pages/home-page/home-page').then(({ HomePage }) => HomePage),
           }
-        : { component: PagePlaceholder }),
+        : page.path === 'countries'
+          ? {
+              loadComponent: () =>
+                import('./features/country/pages/country-page/country-page').then(({ CountryPage }) => CountryPage),
+            }
+          : { component: PagePlaceholder }),
       data: {
         titleKey: page.titleKey,
         sections: page.contextualNavigation?.items ?? [],

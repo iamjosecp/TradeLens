@@ -1,0 +1,157 @@
+<div class="mx-auto grid max-w-[88rem] gap-12">
+  <section id="directory" class="grid gap-8 lg:grid-cols-[minmax(16rem,0.72fr)_minmax(0,1.28fr)] lg:items-start">
+    <header class="max-w-[35rem]">
+      <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+        {{ 'countries.title' | transloco }}
+      </h1>
+      <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'countries.subtitle' | transloco }}</p>
+      <app-country-search
+        class="mt-6"
+        [countries]="facade.countries()"
+        [selectedId]="facade.selectedCountryId()"
+        (countrySelected)="selectCountry($event)"
+      />
+    </header>
+
+    <app-country-catalog
+      [countries]="facade.countries()"
+      [selectedId]="facade.selectedCountryId()"
+      [loading]="facade.countriesLoading()"
+      [hasError]="facade.countriesError() !== null"
+      (countrySelected)="selectCountry($event)"
+      (retry)="retryCountries()"
+    />
+  </section>
+
+  <section id="profile" class="grid gap-7 scroll-mt-6">
+    @if (facade.countryLoading()) {
+      <p class="m-0 py-4 text-sm text-tl-muted" role="status" aria-live="polite">
+        {{ 'countries.profile.loading' | transloco }}
+      </p>
+    } @else if (facade.countryError()) {
+      <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-4" role="alert">
+        <p class="m-0 text-sm text-tl-muted">{{ 'countries.profile.loadError' | transloco }}</p>
+        <button
+          class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+          type="button"
+          (click)="retryCountry()"
+        >
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
+    } @else {
+      <app-country-overview [country]="facade.selectedCountry()" />
+    }
+
+    @if (facade.selectedCountry()) {
+      <div class="grid gap-4 border-b border-tl-border pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+        <div>
+          <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'countries.analysis.filtersTitle' | transloco }}</h2>
+          <p class="mb-0 mt-2 text-sm leading-6 text-tl-muted">{{ 'countries.analysis.periodHint' | transloco }}</p>
+        </div>
+        <div class="grid gap-3 sm:grid-cols-[10rem_10rem_auto] sm:items-end">
+          <label class="grid gap-1 text-label text-tl-muted">
+            {{ 'common.from' | transloco }}
+            <input
+              class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+              type="date"
+              [value]="fromDate()"
+              [attr.aria-invalid]="dateRangeInvalid()"
+              (change)="setFromDate($event)"
+            />
+          </label>
+          <label class="grid gap-1 text-label text-tl-muted">
+            {{ 'common.to' | transloco }}
+            <input
+              class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+              type="date"
+              [value]="toDate()"
+              [attr.aria-invalid]="dateRangeInvalid()"
+              (change)="setToDate($event)"
+            />
+          </label>
+          <button
+            class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
+            type="button"
+            [disabled]="dateRangeInvalid() || facade.aggregatesLoading()"
+            (click)="loadTradeAnalysis()"
+          >
+            {{ 'countries.analysis.load' | transloco }}
+          </button>
+        </div>
+        @if (dateRangeInvalid()) {
+          <p class="m-0 text-sm text-tl-negative sm:col-span-2" role="alert">
+            {{ 'countries.analysis.invalidRange' | transloco }}
+          </p>
+        }
+      </div>
+      <app-country-trade-analysis
+        [aggregates]="facade.tradeAggregates()"
+        [countries]="facade.countries()"
+        [loading]="facade.aggregatesLoading()"
+        [hasError]="facade.aggregatesError() !== null"
+        (retry)="retryTradeAnalysis()"
+      />
+    }
+  </section>
+
+  <section id="comparison" class="grid gap-6 scroll-mt-6">
+    <div class="grid gap-4 border-b border-tl-border pb-5">
+      <header>
+        <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'countries.comparison.title' | transloco }}</h2>
+        <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
+          {{ 'countries.comparison.selectorHint' | transloco }}
+        </p>
+      </header>
+
+      <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
+        <label class="grid gap-1 text-label text-tl-muted">
+          {{ 'countries.comparison.firstCountry' | transloco }}
+          <select
+            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+            [value]="setSelectedComparison(0)"
+            (change)="setComparisonCountry(0, $event)"
+          >
+            <option value="">{{ 'countries.comparison.chooseCountry' | transloco }}</option>
+            @for (country of facade.countries(); track country.id) {
+              <option [value]="country.id" [selected]="country.id === setSelectedComparison(0)">
+                {{ country.name }} ({{ country.id }})
+              </option>
+            }
+          </select>
+        </label>
+        <label class="grid gap-1 text-label text-tl-muted">
+          {{ 'countries.comparison.secondCountry' | transloco }}
+          <select
+            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+            [value]="setSelectedComparison(1)"
+            (change)="setComparisonCountry(1, $event)"
+          >
+            <option value="">{{ 'countries.comparison.chooseCountry' | transloco }}</option>
+            @for (country of facade.countries(); track country.id) {
+              <option [value]="country.id" [selected]="country.id === setSelectedComparison(1)">
+                {{ country.name }} ({{ country.id }})
+              </option>
+            }
+          </select>
+        </label>
+        <button
+          class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="facade.comparisonCountryIds().length !== 2 || dateRangeInvalid() || facade.comparisonLoading()"
+          (click)="loadComparison()"
+        >
+          {{ 'countries.comparison.compare' | transloco }}
+        </button>
+      </div>
+    </div>
+
+    <app-country-comparison
+      [comparison]="facade.comparisonAggregates()"
+      [countries]="facade.countries()"
+      [loading]="facade.comparisonLoading()"
+      [hasError]="facade.comparisonError() !== null"
+      (retry)="retryComparison()"
+    />
+  </section>
+</div>

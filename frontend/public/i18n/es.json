@@ -181,16 +181,22 @@
     "profile": {
       "title": "Perfil del país",
       "code": "Código",
-      "empty": "Selecciona un país del directorio."
+      "empty": "Selecciona un país del directorio.",
+      "loading": "Cargando el perfil del país…",
+      "loadError": "No se pudo cargar el perfil del país."
     },
     "analysis": {
       "title": "Grupos comerciales registrados",
-      "description": "Los valores agregados conservan separados el conjunto de datos, la frecuencia, el flujo y el indicador. Cada fila resume las observaciones que coinciden con la consulta.",
+      "description": "Cada fila suma observaciones que coinciden con el periodo seleccionado y conserva separado el conjunto de datos, la frecuencia, el flujo y el indicador.",
       "loadError": "No se pudo cargar el análisis comercial.",
       "truncated": "El servidor devolvió como máximo {{limit}} grupos; los resultados están incompletos.",
       "empty": "No hay observaciones comerciales agrupadas para estos criterios.",
       "notRequested": "Aún no se han solicitado agregados comerciales.",
       "tableCaption": "Valores comerciales agrupados",
+      "filtersTitle": "Filtrar el periodo",
+      "periodHint": "Si dejas las fechas vacías, la consulta incluye todos los periodos registrados. Cada fila mantiene su flujo e indicador.",
+      "load": "Consultar socios",
+      "invalidRange": "La fecha inicial no puede ser posterior a la fecha final.",
       "group": "Grupo",
       "partner": "Socio",
       "product": "Producto",
@@ -205,6 +211,11 @@
     "comparison": {
       "title": "Comparar países",
       "description": "Los valores solo se alinean cuando coinciden el grupo comercial, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "selectorHint": "Selecciona dos países para comparar sus grupos de productos bajo el mismo filtro de periodo.",
+      "firstCountry": "Primer país",
+      "secondCountry": "Segundo país",
+      "chooseCountry": "Selecciona un país",
+      "compare": "Comparar datos",
       "loadError": "No se pudo cargar la comparación de países.",
       "truncated": "Uno o ambos conjuntos de resultados están truncados; la comparación está incompleta.",
       "empty": "No hay grupos comerciales disponibles para comparar.",
