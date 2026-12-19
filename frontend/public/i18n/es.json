@@ -253,8 +253,11 @@
       "loadError": "No se pudo cargar el perfil del país."
     },
     "analysis": {
-      "title": "Grupos comerciales registrados",
-      "description": "Cada fila suma observaciones que coinciden con el periodo seleccionado y conserva separado el conjunto de datos, la frecuencia, el flujo y el indicador.",
+      "title": "Análisis comercial",
+      "description": "Explora series declaradas compatibles por periodo, socio y producto. Cada gráfica conserva su conjunto de datos, frecuencia, flujo e indicador.",
+      "geographyTitle": "Relaciones geográficas",
+      "geographyDescription": "Vínculos comerciales declarados entre el país informante y sus socios.",
+      "geographyView": "Visualización geográfica",
       "loadError": "No se pudo cargar el análisis comercial.",
       "truncated": "El servidor devolvió como máximo {{limit}} grupos; los resultados están incompletos.",
       "empty": "No hay observaciones comerciales agrupadas para estos criterios.",
@@ -262,7 +265,7 @@
       "tableCaption": "Valores comerciales agrupados",
       "filtersTitle": "Filtrar el periodo",
       "periodHint": "Si dejas las fechas vacías, la consulta incluye todos los periodos registrados. Cada fila mantiene su flujo e indicador.",
-      "load": "Consultar socios",
+      "load": "Cargar análisis",
       "invalidRange": "La fecha inicial no puede ser posterior a la fecha final.",
       "group": "Grupo",
       "partner": "Socio",

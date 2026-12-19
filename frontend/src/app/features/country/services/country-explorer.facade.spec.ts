@@ -90,7 +90,45 @@ describe('CountryExplorerFacade', () => {
 
   it('does not request trade aggregates without a selected country', () => {
     expect(facade.loadTradeAggregates('PERIOD')).toBe(false);
+    expect(facade.loadTradeAnalysis()).toBe(false);
     http.expectNone(tradeUrl);
+  });
+
+  it('loads bounded chart and map aggregates for all supported dimensions', () => {
+    facade.selectCountry('PE');
+    http.expectOne(`${countriesUrl}/PE`).flush(peru);
+    expect(facade.loadTradeAnalysis({ frequency: 'M', from: '2025-01-01' }, 250)).toBe(true);
+    const requests = http.match((candidate) => candidate.method === 'GET' && candidate.url === tradeUrl);
+    expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+    ]);
+    for (const request of requests) {
+      expect(request.request.params.get('reporterId')).toBe('PE');
+      expect(request.request.params.get('frequency')).toBe('M');
+      expect(request.request.params.get('from')).toBe('2025-01-01');
+      expect(request.request.params.get('limit')).toBe('250');
+      request.flush({ content: [], truncated: false, limit: 250 });
+    }
+    expect(facade.tradeAnalysis()).toEqual({
+      periods: { content: [], truncated: false, limit: 250 },
+      partners: { content: [], truncated: false, limit: 250 },
+      products: { content: [], truncated: false, limit: 250 },
+      relationships: { content: [], truncated: false, limit: 250 },
+    });
+  });
+
+  it('cancels country analysis requests when a newer date filter is applied', () => {
+    facade.selectCountry('PE');
+    http.expectOne(`${countriesUrl}/PE`).flush(peru);
+    facade.loadTradeAnalysis({ from: '2024-01-01' });
+    const obsolete = http.match((candidate) => candidate.url === tradeUrl);
+    facade.loadTradeAnalysis({ from: '2025-01-01' });
+    expect(obsolete).toHaveLength(4);
+    expect(obsolete.every((request) => request.cancelled)).toBe(true);
+    const latest = http.match((candidate) => candidate.url === tradeUrl);
+    expect(latest).toHaveLength(4);
+    expect(latest.every((request) => request.request.params.get('from') === '2025-01-01')).toBe(true);
+    for (const request of latest) request.flush({ content: [], truncated: false, limit: 500 });
   });
 
   it('keeps at most two unique countries for comparison', () => {

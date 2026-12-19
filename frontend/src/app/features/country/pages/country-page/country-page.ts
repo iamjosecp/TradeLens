@@ -92,11 +92,11 @@ export class CountryPage {
 
   loadTradeAnalysis(): void {
     if (this.dateRangeInvalid() || this.facade.selectedCountryId() === null) return;
-    this.facade.loadTradeAggregates('PARTNER', this.dateFilters());
+    this.facade.loadTradeAnalysis(this.dateFilters());
   }
 
   retryTradeAnalysis(): void {
-    this.loadTradeAnalysis();
+    this.facade.loadTradeAnalysis(this.dateFilters());
   }
 
   loadComparison(): void {

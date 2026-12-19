@@ -253,8 +253,11 @@
       "loadError": "The country profile could not be loaded."
     },
     "analysis": {
-      "title": "Reported trade groups",
-      "description": "Each row sums observations matching the selected period and keeps dataset, frequency, trade flow, and indicator separate.",
+      "title": "Trade analysis",
+      "description": "Explore compatible reported series by time, partner, and product. Every chart preserves its dataset, frequency, flow, and indicator.",
+      "geographyTitle": "Geographic relationships",
+      "geographyDescription": "Reported trade links between the selected reporter and its partners.",
+      "geographyView": "Geographic visualization",
       "loadError": "The trade analysis could not be loaded.",
       "truncated": "The server returned at most {{limit}} groups; results are incomplete.",
       "empty": "No grouped trade observations are available for these criteria.",
@@ -262,7 +265,7 @@
       "tableCaption": "Grouped trade values",
       "filtersTitle": "Filter the period",
       "periodHint": "Leave dates blank to query all recorded periods. Each row keeps its own trade flow and indicator.",
-      "load": "Load partners",
+      "load": "Load analysis",
       "invalidRange": "The start date must not be after the end date.",
       "group": "Group",
       "partner": "Partner",

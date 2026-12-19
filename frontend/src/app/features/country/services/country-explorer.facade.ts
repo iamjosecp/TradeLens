@@ -4,6 +4,7 @@ import { catchError, forkJoin, map, of, switchMap, tap, Subject } from 'rxjs';
 import { CountryService } from './country.service';
 import { TradeObservationService } from '../../trade/services/trade-observation.service';
 import type { TradeAggregateResponse, TradeAggregationDimension } from '../../trade/models/trade-aggregate';
+import type { TradeAggregateSet } from '../../trade/models/trade-aggregate-set';
 import type { TradeObservationFilter } from '../../trade/models/trade-observation-filter';
 import type { Country } from '../models/country';
 
@@ -21,6 +22,12 @@ interface ComparisonQuery {
   readonly limit: number;
 }
 
+interface CountryAnalysisQuery {
+  readonly reporterId: string;
+  readonly filters: TradeObservationFilter;
+  readonly limit: number;
+}
+
 @Service()
 export class CountryExplorerFacade {
   private readonly countryService = inject(CountryService);
@@ -34,6 +41,7 @@ export class CountryExplorerFacade {
     readonly limit: number;
   }>();
   private readonly comparisonQueries = new Subject<ComparisonQuery | null>();
+  private readonly analysisQueries = new Subject<CountryAnalysisQuery | null>();
 
   readonly countries = signal<Country[]>([]);
   readonly countryQuery = signal('');
@@ -42,6 +50,7 @@ export class CountryExplorerFacade {
   readonly comparisonCountryIds = signal<string[]>([]);
   readonly comparisonAggregates = signal<CountryComparisonAggregates | null>(null);
   readonly tradeAggregates = signal<TradeAggregateResponse | null>(null);
+  readonly tradeAnalysis = signal<TradeAggregateSet | null>(null);
 
   readonly countriesLoading = signal(false);
   readonly countryLoading = signal(false);
@@ -89,6 +98,8 @@ export class CountryExplorerFacade {
           this.countryError.set(null);
           this.selectedCountry.set(null);
           this.tradeAggregates.set(null);
+          this.tradeAnalysis.set(null);
+          this.analysisQueries.next(null);
           this.aggregatesError.set(null);
         }),
         switchMap((id) =>
@@ -130,6 +141,46 @@ export class CountryExplorerFacade {
         if (result.kind === 'success') {
           this.tradeAggregates.set(result.value);
         } else {
+          this.aggregatesError.set(result.error);
+        }
+      });
+
+    this.analysisQueries
+      .pipe(
+        tap((query) => {
+          this.aggregatesLoading.set(query !== null);
+          this.aggregatesError.set(null);
+          this.tradeAnalysis.set(null);
+          this.tradeAggregates.set(null);
+        }),
+        switchMap((query) =>
+          query === null
+            ? of({ kind: 'cleared' as const })
+            : forkJoin({
+                periods: this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.reporterId }, 'PERIOD', query.limit,
+                ),
+                partners: this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.reporterId }, 'PARTNER', query.limit,
+                ),
+                products: this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.reporterId }, 'PRODUCT', query.limit,
+                ),
+                relationships: this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.reporterId }, 'RELATIONSHIP', query.limit,
+                ),
+              }).pipe(
+                map((value): Result<TradeAggregateSet> => ({ kind: 'success', value })),
+                catchError((error: unknown) => of({ kind: 'error', error } as const)),
+              ),
+        ),
+      )
+      .subscribe((result) => {
+        this.aggregatesLoading.set(false);
+        if (result.kind === 'success') {
+          this.tradeAnalysis.set(result.value);
+          this.tradeAggregates.set(result.value.partners);
+        } else if (result.kind === 'error') {
           this.aggregatesError.set(result.error);
         }
       });
@@ -198,6 +249,13 @@ export class CountryExplorerFacade {
     if (reporterId === null) return false;
 
     this.aggregateQueries.next({ reporterId, filters, dimension, limit });
+    return true;
+  }
+
+  loadTradeAnalysis(filters: TradeObservationFilter = {}, limit = 500): boolean {
+    const reporterId = this.selectedCountryId();
+    if (reporterId === null) return false;
+    this.analysisQueries.next({ reporterId, filters: { ...filters }, limit });
     return true;
   }
 

@@ -86,7 +86,7 @@
         }
       </div>
       <app-country-trade-analysis
-        [aggregates]="facade.tradeAggregates()"
+        [analysis]="facade.tradeAnalysis()"
         [countries]="facade.countries()"
         [loading]="facade.aggregatesLoading()"
         [hasError]="facade.aggregatesError() !== null"

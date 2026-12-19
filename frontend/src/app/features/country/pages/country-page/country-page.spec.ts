@@ -77,7 +77,7 @@ describe('CountryPage', () => {
     harness.fixture.destroy();
   });
 
-  it('loads filtered partner aggregates for the selected country', async () => {
+  it('loads filtered chart and map aggregates for the selected country', async () => {
     const harness = await RouterTestingHarness.create('/countries?country=PE');
     http.expectOne(countriesUrl).flush([peru, chile]);
     http.expectOne(`${countriesUrl}/PE`).flush(peru);
@@ -92,12 +92,17 @@ describe('CountryPage', () => {
     harness.detectChanges();
 
     (harness.routeNativeElement?.querySelector('#profile button') as HTMLButtonElement).click();
-    const request = http.expectOne((candidate) => candidate.url === aggregatesUrl);
-    expect(request.request.params.get('reporterId')).toBe('PE');
-    expect(request.request.params.get('from')).toBe('2024-01-01');
-    expect(request.request.params.get('to')).toBe('2024-12-31');
-    expect(request.request.params.get('groupBy')).toBe('PARTNER');
-    request.flush({ content: [], truncated: false, limit: 100 });
+    const requests = http.match((candidate) => candidate.url === aggregatesUrl);
+    expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+    ]);
+    for (const request of requests) {
+      expect(request.request.params.get('reporterId')).toBe('PE');
+      expect(request.request.params.get('from')).toBe('2024-01-01');
+      expect(request.request.params.get('to')).toBe('2024-12-31');
+      expect(request.request.params.get('limit')).toBe('500');
+      request.flush({ content: [], truncated: false, limit: 500 });
+    }
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain('No grouped trade observations are available');
     harness.fixture.destroy();

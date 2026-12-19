@@ -1,33 +1,57 @@
+import { Component, input } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { beforeEach, describe, expect, it } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import type { TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
+import type { TradeAggregateSet } from '../../../trade/models/trade-aggregate-set';
 import type { Country } from '../../models/country';
 import { CountryTradeAnalysis } from './country-trade-analysis';
+import { TradeTrendChart } from '../../../dashboard/components/trade-trend-chart/trade-trend-chart';
+import { TopPartners } from '../../../dashboard/components/top-partners/top-partners';
+import { ProductBreakdown } from '../../../dashboard/components/product-breakdown/product-breakdown';
+import { TradeFlowMap } from '../../../dashboard/components/trade-flow-map/trade-flow-map';
+import { TradeGlobe } from '../../../home/components/trade-globe/trade-globe';
+
+@Component({ selector: 'app-trade-trend-chart', template: '<div data-trend></div>' })
+class TrendChartStub { readonly response = input<TradeAggregateResponse | null>(null); }
+@Component({ selector: 'app-top-partners', template: '<div data-partners></div>' })
+class TopPartnersStub {
+  readonly response = input<TradeAggregateResponse | null>(null);
+  readonly countries = input<readonly unknown[]>([]);
+}
+@Component({ selector: 'app-product-breakdown', template: '<div data-products></div>' })
+class ProductBreakdownStub {
+  readonly response = input<TradeAggregateResponse | null>(null);
+  readonly products = input<readonly unknown[]>([]);
+}
+@Component({ selector: 'app-trade-flow-map', template: '<div data-map></div>' })
+class TradeFlowMapStub { readonly response = input<TradeAggregateResponse | null>(null); }
+@Component({ selector: 'app-trade-globe', template: '<div data-globe></div>' })
+class TradeGlobeStub { readonly relationships = input<readonly unknown[]>([]); }
 
 describe('CountryTradeAnalysis', () => {
   const countries: Country[] = [
     { id: 'PE', name: 'Peru', description: 'Republic of Peru' },
     { id: 'CL', name: 'Chile', description: 'Republic of Chile' },
   ];
-  const response: TradeAggregateResponse = {
+  const groupedResponse = (groupBy: string): TradeAggregateResponse => ({
     content: [{
-      groupBy: 'PARTNER',
-      datasetCode: 'DS-045409',
-      frequency: 'M',
-      flow: '1',
-      indicator: 'VALUE_IN_EUROS',
-      reporterId: null,
-      partnerId: 'CL',
-      productId: null,
-      period: null,
-      value: 12500.75,
-      observationCount: 12,
+      groupBy: groupBy as TradeAggregateResponse['content'][number]['groupBy'],
+      datasetCode: 'DS-045409', frequency: 'M', flow: '1', indicator: 'VALUE_IN_EUROS',
+      reporterId: 'PE', partnerId: 'CL', productId: '090111', period: '2025-01-01',
+      value: 12500.75, observationCount: 12,
     }],
     truncated: false,
-    limit: 100,
+    limit: 500,
+  });
+  const analysis: TradeAggregateSet = {
+    periods: groupedResponse('PERIOD'),
+    partners: groupedResponse('PARTNER'),
+    products: groupedResponse('PRODUCT'),
+    relationships: groupedResponse('RELATIONSHIP'),
   };
 
   beforeEach(async () => {
@@ -35,22 +59,21 @@ describe('CountryTradeAnalysis', () => {
       imports: [
         CountryTradeAnalysis,
         TranslocoTestingModule.forRoot({
-          langs: { en: english, es: spanish },
-          preloadLangs: true,
-          translocoConfig: {
-            availableLangs: ['en', 'es'],
-            defaultLang: 'en',
-            fallbackLang: 'en',
-            reRenderOnLangChange: true,
-          },
+          langs: { en: english, es: spanish }, preloadLangs: true,
+          translocoConfig: { availableLangs: ['en', 'es'], defaultLang: 'en', fallbackLang: 'en', reRenderOnLangChange: true },
         }),
       ],
-    }).compileComponents();
+    })
+      .overrideComponent(CountryTradeAnalysis, {
+        remove: { imports: [TradeTrendChart, TopPartners, ProductBreakdown, TradeFlowMap, TradeGlobe] },
+        add: { imports: [TrendChartStub, TopPartnersStub, ProductBreakdownStub, TradeFlowMapStub, TradeGlobeStub] },
+      })
+      .compileComponents();
   });
 
-  function createAnalysis(aggregates: TradeAggregateResponse | null = null) {
+  function createAnalysis(value: TradeAggregateSet | null = null) {
     const fixture = TestBed.createComponent(CountryTradeAnalysis);
-    fixture.componentRef.setInput('aggregates', aggregates);
+    fixture.componentRef.setInput('analysis', value);
     fixture.componentRef.setInput('countries', countries);
     fixture.detectChanges();
     return fixture;
@@ -59,47 +82,51 @@ describe('CountryTradeAnalysis', () => {
   it('shows an honest empty state before any aggregate request', () => {
     const fixture = createAnalysis();
     expect(fixture.nativeElement.textContent).toContain('Trade aggregates have not been requested.');
+    expect(fixture.nativeElement.querySelector('[data-trend]')).toBeNull();
+    fixture.destroy();
+  });
+
+  it('reuses the dashboard trend, partner, product, and 2D map visualizations', () => {
+    const fixture = createAnalysis(analysis);
+    expect(fixture.nativeElement.querySelector('[data-trend]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-partners]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-products]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-map]')).not.toBeNull();
     expect(fixture.nativeElement.querySelector('table')).toBeNull();
     fixture.destroy();
   });
 
-  it('renders group labels, source series codes, aggregate values, and counts', () => {
-    const fixture = createAnalysis(response);
-    const content = fixture.nativeElement.textContent as string;
-    expect(content).toContain('Chile');
-    expect(content).toContain('DS-045409');
-    expect(content).toContain('1 · VALUE_IN_EUROS');
-    expect(content).toContain('12,500.75');
-    expect(content).toContain('12');
-    expect(fixture.nativeElement.querySelector('table caption')?.textContent).toContain('Grouped trade values');
+  it('switches the geographic view between map and the existing 3D globe', () => {
+    const fixture = createAnalysis(analysis);
+    expect(fixture.nativeElement.querySelector('[data-map]')).not.toBeNull();
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
+    const globeButton = buttons.find((button) => button.textContent?.includes('Globe'))!;
+    globeButton.click();
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('[data-map]')).toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-globe]')).not.toBeNull();
     fixture.destroy();
   });
 
-  it('preserves unknown aggregate area codes instead of treating them as countries', () => {
-    const aggregateResponse: TradeAggregateResponse = {
-      ...response,
-      content: [{ ...response.content[0]!, partnerId: 'WORLD' }],
+  it('discloses truncation and empty results without presenting them as zero', () => {
+    const truncated = {
+      ...analysis,
+      products: { ...analysis.products, truncated: true },
     };
-    const fixture = createAnalysis(aggregateResponse);
-    expect(fixture.nativeElement.querySelector('tbody')?.textContent).toContain('WORLD');
+    const fixture = createAnalysis(truncated);
+    expect(fixture.nativeElement.textContent).toContain('The server returned at most 500 groups; results are incomplete.');
     fixture.destroy();
-  });
 
-  it('discloses when the server truncated the grouped results', () => {
-    const fixture = createAnalysis({ ...response, truncated: true, limit: 100 });
-    expect(fixture.nativeElement.textContent).toContain(
-      'The server returned at most 100 groups; results are incomplete.',
-    );
-    fixture.destroy();
-  });
-
-  it('displays the empty and error states with a retry action', () => {
-    const emptyFixture = createAnalysis({ ...response, content: [] });
-    expect(emptyFixture.nativeElement.textContent).toContain(
-      'No grouped trade observations are available for these criteria.',
-    );
+    const empty = Object.fromEntries(
+      Object.entries(analysis).map(([key, response]) => [key, { ...response, content: [] }]),
+    ) as unknown as TradeAggregateSet;
+    const emptyFixture = createAnalysis(empty);
+    expect(emptyFixture.nativeElement.textContent).toContain('No grouped trade observations are available for these criteria.');
+    expect(emptyFixture.nativeElement.querySelector('[data-trend]')).toBeNull();
     emptyFixture.destroy();
+  });
 
+  it('displays the error and retry action, and translates the not-requested state', () => {
     const errorFixture = TestBed.createComponent(CountryTradeAnalysis);
     errorFixture.componentRef.setInput('hasError', true);
     errorFixture.detectChanges();
@@ -109,9 +136,7 @@ describe('CountryTradeAnalysis', () => {
     (errorFixture.nativeElement.querySelector('button') as HTMLButtonElement).click();
     expect(retried).toBe(true);
     errorFixture.destroy();
-  });
 
-  it('translates its empty state into Spanish', () => {
     const fixture = createAnalysis();
     TestBed.inject(TranslocoService).setActiveLang('es');
     fixture.detectChanges();
