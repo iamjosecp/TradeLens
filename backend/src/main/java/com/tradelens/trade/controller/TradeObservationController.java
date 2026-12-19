@@ -1,5 +1,7 @@
 package com.tradelens.trade.controller;
 
+import com.tradelens.trade.dto.TradeAggregateResponseDto;
+import com.tradelens.trade.dto.TradeAggregationDimension;
 import com.tradelens.trade.dto.TradeObservationDto;
 import com.tradelens.trade.dto.TradeObservationFilter;
 import com.tradelens.trade.service.TradeObservationService;
@@ -12,6 +14,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
@@ -75,7 +78,7 @@ public class TradeObservationController {
             description = "The requested page of trade observations.",
             useReturnTypeSchema = true)
     @ApiResponse(responseCode = "400", description = "A filter, sort field, page, or page size is invalid.")
-    public PagedModel<TradeObservationDto> search(
+    public PagedModel<@NonNull TradeObservationDto> search(
             @ParameterObject @ModelAttribute TradeObservationFilter filter,
             @RequestParam(name = "page", defaultValue = "0") @Min(0) int page,
             @RequestParam(name = "size", defaultValue = "50") @Min(1) @Max(100) int size,
@@ -84,6 +87,21 @@ public class TradeObservationController {
         validateRanges(filter);
         Pageable pageable = PageRequest.of(page, size, parseSort(sort));
         return new PagedModel<>(tradeObservationService.search(filter, pageable));
+    }
+
+    @GetMapping("/aggregates")
+    @Operation(
+            summary = "Aggregate trade observations",
+            description = "Groups matching observations, keeping dataset, frequency, flow, and indicator separate.")
+    @ApiResponse(responseCode = "200", description = "Grouped trade values.", useReturnTypeSchema = true)
+    @ApiResponse(responseCode = "400", description = "The filters, grouping dimension, or limit is invalid.")
+    public TradeAggregateResponseDto aggregate(
+            @ParameterObject @ModelAttribute TradeObservationFilter filter,
+            @Parameter(description = "Required dimension: REPORTER, PARTNER, PRODUCT, PERIOD, or RELATIONSHIP.")
+            @RequestParam(name = "groupBy") TradeAggregationDimension groupBy,
+            @RequestParam(name = "limit", defaultValue = "100") @Min(1) @Max(500) int limit) {
+        validateRanges(filter);
+        return tradeObservationService.aggregate(filter, groupBy, limit);
     }
 
     @GetMapping("/{id}")

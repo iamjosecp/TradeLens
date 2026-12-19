@@ -109,7 +109,7 @@ class TradeAnalyticsIntegrationTest {
     }
 
     @Test
-    void aggregateCacheShouldRefreshAfterACompletedDataVersionChanges() throws Exception {
+    void aggregateShouldIncludeObservationsAddedSinceThePreviousQuery() throws Exception {
         mockMvc.perform(get(AGGREGATE_URL)
                         .param("groupBy", "PARTNER")
                         .param("reporterId", "PE")
