@@ -328,6 +328,26 @@
       "reporterName": "Reporting country name",
       "minimumValue": "Minimum value",
       "maximumValue": "Maximum value"
+    },
+    "table": {
+      "caption": "Reported trade observations matching the selected filters",
+      "notSearched": "Choose filters and apply them to load trade observations.",
+      "loading": "Loading trade observations…",
+      "error": "Trade observations could not be loaded.",
+      "retry": "Retry search",
+      "empty": "No trade observations match these criteria.",
+      "columns": {
+        "reporter": "Reporter",
+        "partner": "Partner",
+        "product": "Product",
+        "dataset": "Dataset",
+        "period": "Period",
+        "frequency": "Frequency",
+        "flow": "Flow",
+        "indicator": "Indicator",
+        "value": "Value",
+        "flag": "Statistical flag"
+      }
     }
   },
   "filters": {

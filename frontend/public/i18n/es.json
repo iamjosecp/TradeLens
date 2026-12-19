@@ -328,6 +328,26 @@
       "reporterName": "Nombre del país informante",
       "minimumValue": "Valor mínimo",
       "maximumValue": "Valor máximo"
+    },
+    "table": {
+      "caption": "Observaciones comerciales registradas que coinciden con los filtros seleccionados",
+      "notSearched": "Selecciona filtros y aplícalos para cargar observaciones comerciales.",
+      "loading": "Cargando observaciones comerciales…",
+      "error": "No se pudieron cargar las observaciones comerciales.",
+      "retry": "Reintentar consulta",
+      "empty": "Ninguna observación comercial coincide con estos criterios.",
+      "columns": {
+        "reporter": "Informante",
+        "partner": "Socio",
+        "product": "Producto",
+        "dataset": "Conjunto de datos",
+        "period": "Periodo",
+        "frequency": "Frecuencia",
+        "flow": "Flujo",
+        "indicator": "Indicador",
+        "value": "Valor",
+        "flag": "Marca estadística"
+      }
     }
   },
   "filters": {

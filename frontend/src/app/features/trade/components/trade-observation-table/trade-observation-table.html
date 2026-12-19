@@ -1,0 +1,224 @@
+<section class="grid gap-3" aria-labelledby="trade-observation-table-title">
+  <h2 id="trade-observation-table-title" class="m-0 text-section font-semibold text-tl-text">
+    {{ 'trade.results' | transloco }}
+  </h2>
+
+  @if (loading()) {
+    <p
+      class="m-0 border-y border-tl-border py-5 text-sm text-tl-muted"
+      role="status"
+      aria-live="polite"
+    >
+      {{ 'trade.table.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div
+      class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-5"
+      role="alert"
+    >
+      <p class="m-0 text-sm text-tl-muted">{{ 'trade.table.error' | transloco }}</p>
+      <button
+        class="min-h-10 border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'trade.table.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (!hasSearched()) {
+    <p class="m-0 border-y border-tl-border py-5 text-sm text-tl-muted">
+      {{ 'trade.table.notSearched' | transloco }}
+    </p>
+  } @else if (observations().length === 0) {
+    <p class="m-0 border-y border-tl-border py-5 text-sm text-tl-muted">
+      {{ 'trade.table.empty' | transloco }}
+    </p>
+  } @else {
+    <div class="overflow-x-auto border-y border-tl-border">
+      <table class="min-w-[68rem] w-full border-collapse text-left text-sm">
+        <caption class="sr-only">
+          {{
+            'trade.table.caption' | transloco
+          }}
+        </caption>
+        <thead class="border-b border-tl-border-strong text-label font-semibold text-tl-muted">
+          <tr>
+            <th scope="col" [attr.aria-sort]="sortAria('reporterId')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('reporterId')"
+              >
+                {{ 'trade.table.columns.reporter' | transloco }}
+                @if (sortDirection('reporterId') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('reporterId') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('partnerId')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('partnerId')"
+              >
+                {{ 'trade.table.columns.partner' | transloco }}
+                @if (sortDirection('partnerId') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('partnerId') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('productId')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('productId')"
+              >
+                {{ 'trade.table.columns.product' | transloco }}
+                @if (sortDirection('productId') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('productId') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('datasetCode')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('datasetCode')"
+              >
+                {{ 'trade.table.columns.dataset' | transloco }}
+                @if (sortDirection('datasetCode') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('datasetCode') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('period')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('period')"
+              >
+                {{ 'trade.table.columns.period' | transloco }}
+                @if (sortDirection('period') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('period') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('frequency')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('frequency')"
+              >
+                {{ 'trade.table.columns.frequency' | transloco }}
+                @if (sortDirection('frequency') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('frequency') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('flow')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('flow')"
+              >
+                {{ 'trade.table.columns.flow' | transloco }}
+                @if (sortDirection('flow') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('flow') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" [attr.aria-sort]="sortAria('indicator')">
+              <button
+                class="inline-flex min-h-10 items-center gap-1 px-2 text-left"
+                type="button"
+                (click)="requestSort('indicator')"
+              >
+                {{ 'trade.table.columns.indicator' | transloco }}
+                @if (sortDirection('indicator') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('indicator') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" class="text-right" [attr.aria-sort]="sortAria('value')">
+              <button
+                class="ml-auto inline-flex min-h-10 items-center gap-1 px-2 text-right"
+                type="button"
+                (click)="requestSort('value')"
+              >
+                {{ 'trade.table.columns.value' | transloco }}
+                @if (sortDirection('value') === 'asc') {
+                  <svg lucideArrowUp aria-hidden="true" [size]="14"></svg>
+                } @else if (sortDirection('value') === 'desc') {
+                  <svg lucideArrowDown aria-hidden="true" [size]="14"></svg>
+                }
+              </button>
+            </th>
+            <th scope="col" class="px-2">{{ 'trade.table.columns.flag' | transloco }}</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-tl-border text-tl-text">
+          @for (observation of observations(); track observation.id) {
+            <tr class="transition-colors hover:bg-tl-surface-alt">
+              <td class="whitespace-nowrap px-2 py-3">
+                {{ countryName(observation.reporterId) }}
+                <span class="font-mono text-meta text-tl-muted">{{ observation.reporterId }}</span>
+              </td>
+              <td class="whitespace-nowrap px-2 py-3">
+                {{ countryName(observation.partnerId) }}
+                <span class="font-mono text-meta text-tl-muted">{{ observation.partnerId }}</span>
+              </td>
+              <td class="px-2 py-3">
+                <span class="font-mono text-meta text-tl-muted">{{ observation.productId }}</span>
+                @if (productName(observation.productId); as name) {
+                  <span class="ml-1">{{ name }}</span>
+                }
+              </td>
+              <td class="whitespace-nowrap px-2 py-3 font-mono text-meta">
+                {{ observation.datasetCode }}
+              </td>
+              <td class="whitespace-nowrap px-2 py-3">
+                <time [attr.datetime]="observation.period">{{
+                  formatPeriod(observation.period)
+                }}</time>
+              </td>
+              <td class="whitespace-nowrap px-2 py-3 font-mono text-meta">
+                {{ observation.frequency }}
+              </td>
+              <td class="whitespace-nowrap px-2 py-3 font-mono text-meta">
+                {{ observation.flow }}
+              </td>
+              <td class="whitespace-nowrap px-2 py-3 font-mono text-meta">
+                {{ observation.indicator }}
+              </td>
+              <td class="whitespace-nowrap px-2 py-3 text-right font-mono tabular-nums">
+                {{ formatValue(observation.value) }}
+              </td>
+              <td
+                class="max-w-32 truncate px-2 py-3 text-meta text-tl-muted"
+                [attr.title]="observation.flag"
+              >
+                {{ observation.flag || '—' }}
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
