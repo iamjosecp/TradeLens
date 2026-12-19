@@ -2,9 +2,12 @@ package com.tradelens.trade.service;
 
 import com.tradelens.shared.exception.ResourceNotFoundException;
 import com.tradelens.trade.dto.TradeObservationDto;
+import com.tradelens.trade.dto.TradeObservationFilter;
 import com.tradelens.trade.entity.TradeObservation;
 import com.tradelens.trade.repository.TradeObservationRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +25,10 @@ public class TradeObservationService {
                 : tradeObservationRepository.findByReporter_NameContainingIgnoreCase(name);
 
         return observations.stream().map(this::toDto).toList();
+    }
+
+    public Page<TradeObservationDto> search(TradeObservationFilter filter, Pageable pageable) {
+        return tradeObservationRepository.search(filter, pageable).map(this::toDto);
     }
 
     public TradeObservationDto findById(Long id) {
