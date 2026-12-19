@@ -1,4 +1,4 @@
-<div class="mx-auto grid min-w-0 max-w-[96rem] gap-7">
+<div class="grid w-full min-w-0 gap-7">
   <section id="overview" class="grid gap-5 border-b border-tl-border pb-5">
     <header class="max-w-[52rem]">
       <p class="mb-2 mt-0 font-mono text-meta uppercase tracking-[0.12em] text-tl-primary">
@@ -24,7 +24,7 @@
     </div>
   }
 
-  <div class="grid min-w-0 gap-8 xl:grid-cols-[minmax(17rem,0.28fr)_minmax(0,0.72fr)]">
+  <div class="grid min-w-0 gap-8 xl:grid-cols-[clamp(19rem,22vw,27rem)_minmax(0,1fr)]">
     <aside id="filters" class="min-w-0 border-b border-tl-border pb-6 xl:border-b-0 xl:border-r xl:pr-6">
       @if (catalogsLoading()) {
         <p class="m-0 py-4 text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
@@ -59,12 +59,12 @@
             </section>
           }
           @case ('globe') {
-            <section id="flows" class="provisional-section grid justify-items-center gap-4 scroll-mt-6">
+            <section id="flows" class="provisional-section grid min-w-0 gap-4 scroll-mt-6">
               <header class="w-full border-b border-tl-border pb-3">
                 <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'dashboard.globe.title' | transloco }}</h2>
                 <p class="mb-0 mt-1 text-sm text-tl-muted">{{ 'dashboard.globe.description' | transloco }}</p>
               </header>
-              <app-trade-globe [relationships]="data.relationships.content" />
+              <app-trade-globe class="block min-w-0" [wide]="true" [relationships]="data.relationships.content" />
             </section>
           }
           @case ('analytics') {

@@ -55,6 +55,7 @@ const EMPTY_CONNECTIONS: TradeConnectionCollection = {
 export class TradeGlobe implements AfterViewInit {
   readonly observations = input<readonly TradeObservation[]>([]);
   readonly relationships = input<readonly TradeAggregate[]>([]);
+  readonly wide = input(false);
 
   protected readonly isLoading = signal(true);
   protected readonly isFallback = signal(false);
@@ -69,6 +70,7 @@ export class TradeGlobe implements AfterViewInit {
   private readonly abortController = new AbortController();
   private map?: MapLibreMap;
   private resizeObserver?: ResizeObserver;
+  private fittedZoom = 1.15;
   private locationsPromise?: Promise<ReadonlyMap<string, Coordinate>>;
   private disposed = false;
   private readonly reducedMotion = this.readReducedMotion();
@@ -118,14 +120,24 @@ export class TradeGlobe implements AfterViewInit {
   protected resetView(): void {
     this.map?.easeTo({
       center: [0, 18],
-      zoom: 1.15,
+      zoom: this.defaultZoom(),
       bearing: 0,
       pitch: 0,
       duration: this.reducedMotion ? 0 : 650,
     });
   }
 
+  private defaultZoom(): number {
+    const canvas = this.mapCanvas?.nativeElement;
+    if (!this.wide() || !canvas) return 1.15;
+
+    const size = Math.min(canvas.clientWidth, canvas.clientHeight);
+    if (size === 0) return 1.15;
+    return Math.max(1.05, Math.min(3.2, 1.15 + Math.log2(size / 384)));
+  }
+
   private createMap(): void {
+    this.fittedZoom = this.defaultZoom();
     const map = new MapLibreMap({
       container: this.mapCanvas!.nativeElement,
       style: {
@@ -179,7 +191,7 @@ export class TradeGlobe implements AfterViewInit {
         ],
       },
       center: [0, 18],
-      zoom: 1.15,
+      zoom: this.fittedZoom,
       minZoom: 1.05,
       maxZoom: 3.2,
       pitch: 0,
@@ -219,7 +231,7 @@ export class TradeGlobe implements AfterViewInit {
     });
 
     if (typeof ResizeObserver !== 'undefined') {
-      this.resizeObserver = new ResizeObserver(() => map.resize());
+      this.resizeObserver = new ResizeObserver(this.resizeMap);
       this.resizeObserver.observe(this.mapCanvas!.nativeElement);
     } else {
       window.addEventListener('resize', this.resizeMap);
@@ -227,7 +239,17 @@ export class TradeGlobe implements AfterViewInit {
   }
 
   private readonly resizeMap = (): void => {
-    this.map?.resize();
+    const map = this.map;
+    if (!map) return;
+
+    map.resize();
+    if (!this.wide()) return;
+
+    const zoom = this.defaultZoom();
+    if (zoom !== this.fittedZoom) {
+      map.jumpTo({ zoom: map.getZoom() + zoom - this.fittedZoom });
+      this.fittedZoom = zoom;
+    }
   };
 
   private readReducedMotion(): boolean {

@@ -2,6 +2,17 @@
   isolation: isolate;
 }
 
+.trade-globe.trade-globe-wide {
+  max-width: none;
+}
+
+@media (min-width: 48rem) {
+  .trade-globe.trade-globe-wide {
+    aspect-ratio: auto;
+    height: clamp(25rem, 60svh, 50rem);
+  }
+}
+
 .trade-globe .maplibregl-map {
   position: absolute;
   inset: 0;
