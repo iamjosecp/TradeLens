@@ -169,6 +169,16 @@
     "period": "Periodo",
     "chart": {
       "unavailable": "No se pudo mostrar esta gráfica en este navegador."
+    },
+    "aggregate": {
+      "truncated": "Se muestran como máximo {{limit}} grupos; los grupos coincidentes restantes se omiten."
+    },
+    "trend": {
+      "title": "Evolución comercial",
+      "description": "Valores registrados por periodo para una serie de datos compatible.",
+      "chartLabel": "{{series}} · {{count}} periodos",
+      "loadError": "No se pudo cargar la evolución comercial.",
+      "empty": "No hay observaciones temporales para esta consulta."
     }
   },
   "countries": {

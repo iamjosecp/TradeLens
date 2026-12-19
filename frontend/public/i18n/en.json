@@ -169,6 +169,16 @@
     "period": "Period",
     "chart": {
       "unavailable": "This chart could not be displayed in this browser."
+    },
+    "aggregate": {
+      "truncated": "Showing at most {{limit}} groups; additional matching groups are omitted."
+    },
+    "trend": {
+      "title": "Trade over time",
+      "description": "Reported values by period for one compatible data series.",
+      "chartLabel": "{{series}} · {{count}} periods",
+      "loadError": "The trade trend could not be loaded.",
+      "empty": "No time-series observations match this query."
     }
   },
   "countries": {
