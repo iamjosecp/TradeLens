@@ -46,7 +46,19 @@
     "title": "See the world through trade",
     "description": "Explore the connections, products and markets shaping international commerce.",
     "exploreDashboard": "Explore the dashboard",
-    "updatedThrough": "Data available through {{date}}"
+    "updatedThrough": "Data available through {{date}}",
+    "globe": {
+      "accessibleLabel": "Interactive globe with country outlines",
+      "loading": "Loading the map…",
+      "unavailable": "This browser cannot display the interactive globe. Explore data from the TradeLens sections.",
+      "controls": "Globe controls",
+      "zoomIn": "Zoom in on the globe",
+      "zoomOut": "Zoom out on the globe",
+      "reset": "Reset globe view",
+      "noConnections": "Geographic outlines · Trade links appear when supported observations are available.",
+      "connectionNote": "Lines represent trade relationships, not transport routes.",
+      "attribution": "Map: Natural Earth"
+    }
   },
   "dashboard": {
     "title": "Global trade overview",

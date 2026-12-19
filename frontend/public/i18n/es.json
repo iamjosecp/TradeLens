@@ -46,7 +46,19 @@
     "title": "Observa el mundo a través del comercio",
     "description": "Explora las conexiones, los productos y los mercados que configuran el comercio internacional.",
     "exploreDashboard": "Explorar el panel",
-    "updatedThrough": "Datos disponibles hasta {{date}}"
+    "updatedThrough": "Datos disponibles hasta {{date}}",
+    "globe": {
+      "accessibleLabel": "Globo interactivo con contornos de países",
+      "loading": "Cargando el mapa…",
+      "unavailable": "Este navegador no puede mostrar el globo interactivo. Explora los datos desde las secciones de TradeLens.",
+      "controls": "Controles del globo",
+      "zoomIn": "Acercar el globo",
+      "zoomOut": "Alejar el globo",
+      "reset": "Restablecer la vista del globo",
+      "noConnections": "Contornos geográficos · Los vínculos aparecerán cuando haya relaciones comerciales disponibles.",
+      "connectionNote": "Las líneas representan relaciones comerciales, no rutas de transporte.",
+      "attribution": "Mapa: Natural Earth"
+    }
   },
   "dashboard": {
     "title": "Panorama del comercio global",
