@@ -4,7 +4,24 @@
     "dashboard": "Dashboard",
     "countries": "Countries",
     "products": "Products",
-    "trade": "Trade explorer"
+    "trade": "Trade explorer",
+    "sections": {
+      "dashboard": "Dashboard",
+      "countries": "Countries",
+      "products": "Products",
+      "trade": "Trade explorer",
+      "dashboardOverview": "Global overview",
+      "tradeFlows": "Trade flows",
+      "trendsAndRankings": "Trends & rankings",
+      "countryDirectory": "Directory",
+      "countryProfile": "Country profile",
+      "countryComparison": "Comparison",
+      "productCatalog": "Catalog",
+      "productProfile": "Product profile",
+      "leadingMarkets": "Leading markets",
+      "tradeObservations": "Observations",
+      "tradeBalance": "Trade balance"
+    }
   },
   "common": {
     "appName": "TradeLens",
@@ -21,7 +38,8 @@
     "to": "To",
     "page": "Page",
     "of": "of",
-    "rows": "Rows"
+    "rows": "Rows",
+    "routePlaceholder": "This route is prepared for the next implementation phase."
   },
   "home": {
     "eyebrow": "Global trade intelligence",
@@ -96,6 +114,16 @@
     "toggleTheme": "Switch color theme",
     "searchCountry": "Search for a country",
     "searchProduct": "Search for a product",
-    "closeDialog": "Close dialog"
+    "closeDialog": "Close dialog",
+    "goToHome": "TradeLens home",
+    "primaryNavigation": "Main navigation",
+    "sectionNavigation": "Section navigation",
+    "selectLanguage": "Select language",
+    "selectEnglish": "Switch language to English",
+    "selectSpanish": "Switch language to Spanish",
+    "switchToLightTheme": "Switch to light theme",
+    "switchToDarkTheme": "Switch to dark theme",
+    "openNavigation": "Open main navigation",
+    "closeNavigation": "Close main navigation"
   }
 }

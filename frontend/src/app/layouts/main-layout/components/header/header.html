@@ -1,1 +1,87 @@
-<p>header works!</p>
+<header class="global-header" (keydown.escape)="closeMobileNavigation()">
+  <div class="header-row">
+    <a
+      class="brand"
+      routerLink="/"
+      [attr.aria-label]="'accessibility.goToHome' | transloco"
+      (click)="closeMobileNavigation()"
+    >
+      <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></span>
+      <span class="brand-name">TradeLens</span>
+    </a>
+
+    <nav
+      id="primary-navigation"
+      class="primary-navigation"
+      [class.is-open]="mobileNavigationOpen()"
+      [attr.aria-label]="'accessibility.primaryNavigation' | transloco"
+    >
+      @for (item of navigation; track item.path) {
+        <a
+          class="navigation-link"
+          [routerLink]="item.path"
+          routerLinkActive="is-active"
+          [routerLinkActiveOptions]="{ exact: true }"
+          ariaCurrentWhenActive="page"
+          (click)="closeMobileNavigation()"
+        >
+          {{ item.labelKey | transloco }}
+        </a>
+      }
+    </nav>
+
+    <div class="global-controls">
+      <div class="language-selector" role="group" [attr.aria-label]="'accessibility.selectLanguage' | transloco">
+        <button
+          type="button"
+          [class.is-selected]="language() === 'en'"
+          [attr.aria-pressed]="language() === 'en'"
+          [attr.aria-label]="'accessibility.selectEnglish' | transloco"
+          (click)="selectLanguage('en')"
+        >
+          EN
+        </button>
+        <button
+          type="button"
+          [class.is-selected]="language() === 'es'"
+          [attr.aria-pressed]="language() === 'es'"
+          [attr.aria-label]="'accessibility.selectSpanish' | transloco"
+          (click)="selectLanguage('es')"
+        >
+          ES
+        </button>
+      </div>
+
+      <button
+        mat-icon-button
+        class="icon-control theme-control"
+        type="button"
+        [attr.aria-label]="(theme() === 'dark' ? 'accessibility.switchToLightTheme' : 'accessibility.switchToDarkTheme') | transloco"
+        (click)="toggleTheme()"
+      >
+        @if (theme() === 'dark') {
+          <svg lucideSun aria-hidden="true" [size]="18" [strokeWidth]="1.8"></svg>
+        } @else {
+          <svg lucideMoon aria-hidden="true" [size]="18" [strokeWidth]="1.8"></svg>
+        }
+      </button>
+
+      <button
+        #menuButton
+        mat-icon-button
+        class="icon-control menu-control"
+        type="button"
+        [attr.aria-expanded]="mobileNavigationOpen()"
+        aria-controls="primary-navigation"
+        [attr.aria-label]="(mobileNavigationOpen() ? 'accessibility.closeNavigation' : 'accessibility.openNavigation') | transloco"
+        (click)="toggleMobileNavigation()"
+      >
+        @if (mobileNavigationOpen()) {
+          <svg lucideX aria-hidden="true" [size]="19" [strokeWidth]="1.8"></svg>
+        } @else {
+          <svg lucideMenu aria-hidden="true" [size]="19" [strokeWidth]="1.8"></svg>
+        }
+      </button>
+    </div>
+  </div>
+</header>

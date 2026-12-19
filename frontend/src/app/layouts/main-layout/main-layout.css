@@ -1,0 +1,60 @@
+:host {
+  --layout-header-height: 4.5rem;
+  display: block;
+  min-height: 100vh;
+}
+
+.application-shell {
+  min-height: 100vh;
+  background: var(--tl-bg);
+  color: var(--tl-text);
+}
+
+.workspace-shell {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-height: calc(100vh - var(--layout-header-height));
+}
+
+.workspace-has-sidebar {
+  grid-template-columns: 15rem minmax(0, 1fr);
+}
+
+.main-content {
+  min-width: 0;
+  padding: 2rem;
+}
+
+.skip-link {
+  position: fixed;
+  z-index: 100;
+  inset-block-start: 0.5rem;
+  inset-inline-start: 0.5rem;
+  transform: translateY(-160%);
+  padding: 0.65rem 0.9rem;
+  background: var(--tl-surface);
+  color: var(--tl-text);
+  border: 1px solid var(--tl-border-strong);
+  border-radius: var(--tl-radius-control);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+@media (max-width: 860px) {
+  :host {
+    --layout-header-height: 4rem;
+  }
+
+  .workspace-shell,
+  .workspace-has-sidebar {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    align-content: start;
+  }
+
+  .main-content {
+    padding: 1.25rem 1rem;
+  }
+}

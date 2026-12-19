@@ -1,14 +1,17 @@
-<nav class="flex flex-col gap-2 px-4">
-    
-    @for (item of navegation; track item.path){
-        <a
-            [routerLink]="item.path"
-            routerLinkActive="text-white font-semibold"
-            #rla="routerLinkActive"
-            [class.text-slate-400]="!rla.isActive"
-            ariaCurrentWhenActive="page">
-            {{ item.label }}                
-        </a>
-    }
+<aside class="contextual-sidebar">
+  <h2 class="sidebar-title">{{ context().titleKey | transloco }}</h2>
 
-</nav>
+  <nav class="section-navigation" [attr.aria-label]="'accessibility.sectionNavigation' | transloco">
+    @for (item of context().items; track item.id) {
+      <a
+        class="section-link"
+        [routerLink]="['/', pagePath()]"
+        [fragment]="item.id"
+        [class.is-active]="activeItemId() === item.id"
+        [attr.aria-current]="activeItemId() === item.id ? 'location' : null"
+      >
+        {{ item.labelKey | transloco }}
+      </a>
+    }
+  </nav>
+</aside>

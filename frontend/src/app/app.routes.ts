@@ -1,8 +1,20 @@
 import { Routes } from '@angular/router';
 import { MainLayout } from './layouts/main-layout/main-layout';
+import { PagePlaceholder } from './layouts/main-layout/components/page-placeholder/page-placeholder';
+import { APPLICATION_PAGES } from './layouts/main-layout/navigation.config';
 
 export const routes: Routes = [
-    {
-        path: '', component: MainLayout, children: [],
-    },
+  {
+    path: '',
+    component: MainLayout,
+    children: APPLICATION_PAGES.map((page) => ({
+      path: page.path,
+      ...(page.path === '' ? { pathMatch: 'full' as const } : {}),
+      component: PagePlaceholder,
+      data: {
+        titleKey: page.titleKey,
+        sections: page.contextualNavigation?.items ?? [],
+      },
+    })),
+  },
 ];

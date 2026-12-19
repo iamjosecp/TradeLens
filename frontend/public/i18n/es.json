@@ -4,7 +4,24 @@
     "dashboard": "Panel",
     "countries": "Países",
     "products": "Productos",
-    "trade": "Explorador comercial"
+    "trade": "Explorador comercial",
+    "sections": {
+      "dashboard": "Panel",
+      "countries": "Países",
+      "products": "Productos",
+      "trade": "Comercio",
+      "dashboardOverview": "Vista global",
+      "tradeFlows": "Flujos comerciales",
+      "trendsAndRankings": "Tendencias y rankings",
+      "countryDirectory": "Directorio",
+      "countryProfile": "Perfil del país",
+      "countryComparison": "Comparación",
+      "productCatalog": "Catálogo",
+      "productProfile": "Perfil del producto",
+      "leadingMarkets": "Mercados principales",
+      "tradeObservations": "Observaciones",
+      "tradeBalance": "Balanza comercial"
+    }
   },
   "common": {
     "appName": "TradeLens",
@@ -21,7 +38,8 @@
     "to": "Hasta",
     "page": "Página",
     "of": "de",
-    "rows": "Filas"
+    "rows": "Filas",
+    "routePlaceholder": "Esta ruta queda preparada para la siguiente fase de implementación."
   },
   "home": {
     "eyebrow": "Inteligencia del comercio global",
@@ -96,6 +114,16 @@
     "toggleTheme": "Cambiar el tema de color",
     "searchCountry": "Buscar un país",
     "searchProduct": "Buscar un producto",
-    "closeDialog": "Cerrar el cuadro de diálogo"
+    "closeDialog": "Cerrar el cuadro de diálogo",
+    "goToHome": "Inicio de TradeLens",
+    "primaryNavigation": "Navegación principal",
+    "sectionNavigation": "Navegación de sección",
+    "selectLanguage": "Seleccionar idioma",
+    "selectEnglish": "Cambiar idioma a inglés",
+    "selectSpanish": "Cambiar idioma a español",
+    "switchToLightTheme": "Cambiar al tema claro",
+    "switchToDarkTheme": "Cambiar al tema oscuro",
+    "openNavigation": "Abrir navegación principal",
+    "closeNavigation": "Cerrar navegación principal"
   }
 }

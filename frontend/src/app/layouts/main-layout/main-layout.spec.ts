@@ -1,21 +1,80 @@
-import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { MainLayout } from './main-layout';
+import { TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import { RouterTestingHarness } from '@angular/router/testing';
+import { TranslocoTestingModule } from '@jsverse/transloco';
+import { beforeEach, describe, expect, it } from 'vitest';
+
+import english from '../../../../public/i18n/en.json';
+import spanish from '../../../../public/i18n/es.json';
+import { routes } from '../../app.routes';
 
 describe('MainLayout', () => {
-  let component: MainLayout;
-  let fixture: ComponentFixture<MainLayout>;
-
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MainLayout],
+      imports: [
+        TranslocoTestingModule.forRoot({
+          langs: { en: english, es: spanish },
+          preloadLangs: true,
+          translocoConfig: {
+            availableLangs: ['en', 'es'],
+            defaultLang: 'en',
+            fallbackLang: 'en',
+            reRenderOnLangChange: true,
+          },
+        }),
+      ],
+      providers: [provideRouter(routes)],
     }).compileComponents();
-
-    fixture = TestBed.createComponent(MainLayout);
-    component = fixture.componentInstance;
-    await fixture.whenStable();
   });
 
-  it('should create', () => {
-    expect(component).toBeTruthy();
+  it('keeps one global header and shows contextual navigation on analysis routes', async () => {
+    const harness = await RouterTestingHarness.create('/dashboard');
+
+    expect(harness.routeNativeElement?.querySelectorAll('app-header')).toHaveLength(1);
+    expect(harness.routeNativeElement?.querySelector('app-sidebar')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Global trade overview');
+    expect(harness.routeNativeElement?.querySelector('main input, main select')).toBeNull();
+  });
+
+  it('supports all requested public routes and marks the active header link', async () => {
+    const harness = await RouterTestingHarness.create('/dashboard');
+    const routeTitles = [
+      { path: '/dashboard', title: 'Global trade overview' },
+      { path: '/countries', title: 'Countries' },
+      { path: '/products', title: 'Products' },
+      { path: '/trade', title: 'Trade explorer' },
+    ];
+
+    for (const route of routeTitles) {
+      await harness.navigateByUrl(route.path);
+      harness.detectChanges();
+
+      expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain(route.title);
+      expect(harness.routeNativeElement?.querySelector('app-sidebar')).not.toBeNull();
+      expect(harness.routeNativeElement?.querySelector('.primary-navigation a[aria-current="page"]')?.textContent)
+        .toContain(route.title === 'Global trade overview' ? 'Dashboard' : route.title);
+    }
+
+    await harness.navigateByUrl('/');
+    harness.detectChanges();
+
+    expect(harness.routeNativeElement?.querySelector('app-sidebar')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('See the world through trade');
+    expect(harness.routeNativeElement?.querySelectorAll('.primary-navigation a')).toHaveLength(5);
+    expect(harness.routeNativeElement?.textContent).not.toContain('Ingestions');
+  });
+
+  it('uses the contextual sidebar to navigate to a section fragment', async () => {
+    const harness = await RouterTestingHarness.create('/dashboard');
+    const flowsLink = harness.routeNativeElement?.querySelector(
+      '.section-navigation a[href="/dashboard#flows"]',
+    ) as HTMLAnchorElement;
+
+    flowsLink.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(harness.routeNativeElement?.querySelector('.provisional-section#flows')).not.toBeNull();
+    expect(flowsLink.getAttribute('aria-current')).toBe('location');
   });
 });
