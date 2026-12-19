@@ -250,6 +250,12 @@
       "title": "Perfil del producto",
       "code": "Código SA/NC",
       "empty": "Selecciona un producto del catálogo."
+    },
+    "analysis": {
+      "title": "Análisis comercial del producto",
+      "periodHint": "Consulta los socios comerciales del producto en los periodos registrados. Cada fila mantiene su fuente, frecuencia, flujo e indicador.",
+      "load": "Consultar socios",
+      "invalidRange": "La fecha inicial no puede ser posterior a la fecha final."
     }
   },
   "trade": {

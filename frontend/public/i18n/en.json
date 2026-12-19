@@ -250,6 +250,12 @@
       "title": "Product profile",
       "code": "HS/CN code",
       "empty": "Select a product from the catalog."
+    },
+    "analysis": {
+      "title": "Product trade analysis",
+      "periodHint": "Query the product's trade partners across recorded periods. Each row keeps its source, frequency, trade flow, and indicator separate.",
+      "load": "Load partners",
+      "invalidRange": "The start date must not be after the end date."
     }
   },
   "trade": {

@@ -1,0 +1,55 @@
+<section class="grid gap-5" aria-labelledby="product-analysis-filters-title">
+  <div class="grid gap-4 border-b border-tl-border pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+    <div>
+      <h2 id="product-analysis-filters-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'products.analysis.title' | transloco }}
+      </h2>
+      <p class="mb-0 mt-2 max-w-[68ch] text-sm leading-6 text-tl-muted">
+        {{ 'products.analysis.periodHint' | transloco }}
+      </p>
+    </div>
+    <div class="grid gap-3 sm:grid-cols-[10rem_10rem_auto] sm:items-end">
+      <label class="grid gap-1 text-label text-tl-muted">
+        {{ 'common.from' | transloco }}
+        <input
+          class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+          type="date"
+          [value]="fromDate()"
+          [attr.aria-invalid]="invalidRange()"
+          (change)="setFromDate($event)"
+        />
+      </label>
+      <label class="grid gap-1 text-label text-tl-muted">
+        {{ 'common.to' | transloco }}
+        <input
+          class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+          type="date"
+          [value]="toDate()"
+          [attr.aria-invalid]="invalidRange()"
+          (change)="setToDate($event)"
+        />
+      </label>
+      <button
+        class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
+        type="button"
+        [disabled]="invalidRange() || loading()"
+        (click)="submit()"
+      >
+        {{ 'products.analysis.load' | transloco }}
+      </button>
+    </div>
+    @if (invalidRange()) {
+      <p class="m-0 text-sm text-tl-negative sm:col-span-2" role="alert">
+        {{ 'products.analysis.invalidRange' | transloco }}
+      </p>
+    }
+  </div>
+
+  <app-country-trade-analysis
+    [aggregates]="aggregates()"
+    [countries]="countries()"
+    [loading]="loading()"
+    [hasError]="hasError()"
+    (retry)="retryAnalysis()"
+  />
+</section>
