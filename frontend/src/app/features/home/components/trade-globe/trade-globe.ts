@@ -21,6 +21,12 @@ import type { Feature, FeatureCollection, Geometry, LineString } from 'geojson';
 
 import { ThemeService } from '../../../../core/services/theme.service';
 import type { TradeObservation } from '../../../trade/models/trade-observation';
+import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
+
+interface TradeRelationshipPair {
+  readonly reporterId: string | null;
+  readonly partnerId: string | null;
+}
 
 type Coordinate = [number, number];
 type CountryLocation = {
@@ -48,6 +54,7 @@ const EMPTY_CONNECTIONS: TradeConnectionCollection = {
 })
 export class TradeGlobe implements AfterViewInit {
   readonly observations = input<readonly TradeObservation[]>([]);
+  readonly relationships = input<readonly TradeAggregate[]>([]);
 
   protected readonly isLoading = signal(true);
   protected readonly isFallback = signal(false);
@@ -68,6 +75,7 @@ export class TradeGlobe implements AfterViewInit {
   constructor() {
     effect(() => {
       this.observations();
+      this.relationships();
       this.refreshConnections();
     });
     effect(() => {
@@ -286,8 +294,15 @@ export class TradeGlobe implements AfterViewInit {
       return;
     }
 
-    const observations = this.observations();
-    if (observations.length === 0) {
+    const pairs: TradeRelationshipPair[] = [
+      ...this.observations().map(({ reporterId, partnerId }) => ({ reporterId, partnerId })),
+      ...this.relationships()
+        .filter(
+          (row) => row.groupBy === 'RELATIONSHIP' && row.reporterId !== null && row.partnerId !== null,
+        )
+        .map(({ reporterId, partnerId }) => ({ reporterId, partnerId })),
+    ];
+    if (pairs.length === 0) {
       this.setConnectionData(map, EMPTY_CONNECTIONS);
       return;
     }
@@ -298,7 +313,7 @@ export class TradeGlobe implements AfterViewInit {
         return;
       }
 
-      this.setConnectionData(map, this.createConnections(observations, locations));
+      this.setConnectionData(map, this.createConnections(pairs, locations));
     });
   }
 
@@ -335,15 +350,15 @@ export class TradeGlobe implements AfterViewInit {
   }
 
   private createConnections(
-    observations: readonly TradeObservation[],
+    relationships: readonly TradeRelationshipPair[],
     locations: ReadonlyMap<string, Coordinate>,
   ): TradeConnectionCollection {
     const seenPairs = new Set<string>();
     const features: Feature<LineString, TradeConnectionProperties>[] = [];
 
-    for (const observation of observations) {
-      const reporterId = observation.reporterId.trim().toUpperCase();
-      const partnerId = observation.partnerId.trim().toUpperCase();
+    for (const relationship of relationships) {
+      const reporterId = relationship.reporterId?.trim().toUpperCase() ?? '';
+      const partnerId = relationship.partnerId?.trim().toUpperCase() ?? '';
       if (!reporterId || !partnerId || reporterId === partnerId) {
         continue;
       }

@@ -6,6 +6,7 @@ import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import { ThemeService } from '../../../../core/services/theme.service';
 import type { TradeObservation } from '../../../trade/models/trade-observation';
+import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 import { TradeGlobe } from './trade-globe';
 
 const mapMocks = vi.hoisted(() => {
@@ -337,6 +338,70 @@ describe('TradeGlobe', () => {
       'Lines represent trade relationships, not transport routes.',
     );
 
+    fixture.destroy();
+  });
+
+  it('can reuse backend relationship aggregates without fabricating observations', async () => {
+    const features = [
+      {
+        type: 'Feature',
+        properties: { isoA2: 'FR', name: 'France', labelX: 2.5, labelY: 46.5 },
+        geometry: { type: 'Polygon', coordinates: [] },
+      },
+      {
+        type: 'Feature',
+        properties: { isoA2: 'DE', name: 'Germany', labelX: 10.4, labelY: 51.1 },
+        geometry: { type: 'Polygon', coordinates: [] },
+      },
+    ];
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({ ok: true, json: async () => ({ type: 'FeatureCollection', features }) }),
+    );
+    const fixture = TestBed.createComponent(TradeGlobe);
+    const relationships: TradeAggregate[] = [
+      {
+        groupBy: 'RELATIONSHIP',
+        datasetCode: 'DS-045409',
+        frequency: 'A',
+        flow: 'EXPORT',
+        indicator: 'TRADE_VALUE',
+        reporterId: 'FR',
+        partnerId: 'DE',
+        productId: null,
+        period: null,
+        value: 250,
+        observationCount: 1,
+      },
+      {
+        groupBy: 'PARTNER',
+        datasetCode: 'DS-045409',
+        frequency: 'A',
+        flow: 'EXPORT',
+        indicator: 'TRADE_VALUE',
+        reporterId: 'FR',
+        partnerId: 'DE',
+        productId: null,
+        period: null,
+        value: 250,
+        observationCount: 1,
+      },
+    ];
+    fixture.componentRef.setInput('relationships', relationships);
+    fixture.detectChanges();
+    const onStyleLoad = mapMocks.map.on.mock.calls.find(
+      ([event]) => event === 'style.load',
+    )?.[1] as () => void;
+    onStyleLoad();
+    await new Promise((resolve) => setTimeout(resolve, 0));
+
+    const sources = mapMocks.map.getSource.mock.results;
+    const setData = sources[sources.length - 1]?.value.setData;
+    const data = setData.mock.calls[0]?.[0] as {
+      features: readonly { properties: { reporterId: string; partnerId: string } }[];
+    };
+    expect(data.features).toHaveLength(1);
+    expect(data.features[0]?.properties).toEqual({ reporterId: 'FR', partnerId: 'DE' });
     fixture.destroy();
   });
 });
