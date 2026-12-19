@@ -201,6 +201,18 @@
       "series": "Flujo · indicador · frecuencia",
       "value": "Valor agregado",
       "observations": "Observaciones"
+    },
+    "comparison": {
+      "title": "Comparar países",
+      "description": "Los valores solo se alinean cuando coinciden el grupo comercial, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "loadError": "No se pudo cargar la comparación de países.",
+      "truncated": "Uno o ambos conjuntos de resultados están truncados; la comparación está incompleta.",
+      "empty": "No hay grupos comerciales disponibles para comparar.",
+      "notRequested": "Aún no se ha solicitado una comparación.",
+      "tableCaption": "Comparación de grupos comerciales por país",
+      "group": "Grupo",
+      "series": "Flujo · indicador · fuente · frecuencia",
+      "noMatchingRecords": "Sin registros coincidentes"
     }
   },
   "products": {

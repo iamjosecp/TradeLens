@@ -201,6 +201,18 @@
       "series": "Flow · indicator · frequency",
       "value": "Aggregated value",
       "observations": "Observations"
+    },
+    "comparison": {
+      "title": "Compare countries",
+      "description": "Values align only when the trade group, source, frequency, flow, and indicator match. Missing records stay missing.",
+      "loadError": "Country comparison could not be loaded.",
+      "truncated": "One or both result sets were truncated; the comparison is incomplete.",
+      "empty": "No trade groups are available to compare.",
+      "notRequested": "No comparison has been requested.",
+      "tableCaption": "Comparison of trade groups by country",
+      "group": "Group",
+      "series": "Flow · indicator · source · frequency",
+      "noMatchingRecords": "No matching records"
     }
   },
   "products": {

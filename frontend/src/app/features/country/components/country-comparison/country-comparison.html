@@ -1,0 +1,81 @@
+<section aria-labelledby="country-comparison-title">
+  <header class="mb-3 border-b border-tl-border pb-3">
+    <h2 id="country-comparison-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'countries.comparison.title' | transloco }}
+    </h2>
+    <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
+      {{ 'countries.comparison.description' | transloco }}
+    </p>
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'common.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 py-5" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'countries.comparison.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (comparison(); as data) {
+    @if (isTruncated()) {
+      <p class="mb-3 mt-0 border-y border-tl-border py-2 text-sm text-tl-muted" role="status">
+        {{ 'countries.comparison.truncated' | transloco }}
+      </p>
+    }
+    @if (rows().length) {
+      <div class="overflow-x-auto">
+        <table class="w-full min-w-[42rem] border-collapse text-sm">
+          <caption class="sr-only">{{ 'countries.comparison.tableCaption' | transloco }}</caption>
+          <thead>
+            <tr class="border-b border-tl-border text-left text-label font-semibold text-tl-muted">
+              <th class="px-2 py-2 font-semibold">{{ 'countries.comparison.group' | transloco }}</th>
+              <th class="px-2 py-2 font-semibold">{{ 'countries.comparison.series' | transloco }}</th>
+              <th class="px-2 py-2 text-right font-semibold">{{ countryAt(0) }}</th>
+              <th class="px-2 py-2 text-right font-semibold">{{ countryAt(1) }}</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of rows(); track row.key) {
+              <tr class="border-b border-tl-border align-top">
+                <th scope="row" class="max-w-[18rem] px-2 py-3 text-left font-medium text-tl-text">
+                  {{ row.label }}
+                </th>
+                <td class="px-2 py-3">
+                  <span class="font-mono text-meta text-tl-text">{{ (row.left ?? row.right)?.flow }} · {{ (row.left ?? row.right)?.indicator }}</span>
+                  <span class="mt-1 block font-mono text-meta text-tl-muted">
+                    {{ (row.left ?? row.right)?.datasetCode }} · {{ (row.left ?? row.right)?.frequency }}
+                  </span>
+                </td>
+                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
+                  @if (row.left; as left) {
+                    {{ formatValue(left.value) }}
+                  } @else {
+                    <span [attr.aria-label]="'countries.comparison.noMatchingRecords' | transloco">—</span>
+                  }
+                </td>
+                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
+                  @if (row.right; as right) {
+                    {{ formatValue(right.value) }}
+                  } @else {
+                    <span [attr.aria-label]="'countries.comparison.noMatchingRecords' | transloco">—</span>
+                  }
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    } @else {
+      <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.comparison.empty' | transloco }}</p>
+    }
+  } @else {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.comparison.notRequested' | transloco }}</p>
+  }
+</section>

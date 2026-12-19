@@ -1,5 +1,5 @@
 import { Service, computed, inject, signal } from '@angular/core';
-import { catchError, map, of, switchMap, tap, Subject } from 'rxjs';
+import { catchError, forkJoin, map, of, switchMap, tap, Subject } from 'rxjs';
 
 import { CountryService } from './country.service';
 import { TradeObservationService } from '../../trade/services/trade-observation.service';
@@ -8,6 +8,18 @@ import type { TradeObservationFilter } from '../../trade/models/trade-observatio
 import type { Country } from '../models/country';
 
 type Result<T> = { readonly kind: 'success'; readonly value: T } | { readonly kind: 'error'; readonly error: unknown };
+
+export interface CountryComparisonAggregates {
+  readonly countryIds: readonly [string, string];
+  readonly responses: readonly [TradeAggregateResponse, TradeAggregateResponse];
+}
+
+interface ComparisonQuery {
+  readonly countryIds: readonly [string, string];
+  readonly filters: TradeObservationFilter;
+  readonly dimension: TradeAggregationDimension;
+  readonly limit: number;
+}
 
 @Service()
 export class CountryExplorerFacade {
@@ -21,20 +33,24 @@ export class CountryExplorerFacade {
     readonly dimension: TradeAggregationDimension;
     readonly limit: number;
   }>();
+  private readonly comparisonQueries = new Subject<ComparisonQuery | null>();
 
   readonly countries = signal<Country[]>([]);
   readonly countryQuery = signal('');
   readonly selectedCountryId = signal<string | null>(null);
   readonly selectedCountry = signal<Country | null>(null);
   readonly comparisonCountryIds = signal<string[]>([]);
+  readonly comparisonAggregates = signal<CountryComparisonAggregates | null>(null);
   readonly tradeAggregates = signal<TradeAggregateResponse | null>(null);
 
   readonly countriesLoading = signal(false);
   readonly countryLoading = signal(false);
   readonly aggregatesLoading = signal(false);
+  readonly comparisonLoading = signal(false);
   readonly countriesError = signal<unknown | null>(null);
   readonly countryError = signal<unknown | null>(null);
   readonly aggregatesError = signal<unknown | null>(null);
+  readonly comparisonError = signal<unknown | null>(null);
   readonly hasNoCountries = computed(
     () => !this.countriesLoading() && this.countriesError() === null && this.countries().length === 0,
   );
@@ -117,6 +133,45 @@ export class CountryExplorerFacade {
           this.aggregatesError.set(result.error);
         }
       });
+
+    this.comparisonQueries
+      .pipe(
+        tap((query) => {
+          this.comparisonLoading.set(query !== null);
+          this.comparisonError.set(null);
+          this.comparisonAggregates.set(null);
+        }),
+        switchMap((query) =>
+          query === null
+            ? of({ kind: 'cleared' as const })
+            : forkJoin([
+                this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.countryIds[0] },
+                  query.dimension,
+                  query.limit,
+                ),
+                this.tradeService.getAggregates(
+                  { ...query.filters, reporterId: query.countryIds[1] },
+                  query.dimension,
+                  query.limit,
+                ),
+              ]).pipe(
+                map(([left, right]): Result<CountryComparisonAggregates> => ({
+                  kind: 'success',
+                  value: { countryIds: query.countryIds, responses: [left, right] },
+                })),
+                catchError((error: unknown) => of({ kind: 'error', error } as const)),
+              ),
+        ),
+      )
+      .subscribe((result) => {
+        this.comparisonLoading.set(false);
+        if (result.kind === 'success') {
+          this.comparisonAggregates.set(result.value);
+        } else if (result.kind === 'error') {
+          this.comparisonError.set(result.error);
+        }
+      });
   }
 
   loadCountries(query = this.countryQuery()): void {
@@ -131,6 +186,7 @@ export class CountryExplorerFacade {
 
   setComparisonCountries(ids: readonly string[]): void {
     this.comparisonCountryIds.set([...new Set(ids)].slice(0, 2));
+    this.comparisonQueries.next(null);
   }
 
   loadTradeAggregates(
@@ -142,6 +198,23 @@ export class CountryExplorerFacade {
     if (reporterId === null) return false;
 
     this.aggregateQueries.next({ reporterId, filters, dimension, limit });
+    return true;
+  }
+
+  loadComparisonAggregates(
+    dimension: TradeAggregationDimension,
+    filters: TradeObservationFilter = {},
+    limit = 100,
+  ): boolean {
+    const ids = this.comparisonCountryIds();
+    if (ids.length !== 2 || ids[0] === undefined || ids[1] === undefined) return false;
+
+    this.comparisonQueries.next({
+      countryIds: [ids[0], ids[1]],
+      filters,
+      dimension,
+      limit,
+    });
     return true;
   }
 

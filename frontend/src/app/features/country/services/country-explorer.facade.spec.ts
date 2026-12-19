@@ -99,4 +99,33 @@ describe('CountryExplorerFacade', () => {
     facade.clearSelection();
     expect(facade.comparisonCountryIds()).toEqual([]);
   });
+
+  it('requests comparison aggregates for both selected countries with identical filters', () => {
+    facade.setComparisonCountries(['PE', 'CL']);
+    expect(facade.loadComparisonAggregates('PRODUCT', { frequency: 'A', indicator: 'VALUE_IN_EUROS' }, 50))
+      .toBe(true);
+    const requests = http.match((candidate) => candidate.method === 'GET' && candidate.url === tradeUrl);
+    expect(requests).toHaveLength(2);
+    expect(requests.map((request) => request.request.params.get('reporterId'))).toEqual(['PE', 'CL']);
+    for (const request of requests) {
+      expect(request.request.params.get('frequency')).toBe('A');
+      expect(request.request.params.get('indicator')).toBe('VALUE_IN_EUROS');
+      expect(request.request.params.get('groupBy')).toBe('PRODUCT');
+      expect(request.request.params.get('limit')).toBe('50');
+    }
+    const left = { content: [], truncated: false, limit: 50 };
+    const right = { content: [], truncated: false, limit: 50 };
+    requests[0]!.flush(left);
+    requests[1]!.flush(right);
+    expect(facade.comparisonAggregates()).toEqual({
+      countryIds: ['PE', 'CL'],
+      responses: [left, right],
+    });
+  });
+
+  it('does not request comparison aggregates until exactly two countries are chosen', () => {
+    facade.setComparisonCountries(['PE']);
+    expect(facade.loadComparisonAggregates('PRODUCT')).toBe(false);
+    http.expectNone(tradeUrl);
+  });
 });
