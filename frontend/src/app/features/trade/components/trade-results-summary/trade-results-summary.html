@@ -1,0 +1,54 @@
+@if (hasSearched() && !loading() && !hasError()) {
+  <section
+    class="grid gap-3 border-y border-tl-border py-3"
+    aria-labelledby="trade-results-summary-title"
+  >
+    <h2 id="trade-results-summary-title" class="m-0 text-label font-semibold text-tl-text">
+      {{ 'trade.summary.title' | transloco }}
+    </h2>
+
+    <dl class="m-0 grid gap-x-6 gap-y-3 sm:grid-cols-3">
+      <div class="grid gap-1">
+        <dt class="text-meta text-tl-muted">{{ 'trade.summary.observations' | transloco }}</dt>
+        <dd class="m-0 font-mono text-lg font-semibold tabular-nums text-tl-text">
+          {{ formatCount(metadata().totalElements) }}
+        </dd>
+      </div>
+
+      <div class="grid gap-1">
+        <dt class="text-meta text-tl-muted">{{ 'trade.summary.period' | transloco }}</dt>
+        <dd class="m-0 text-sm text-tl-text">
+          @if (filters().from && filters().to) {
+            {{
+              'trade.summary.periodBetween'
+                | transloco
+                  : {
+                      from: formatPeriod(filters().from!),
+                      to: formatPeriod(filters().to!),
+                    }
+            }}
+          } @else if (filters().from) {
+            {{ 'trade.summary.periodFrom' | transloco: { from: formatPeriod(filters().from!) } }}
+          } @else if (filters().to) {
+            {{ 'trade.summary.periodTo' | transloco: { to: formatPeriod(filters().to!) } }}
+          } @else {
+            {{ 'trade.summary.allPeriods' | transloco }}
+          }
+        </dd>
+      </div>
+
+      <div class="grid gap-1">
+        <dt class="text-meta text-tl-muted">{{ 'trade.summary.indicator' | transloco }}</dt>
+        <dd class="m-0 font-mono text-sm text-tl-text">
+          {{ filters().indicator || ('trade.summary.allIndicators' | transloco) }}
+        </dd>
+      </div>
+    </dl>
+
+    @if (filters().indicator) {
+      <p class="m-0 text-meta leading-5 text-tl-muted">
+        {{ 'trade.summary.unitUnavailable' | transloco }}
+      </p>
+    }
+  </section>
+}

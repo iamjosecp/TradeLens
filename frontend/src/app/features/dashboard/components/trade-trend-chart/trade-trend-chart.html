@@ -1,0 +1,39 @@
+<section class="min-w-0 border-t-2 border-tl-primary" aria-labelledby="trade-trend-title">
+  <header class="flex flex-wrap items-end justify-between gap-3 border-b border-tl-border py-3">
+    <div>
+      <h2 id="trade-trend-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'dashboard.trend.title' | transloco }}
+      </h2>
+      <p class="mb-0 mt-1 text-label text-tl-muted">
+        {{ 'dashboard.trend.description' | transloco }}
+      </p>
+    </div>
+    @if (response(); as data) {
+      <app-trade-series-picker [aggregates]="data.content" [(selectedKey)]="seriesKey" />
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'common.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <p class="m-0 py-5 text-sm text-tl-negative" role="alert">
+      {{ 'dashboard.trend.loadError' | transloco }}
+    </p>
+  } @else if (rows().length > 0) {
+    @if (isTruncated()) {
+      <p class="m-0 border-b border-tl-border py-2 text-label text-tl-muted" role="status">
+        {{ 'dashboard.aggregate.truncated' | transloco: { limit: response()?.limit } }}
+      </p>
+    }
+    <app-echarts-canvas
+      [options]="chartOptions()"
+      [ariaLabel]="
+        'dashboard.trend.chartLabel' | transloco: { series: seriesLabel(), count: rows().length }
+      "
+    />
+  } @else {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'dashboard.trend.empty' | transloco }}</p>
+  }
+</section>

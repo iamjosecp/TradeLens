@@ -1,0 +1,68 @@
+<section
+  class="bg-tl-bg px-[clamp(1.25rem,5vw,4.5rem)] py-16 text-tl-text md:py-20"
+  aria-labelledby="home-features-title"
+>
+  <div class="mx-auto max-w-[88rem]">
+    <header
+      class="grid gap-5 md:grid-cols-[minmax(15rem,0.8fr)_minmax(20rem,1fr)] md:items-end md:gap-10"
+    >
+      <h2
+        id="home-features-title"
+        class="m-0 max-w-[15ch] text-[clamp(1.875rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]"
+      >
+        {{ 'home.features.title' | transloco }}
+      </h2>
+      <p class="mb-1 mt-0 max-w-[45rem] text-base leading-7 text-tl-muted">
+        {{ 'home.features.description' | transloco }}
+      </p>
+    </header>
+
+    <div
+      class="mt-12 grid gap-10 border-t border-tl-border pt-8 lg:grid-cols-[minmax(0,1.05fr)_minmax(22rem,0.95fr)] lg:gap-16"
+    >
+      <article class="flex flex-col items-start justify-between gap-8 pb-4">
+        <div>
+          <h3
+            class="m-0 max-w-[14ch] text-2xl font-semibold leading-tight tracking-[-0.025em] md:text-[2rem]"
+          >
+            {{ 'home.features.analysis.title' | transloco }}
+          </h3>
+          <p
+            class="mb-0 mt-5 max-w-[38rem] text-sm leading-6 text-tl-muted md:text-base md:leading-7"
+          >
+            {{ 'home.features.analysis.description' | transloco }}
+          </p>
+        </div>
+        <a
+          class="inline-flex min-h-10 items-center text-sm font-semibold text-tl-primary underline-offset-4 hover:underline"
+          routerLink="/dashboard"
+        >
+          {{ 'home.features.analysis.action' | transloco }}
+        </a>
+      </article>
+
+      <div class="grid">
+        @for (area of researchAreas; track area.id) {
+          <article
+            class="grid gap-3 border-t border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+          >
+            <h3 class="m-0 text-lg font-semibold leading-snug">
+              {{ 'home.features.' + area.id + '.title' | transloco }}
+            </h3>
+            <div class="flex flex-col items-start gap-3">
+              <p class="m-0 text-sm leading-6 text-tl-muted">
+                {{ 'home.features.' + area.id + '.description' | transloco }}
+              </p>
+              <a
+                class="inline-flex min-h-8 items-center text-sm font-semibold text-tl-primary underline-offset-4 hover:underline"
+                [routerLink]="area.route"
+              >
+                {{ 'home.features.' + area.id + '.action' | transloco }}
+              </a>
+            </div>
+          </article>
+        }
+      </div>
+    </div>
+  </div>
+</section>

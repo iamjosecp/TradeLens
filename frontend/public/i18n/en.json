@@ -1,0 +1,532 @@
+{
+  "navigation": {
+    "home": "Home",
+    "dashboard": "Dashboard",
+    "countries": "Countries",
+    "products": "Products",
+    "trade": "Trade explorer",
+    "sections": {
+      "dashboard": "Dashboard",
+      "countries": "Countries",
+      "products": "Products",
+      "trade": "Trade explorer",
+      "dashboardOverview": "Global overview",
+      "tradeFlows": "Trade flows",
+      "trendsAndRankings": "Trends & rankings",
+      "countryDirectory": "Directory",
+      "countryProfile": "Country profile",
+      "countryComparison": "Comparison",
+      "productCatalog": "Catalog",
+      "productProfile": "Product profile",
+      "leadingMarkets": "Leading markets",
+      "tradeObservations": "Observations",
+      "tradeFilters": "Filters",
+      "tradeBalance": "Trade balance"
+    }
+  },
+  "common": {
+    "appName": "TradeLens",
+    "loading": "Loading…",
+    "noData": "No data available",
+    "search": "Search",
+    "clear": "Clear",
+    "apply": "Apply",
+    "reset": "Reset filters",
+    "close": "Close",
+    "open": "Open",
+    "all": "All",
+    "from": "From",
+    "to": "To",
+    "page": "Page",
+    "of": "of",
+    "rows": "Rows",
+    "retry": "Retry",
+    "routePlaceholder": "This route is prepared for the next implementation phase."
+  },
+  "home": {
+    "eyebrow": "Global trade intelligence",
+    "title": "See the world through trade",
+    "description": "Explore the connections, products and markets shaping international commerce.",
+    "exploreDashboard": "Explore the dashboard",
+    "updatedThrough": "Data available through {{date}}",
+    "exploreTrade": "Explore Trade Explorer",
+    "hero": {
+      "actions": "Explore TradeLens",
+      "source": "Source: Eurostat"
+    },
+    "features": {
+      "title": "Read trade across markets and time",
+      "description": "Move from a reporting economy to its partners, product groups, and recorded periods.",
+      "analysis": {
+        "title": "International trade analysis",
+        "description": "Compare reported imports and exports with the country, product, direction, and period in view.",
+        "action": "Open Dashboard"
+      },
+      "countries": {
+        "title": "Country intelligence",
+        "description": "Explore reporting economies and the partners represented in the trade data.",
+        "action": "Explore countries"
+      },
+      "products": {
+        "title": "Product classification and rankings",
+        "description": "Follow HS product groups across the markets and periods represented in the dataset.",
+        "action": "Browse products"
+      },
+      "relationships": {
+        "title": "Trade relationships",
+        "description": "Inspect bilateral reporting between a country and its trade partner.",
+        "action": "Open Trade Explorer"
+      },
+      "history": {
+        "title": "Historical observations",
+        "description": "Compare reported periods while keeping each indicator and unit in context.",
+        "action": "View trade over time"
+      }
+    },
+    "data": {
+      "title": "A clear record of what the data covers",
+      "description": "TradeLens keeps source context visible, so dataset scope and processing history stay distinct from analysis.",
+      "source": "Source",
+      "coverage": "Geographic scope",
+      "coverageDescription": "Country coverage and available periods follow the records in the configured Eurostat dataset.",
+      "classification": "Product classification",
+      "datasetDescriptionKnown": "EU trade since 1988 by HS2, HS4, HS6 and CN8.",
+      "datasetDescription": "Product codes are preserved as supplied by the configured source dataset.",
+      "periods": "Time periods",
+      "periodsDescription": "Historical coverage depends on the periods reported by the selected dataset.",
+      "latestRun": "Latest data processing",
+      "loading": "Checking the latest ingestion record…",
+      "loadError": "Latest processing details could not be loaded.",
+      "retry": "Retry",
+      "noRuns": "No ingestion run is available yet.",
+      "dataset": "Dataset",
+      "statusLabel": "Status",
+      "status": {
+        "completed": "Completed",
+        "failed": "Failed",
+        "running": "Running"
+      },
+      "sourceUpdated": "Source updated",
+      "processedAt": "Retrieved",
+      "notReported": "Not reported",
+      "inserted": "Inserted",
+      "updated": "Updated",
+      "quarantined": "Quarantined",
+      "openDataset": "Open dataset in Eurostat"
+    },
+    "explore": {
+      "title": "Choose your next view",
+      "description": "Start with the broad picture, then focus on economies, product groups or reported transactions.",
+      "dashboard": {
+        "title": "Global overview",
+        "description": "Compare trade patterns across markets and time."
+      },
+      "items": {
+        "countries": {
+          "title": "Countries",
+          "description": "Explore reporting economies and their trade partners."
+        },
+        "products": {
+          "title": "Products",
+          "description": "Browse product classifications and recorded trade."
+        },
+        "trade": {
+          "title": "Trade Explorer",
+          "description": "Open reported trade observations and compare records."
+        }
+      }
+    },
+    "globe": {
+      "accessibleLabel": "Interactive globe with country outlines",
+      "loading": "Loading the map…",
+      "unavailable": "This browser cannot display the interactive globe. Explore data from the TradeLens sections.",
+      "controls": "Globe controls",
+      "zoomIn": "Zoom in on the globe",
+      "zoomOut": "Zoom out on the globe",
+      "reset": "Reset globe view",
+      "noConnections": "Geographic outlines · Trade links appear when supported observations are available.",
+      "activeSeries": "Showing reported links for {{series}}",
+      "connectionNote": "Lines represent trade relationships, not transport routes.",
+      "attribution": "Map: Natural Earth"
+    }
+  },
+  "dashboard": {
+    "analysisTitle": "Trade visualizations",
+    "analysisGuide": "Use the map or globe to locate reported links. The trend shows how the selected series changes over time. Switch to Analytics or Split to see partner and product rankings.",
+    "coverage": {
+      "title": "Data coverage",
+      "description": "Distinct geographic codes, product groups and dates represented in the current aggregate results.",
+      "economies": "Geographic codes",
+      "products": "Product groups",
+      "periods": "Reference dates"
+    },
+    "title": "Global trade overview",
+    "subtitle": "A clear view of trade flows across markets and time.",
+    "eyebrow": "Trade intelligence",
+    "loadError": "The dashboard aggregates could not be loaded.",
+    "empty": "No trade aggregates match these filters.",
+    "catalogs": {
+      "loadError": "Country and product lists could not be loaded, so filters are unavailable."
+    },
+    "globe": {
+      "title": "Global trade connections",
+      "description": "Bilateral links reported in the selected results. Lines do not represent transport routes.",
+      "empty": "No trade relationships match these filters."
+    },
+    "map": {
+      "title": "Trade relationships",
+      "description": "Reported commercial links between economies; lines do not represent transport routes.",
+      "accessibleLabel": "Interactive map of reported trade relationships",
+      "loadError": "Trade relationships could not be loaded.",
+      "unavailable": "This browser cannot display the interactive map. The selected trade series remains available in the analysis view.",
+      "truncated": "Showing at most the first {{limit}} relationships returned by the API.",
+      "relationshipCount": "{{count}} mapped relationships",
+      "unmapped": "{{count}} relationship(s) use geographic codes not present in the map data.",
+      "legend": "Highlighted countries have a reported relationship in this series.",
+      "attribution": "Map: Natural Earth",
+      "zoomIn": "Zoom in on the map",
+      "zoomOut": "Zoom out on the map",
+      "reset": "Reset map view"
+    },
+    "series": {
+      "label": "Trade series"
+    },
+    "views": {
+      "label": "Dashboard view",
+      "map": "Map",
+      "globe": "Globe",
+      "analytics": "Analytics",
+      "split": "Split"
+    },
+    "totalTrade": "Total trade",
+    "topExporters": "Leading exporters",
+    "topProducts": "Leading products",
+    "tradeFlows": "Trade flows",
+    "period": "Period",
+    "chart": {
+      "unavailable": "This chart could not be displayed in this browser."
+    },
+    "aggregate": {
+      "truncated": "Showing at most {{limit}} groups; additional matching groups are omitted."
+    },
+    "trend": {
+      "title": "Trade over time",
+      "description": "Reported values by period for one compatible data series.",
+      "chartLabel": "{{series}} · {{count}} periods",
+      "loadError": "The trade trend could not be loaded.",
+      "empty": "No time-series observations match this query."
+    },
+    "partners": {
+      "title": "Top trading partners",
+      "description": "Leading partner economies in the selected compatible series.",
+      "selectLabel": "Filter by a partner",
+      "selectPlaceholder": "All partners",
+      "chartLabel": "Top trading partners · {{count}} economies",
+      "loadError": "Trading partners could not be loaded.",
+      "empty": "No partner aggregates match this query."
+    },
+    "productBreakdown": {
+      "title": "Product trade by group",
+      "description": "Leading HS product groups in the selected compatible series.",
+      "selectLabel": "Filter by a product",
+      "selectPlaceholder": "All products",
+      "chartLabel": "Leading HS product groups · {{count}} categories",
+      "loadError": "Product groups could not be loaded.",
+      "empty": "No product aggregates match this query."
+    }
+  },
+  "countries": {
+    "navigation": {
+      "directoryGuide": "Explore reporting economies on the map or search the directory. Select a country to open its trade profile.",
+      "backToDirectory": "Back to the country directory",
+      "comparisonGuide": "Select two to four countries, then compare their reported values by product or period.",
+      "analysisTitle": "Trade across the directory",
+      "analysisGuide": "Explore trends and leading partners across reporting economies. The country search changes the list. Use each chart's trade series to compare compatible values."
+    },
+    "title": "Countries",
+    "subtitle": "Compare trade performance across economies.",
+    "country": "Country",
+    "tradeValue": "Trade value",
+    "exports": "Exports",
+    "imports": "Imports",
+    "balance": "Trade balance",
+    "topPartners": "Top partners",
+    "search": {
+      "label": "Find a country",
+      "placeholder": "Search by name or ISO code",
+      "resultsLabel": "Matching countries",
+      "noResults": "No countries match your search."
+    },
+    "catalog": {
+      "title": "Country directory",
+      "loading": "Loading countries…",
+      "loadError": "Country information could not be loaded.",
+      "empty": "No countries are available."
+    },
+    "profile": {
+      "coverage": "Eurostat coverage:",
+      "title": "Country profile",
+      "code": "Code",
+      "empty": "Select a country from the directory.",
+      "loading": "Loading country profile…",
+      "loadError": "The country profile could not be loaded."
+    },
+    "analysis": {
+      "title": "Trade analysis",
+      "description": "Explore compatible reported series by time, partner, and product. Every chart preserves its dataset, frequency, flow, and indicator.",
+      "partnerPerspective": "Charts use records reported by other economies with this country as partner.",
+      "geographyTitle": "Geographic relationships",
+      "geographyDescription": "Declared trade links involving the selected country, as reporter or partner.",
+      "geographyView": "Geographic visualization",
+      "loadError": "The trade analysis could not be loaded.",
+      "truncated": "The server returned at most {{limit}} groups; results are incomplete.",
+      "empty": "No grouped trade observations are available for these criteria.",
+      "notRequested": "Trade aggregates have not been requested.",
+      "tableCaption": "Grouped trade values",
+      "filtersTitle": "Filter the period",
+      "periodHint": "Leave dates blank to query all recorded periods. Each row keeps its own trade flow and indicator.",
+      "load": "Load analysis",
+      "invalidRange": "The start date must not be after the end date.",
+      "group": "Group",
+      "partner": "Partner",
+      "product": "Product",
+      "period": "Period",
+      "reporter": "Reporter",
+      "relationship": "Relationship",
+      "source": "Dataset",
+      "series": "Flow · indicator · frequency",
+      "value": "Aggregated value",
+      "observations": "Observations"
+    },
+    "comparison": {
+      "title": "Compare countries",
+      "description": "Values align only when the trade group, source, frequency, flow, and indicator match. Missing records stay missing.",
+      "selectorHint": "Choose 2 to 4 countries to compare using the same period filter.",
+      "selectedCount": "{{count}} of {{max}} selected",
+      "cancel": "Cancel",
+      "chooseCountries": "Choose countries",
+      "perspective": "Country role",
+      "asReporter": "Reporting economies",
+      "asPartner": "Partners named in reports",
+      "chartLabel": "Comparison chart for the selected countries and trade series",
+      "chartGuide": "The chart uses one compatible series at a time and shows up to ten matching product groups. The table includes all returned groups and marks missing values.",
+      "chartUnavailable": "At least two countries need values for the same group and trade series to draw a comparison.",
+      "byProduct": "By product",
+      "byPeriod": "By period",
+      "firstCountry": "First country",
+      "secondCountry": "Second country",
+      "chooseCountry": "Select a country",
+      "compare": "Compare data",
+      "loadError": "Country comparison could not be loaded.",
+      "truncated": "One or both result sets were truncated; the comparison is incomplete.",
+      "empty": "No trade groups are available to compare.",
+      "notRequested": "No comparison has been requested.",
+      "tableCaption": "Comparison of trade groups by country",
+      "group": "Group",
+      "series": "Flow · indicator · source · frequency",
+      "noMatchingRecords": "No matching records"
+    }
+  },
+  "products": {
+    "navigation": {
+      "catalogGuide": "Find products by name or HS/CN code. Open a product to see its trade history, partners and geographic relationships.",
+      "backToCatalog": "Back to the product catalog",
+      "analysisTitle": "Trade across the catalog",
+      "analysisGuide": "Explore product groups in the available aggregate data. The catalog search narrows the list."
+    },
+    "title": "Products",
+    "subtitle": "Understand the goods moving through global markets.",
+    "product": "Product",
+    "code": "HS code",
+    "tradeValue": "Trade value",
+    "leadingMarkets": "Leading markets",
+    "productCategory": "Product category",
+    "search": {
+      "label": "Search products",
+      "placeholder": "Search by name, HS/CN code, or description",
+      "resultsLabel": "Matching products",
+      "noResults": "No products match your search."
+    },
+    "catalog": {
+      "title": "Product catalog",
+      "loading": "Loading products…",
+      "loadError": "Product information could not be loaded.",
+      "empty": "No products are available.",
+      "pagination": "Product catalog pagination",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "profile": {
+      "title": "Product profile",
+      "code": "HS/CN code",
+      "empty": "Select a product from the catalog.",
+      "loading": "Loading product profile…",
+      "loadError": "The product profile could not be loaded."
+    },
+    "analysis": {
+      "title": "Product trade analysis",
+      "periodHint": "Query the product's trade partners across recorded periods. Each row keeps its source, frequency, trade flow, and indicator separate.",
+      "load": "Load partners",
+      "invalidRange": "The start date must not be after the end date."
+    },
+    "comparison": {
+      "title": "Compare products",
+      "resultsTitle": "Trade comparison by partner",
+      "description": "Values align only when partner, source, frequency, trade flow, and indicator match. Missing records stay missing.",
+      "selectorHint": "Choose two products and an optional date range to compare their trade partners.",
+      "incompatibleLevels": "Choose products with the same HS/CN code length to compare the same classification level.",
+      "barGuide": "The bars compare values within each row, for the same partner and trade series.",
+      "firstProduct": "First product",
+      "secondProduct": "Second product",
+      "compare": "Compare data",
+      "partner": "Trade partner",
+      "series": "Flow · indicator · source · frequency",
+      "loadError": "Product comparison could not be loaded.",
+      "truncated": "One or both result sets were truncated; the comparison is incomplete.",
+      "empty": "No trade groups are available to compare.",
+      "notRequested": "No product comparison has been requested.",
+      "tableCaption": "Trade comparison by partner",
+      "noMatchingRecords": "No matching records"
+    }
+  },
+  "trade": {
+    "visualizations": {
+      "openObservations": "Open the observations table",
+      "openCharts": "Open charts for this query",
+      "observationsGuide": "Sort and page through individual records. Open the charts to see aggregates for the same filters.",
+      "title": "Trade charts",
+      "description": "Evolution and product breakdown for all observations matching the filters.",
+      "error": "The trade charts could not be loaded."
+    },
+    "title": "Trade explorer",
+    "subtitle": "Build a focused view of reported trade observations.",
+    "declarant": "Reporting country",
+    "partner": "Trade partner",
+    "product": "Product",
+    "flow": "Trade flow",
+    "period": "Period",
+    "value": "Value",
+    "quantity": "Quantity",
+    "observationDate": "Observation date",
+    "results": "Results",
+    "filters": {
+      "title": "Observation filters",
+      "description": "Filter recorded observations using the codes and values stored by the source.",
+      "geography": "Countries",
+      "reporter": "Reporting country",
+      "partner": "Trade partner",
+      "countryPlaceholder": "Search by country name or code",
+      "productSection": "Product and dataset",
+      "product": "Product",
+      "productPlaceholder": "Search by product name or HS/CN code",
+      "datasetCode": "Dataset code",
+      "datasetPlaceholder": "Enter the exact dataset code",
+      "advanced": "Advanced filters",
+      "seriesTitle": "Trade series",
+      "flowCode": "Flow code",
+      "frequencyCode": "Frequency code",
+      "indicatorCode": "Indicator code",
+      "codePlaceholder": "Exact code as stored",
+      "codeHint": "Codes are sent as stored. TradeLens does not assume source-specific flow, frequency, or indicator values.",
+      "periodTitle": "Observation period",
+      "from": "From (inclusive)",
+      "to": "To (inclusive)",
+      "valueRange": "Recorded value range",
+      "minimum": "Minimum",
+      "maximum": "Maximum",
+      "valueUnitHint": "Bounds use the selected indicator's stored unit. TradeLens does not convert values.",
+      "invalidDateRange": "The start date must not be after the end date.",
+      "invalidValueRange": "Enter finite values and ensure the minimum does not exceed the maximum.",
+      "apply": "Apply filters",
+      "reset": "Reset filters"
+    },
+    "activeFilters": {
+      "title": "Applied criteria",
+      "clearAll": "Clear all",
+      "reporterName": "Reporting country name",
+      "minimumValue": "Minimum value",
+      "maximumValue": "Maximum value"
+    },
+    "table": {
+      "caption": "Reported trade observations matching the selected filters",
+      "notSearched": "Choose filters and apply them to load trade observations.",
+      "loading": "Loading trade observations…",
+      "error": "Trade observations could not be loaded.",
+      "retry": "Retry search",
+      "empty": "No trade observations match these criteria.",
+      "columns": {
+        "reporter": "Reporter",
+        "partner": "Partner",
+        "product": "Product",
+        "dataset": "Dataset",
+        "period": "Period",
+        "frequency": "Frequency",
+        "flow": "Flow",
+        "indicator": "Indicator",
+        "value": "Value",
+        "flag": "Statistical flag"
+      }
+    },
+    "pagination": {
+      "navigation": "Trade observation pages",
+      "showing": "Showing {{from}}–{{to}} of {{total}} observations",
+      "pageSize": "Rows per page",
+      "previous": "Previous",
+      "next": "Next"
+    },
+    "summary": {
+      "title": "Query summary",
+      "observations": "Matching observations",
+      "period": "Period queried",
+      "periodBetween": "From {{from}} through {{to}}",
+      "periodFrom": "From {{from}} onward",
+      "periodTo": "Through {{to}}",
+      "allPeriods": "All recorded periods",
+      "indicator": "Indicator",
+      "allIndicators": "All indicators",
+      "unitUnavailable": "The API does not return a unit label for this indicator."
+    },
+    "catalogs": {
+      "loading": "Loading country and product filters…",
+      "countriesUnavailable": "The country list could not be loaded.",
+      "productsUnavailable": "The product list could not be loaded."
+    }
+  },
+  "filters": {
+    "title": "Filters",
+    "country": "Country",
+    "partner": "Partner",
+    "product": "Product",
+    "period": "Period",
+    "valueRange": "Value range",
+    "minimum": "Minimum",
+    "maximum": "Maximum",
+    "apply": "Apply filters",
+    "reset": "Reset filters"
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "The service could not be reached. Check your connection.",
+    "notFound": "The requested information could not be found.",
+    "unavailable": "This information is temporarily unavailable.",
+    "translations": "Language resources could not be loaded. English will be used."
+  },
+  "accessibility": {
+    "skipToContent": "Skip to main content",
+    "changeLanguage": "Change language",
+    "toggleTheme": "Switch color theme",
+    "searchCountry": "Search for a country",
+    "searchProduct": "Search for a product",
+    "closeDialog": "Close dialog",
+    "goToHome": "TradeLens home",
+    "primaryNavigation": "Main navigation",
+    "sectionNavigation": "Section navigation",
+    "selectLanguage": "Select language",
+    "selectEnglish": "Switch language to English",
+    "selectSpanish": "Switch language to Spanish",
+    "switchToLightTheme": "Switch to light theme",
+    "switchToDarkTheme": "Switch to dark theme",
+    "openNavigation": "Open main navigation",
+    "closeNavigation": "Close main navigation"
+  }
+}

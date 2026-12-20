@@ -1,0 +1,95 @@
+<section class="grid min-w-0 gap-6" aria-labelledby="country-analysis-title">
+  <header class="border-b border-tl-border pb-3">
+    <h2 id="country-analysis-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'countries.analysis.title' | transloco }}
+    </h2>
+    <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
+      {{ 'countries.analysis.description' | transloco }}
+    </p>
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'common.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 py-5" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'countries.analysis.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (analysis(); as groups) {
+    @if (truncatedLimit(); as limit) {
+      <p class="m-0 border-y border-tl-border py-2 text-sm text-tl-muted" role="status">
+        {{ 'countries.analysis.truncated' | transloco: { limit } }}
+      </p>
+    }
+    <section class="grid min-w-0 gap-4 border-t border-tl-border pt-5" aria-labelledby="country-geography-title">
+      <header class="flex flex-wrap items-end justify-between gap-3">
+        <div>
+          <h3 id="country-geography-title" class="m-0 text-section font-semibold text-tl-text">
+            {{ 'countries.analysis.geographyTitle' | transloco }}
+          </h3>
+          <p class="mb-0 mt-1 text-sm text-tl-muted">{{ 'countries.analysis.geographyDescription' | transloco }}</p>
+        </div>
+        <div class="flex gap-1" role="group" [attr.aria-label]="'countries.analysis.geographyView' | transloco">
+          <button
+            class="inline-flex min-h-9 items-center gap-2 rounded-control px-3 text-sm font-medium"
+            [class.bg-tl-primary]="geographicView() === 'map'"
+            [class.text-white]="geographicView() === 'map'"
+            [class.text-tl-muted]="geographicView() !== 'map'"
+            type="button"
+            [attr.aria-pressed]="geographicView() === 'map'"
+            (click)="selectGeographicView('map')"
+          >
+            <svg lucideMap aria-hidden="true" [size]="16"></svg>
+            {{ 'dashboard.views.map' | transloco }}
+          </button>
+          <button
+            class="inline-flex min-h-9 items-center gap-2 rounded-control px-3 text-sm font-medium"
+            [class.bg-tl-primary]="geographicView() === 'globe'"
+            [class.text-white]="geographicView() === 'globe'"
+            [class.text-tl-muted]="geographicView() !== 'globe'"
+            type="button"
+            [attr.aria-pressed]="geographicView() === 'globe'"
+            (click)="selectGeographicView('globe')"
+          >
+            <svg lucideGlobe aria-hidden="true" [size]="16"></svg>
+            {{ 'dashboard.views.globe' | transloco }}
+          </button>
+        </div>
+      </header>
+      @if (geographicView() === 'map') {
+        <app-trade-flow-map [response]="groups.relationships" [expanded]="true"
+          [focusedCountryId]="focusedCountryId()" (countrySelected)="countrySelected.emit($event)" />
+      } @else {
+        <app-trade-globe class="block min-w-0" [wide]="true" [relationships]="groups.relationships.content" />
+      }
+    </section>
+    @if (hasRows()) {
+      <div class="grid min-w-0 gap-8">
+        @if (asPartner()) {
+          <p class="m-0 text-sm text-tl-muted" role="status">{{ 'countries.analysis.partnerPerspective' | transloco }}</p>
+        }
+        <app-trade-trend-chart [response]="groups.periods" />
+        <div class="grid min-w-0 gap-8 lg:grid-cols-2">
+          @if (!asPartner()) {
+            <app-top-partners [response]="groups.partners" [countries]="countries()" />
+          }
+          <app-product-breakdown [response]="groups.products" [products]="products()" />
+        </div>
+      </div>
+    } @else {
+      <p class="m-0 py-5 text-sm text-tl-muted" role="status">
+        {{ 'countries.analysis.empty' | transloco }}
+      </p>
+    }
+  } @else {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'countries.analysis.notRequested' | transloco }}</p>
+  }
+</section>

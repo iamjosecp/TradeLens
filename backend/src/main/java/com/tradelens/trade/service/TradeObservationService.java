@@ -1,10 +1,18 @@
 package com.tradelens.trade.service;
 
 import com.tradelens.shared.exception.ResourceNotFoundException;
+import com.tradelens.trade.dto.TradeAggregateDto;
+import com.tradelens.trade.dto.TradeAggregateResponseDto;
+import com.tradelens.trade.dto.TradeAggregationDimension;
 import com.tradelens.trade.dto.TradeObservationDto;
+import com.tradelens.trade.dto.TradeObservationFilter;
 import com.tradelens.trade.entity.TradeObservation;
+import com.tradelens.trade.repository.TradeObservationQueryRepository;
 import com.tradelens.trade.repository.TradeObservationRepository;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -15,6 +23,7 @@ import java.util.List;
 @Transactional(readOnly = true)
 public class TradeObservationService {
     private final TradeObservationRepository tradeObservationRepository;
+    private final TradeObservationQueryRepository tradeObservationQueries;
 
     public List<TradeObservationDto> findAll(String name) {
         List<TradeObservation> observations = name == null || name.isBlank()
@@ -22,6 +31,18 @@ public class TradeObservationService {
                 : tradeObservationRepository.findByReporter_NameContainingIgnoreCase(name);
 
         return observations.stream().map(this::toDto).toList();
+    }
+
+    public Page<@NonNull TradeObservationDto> search(TradeObservationFilter filter, Pageable pageable) {
+        return tradeObservationQueries.search(filter, pageable).map(this::toDto);
+    }
+
+    public TradeAggregateResponseDto aggregate(
+            TradeObservationFilter filter, TradeAggregationDimension groupBy, int limit) {
+        List<TradeAggregateDto> rows = tradeObservationQueries.aggregate(filter, groupBy, limit + 1);
+        boolean truncated = rows.size() > limit;
+        List<TradeAggregateDto> content = truncated ? List.copyOf(rows.subList(0, limit)) : rows;
+        return new TradeAggregateResponseDto(content, truncated, limit);
     }
 
     public TradeObservationDto findById(Long id) {

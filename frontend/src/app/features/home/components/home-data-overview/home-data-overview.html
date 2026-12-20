@@ -1,0 +1,61 @@
+<section
+  class="bg-tl-surface px-[clamp(1.25rem,5vw,4.5rem)] py-16 text-tl-text md:py-20"
+  aria-labelledby="home-data-title"
+>
+  <div class="mx-auto max-w-[88rem]">
+    <header
+      class="grid gap-5 md:grid-cols-[minmax(15rem,0.8fr)_minmax(20rem,1fr)] md:items-end md:gap-10"
+    >
+      <h2
+        id="home-data-title"
+        class="m-0 max-w-[15ch] text-[clamp(1.875rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em]"
+      >
+        {{ 'home.data.title' | transloco }}
+      </h2>
+      <p class="mb-1 mt-0 max-w-[45rem] text-base leading-7 text-tl-muted">
+        {{ 'home.data.description' | transloco }}
+      </p>
+    </header>
+
+    <dl class="m-0 mt-12 grid gap-x-10 border-t border-tl-border md:grid-cols-2">
+      <div
+        class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+      >
+        <dt class="text-sm font-semibold">{{ 'home.data.source' | transloco }}</dt>
+        <dd class="m-0 text-sm leading-6 text-tl-muted">Eurostat</dd>
+      </div>
+      <div
+        class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+      >
+        <dt class="text-sm font-semibold">{{ 'home.data.coverage' | transloco }}</dt>
+        <dd class="m-0 text-sm leading-6 text-tl-muted">
+          {{ 'home.data.coverageDescription' | transloco }}
+        </dd>
+      </div>
+      <div
+        class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+      >
+        <dt class="text-sm font-semibold">{{ 'home.data.classification' | transloco }}</dt>
+        <dd class="m-0 text-sm leading-6 text-tl-muted">
+          {{ 'home.data.datasetDescription' | transloco }}
+        </dd>
+      </div>
+      <div
+        class="grid gap-2 border-b border-tl-border py-5 sm:grid-cols-[minmax(9rem,0.7fr)_minmax(0,1fr)] sm:gap-6"
+      >
+        <dt class="text-sm font-semibold">{{ 'home.data.periods' | transloco }}</dt>
+        <dd class="m-0 text-sm leading-6 text-tl-muted">
+          {{ 'home.data.periodsDescription' | transloco }}
+        </dd>
+      </div>
+    </dl>
+    @if (periods()?.content?.length) {
+      <div class="mt-10 grid min-w-0 gap-4">
+        <app-trade-trend-chart [response]="periods()" />
+        <a routerLink="/trade/charts" class="w-fit text-sm font-medium text-tl-primary underline underline-offset-4">
+          {{ 'trade.visualizations.openCharts' | transloco }}
+        </a>
+      </div>
+    }
+  </div>
+</section>

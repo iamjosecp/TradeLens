@@ -1,0 +1,532 @@
+{
+  "navigation": {
+    "home": "Inicio",
+    "dashboard": "Panel",
+    "countries": "Países",
+    "products": "Productos",
+    "trade": "Explorador comercial",
+    "sections": {
+      "dashboard": "Panel",
+      "countries": "Países",
+      "products": "Productos",
+      "trade": "Comercio",
+      "dashboardOverview": "Vista global",
+      "tradeFlows": "Flujos comerciales",
+      "trendsAndRankings": "Tendencias y rankings",
+      "countryDirectory": "Directorio",
+      "countryProfile": "Perfil del país",
+      "countryComparison": "Comparación",
+      "productCatalog": "Catálogo",
+      "productProfile": "Perfil del producto",
+      "leadingMarkets": "Mercados principales",
+      "tradeObservations": "Observaciones",
+      "tradeFilters": "Filtros",
+      "tradeBalance": "Balanza comercial"
+    }
+  },
+  "common": {
+    "appName": "TradeLens",
+    "loading": "Cargando…",
+    "noData": "No hay datos disponibles",
+    "search": "Buscar",
+    "clear": "Limpiar",
+    "apply": "Aplicar",
+    "reset": "Restablecer filtros",
+    "close": "Cerrar",
+    "open": "Abrir",
+    "all": "Todos",
+    "from": "Desde",
+    "to": "Hasta",
+    "page": "Página",
+    "of": "de",
+    "rows": "Filas",
+    "retry": "Reintentar",
+    "routePlaceholder": "Esta ruta queda preparada para la siguiente fase de implementación."
+  },
+  "home": {
+    "eyebrow": "Inteligencia del comercio global",
+    "title": "Observa el mundo a través del comercio",
+    "description": "Explora las conexiones, los productos y los mercados que configuran el comercio internacional.",
+    "exploreDashboard": "Explorar el panel",
+    "updatedThrough": "Datos disponibles hasta {{date}}",
+    "exploreTrade": "Abrir el explorador comercial",
+    "hero": {
+      "actions": "Explorar TradeLens",
+      "source": "Fuente: Eurostat"
+    },
+    "features": {
+      "title": "Lee el comercio entre mercados y periodos",
+      "description": "Pasa de una economía declarante a sus socios, grupos de productos y periodos registrados.",
+      "analysis": {
+        "title": "Análisis del comercio internacional",
+        "description": "Compara importaciones y exportaciones declaradas según país, producto, flujo y periodo.",
+        "action": "Abrir el panel"
+      },
+      "countries": {
+        "title": "Inteligencia por país",
+        "description": "Explora las economías declarantes y los socios representados en los datos comerciales.",
+        "action": "Explorar países"
+      },
+      "products": {
+        "title": "Clasificación y rankings de productos",
+        "description": "Sigue los grupos de productos HS en los mercados y periodos incluidos en el conjunto de datos.",
+        "action": "Consultar productos"
+      },
+      "relationships": {
+        "title": "Relaciones comerciales",
+        "description": "Consulta la declaración bilateral entre un país y su socio comercial.",
+        "action": "Abrir el explorador comercial"
+      },
+      "history": {
+        "title": "Observaciones históricas",
+        "description": "Compara los periodos declarados manteniendo cada indicador y unidad en su contexto.",
+        "action": "Ver comercio en el tiempo"
+      }
+    },
+    "data": {
+      "title": "Una lectura clara del alcance de los datos",
+      "description": "TradeLens mantiene visible el contexto de la fuente y separa el alcance del conjunto de datos de su procesamiento.",
+      "source": "Fuente",
+      "coverage": "Alcance geográfico",
+      "coverageDescription": "La cobertura de países y los periodos disponibles dependen de los registros del conjunto de datos Eurostat configurado.",
+      "classification": "Clasificación de productos",
+      "datasetDescriptionKnown": "Comercio de la UE desde 1988 por HS2, HS4, HS6 y CN8.",
+      "datasetDescription": "Los códigos de producto se conservan tal como los entrega el conjunto de datos de origen.",
+      "periods": "Periodos",
+      "periodsDescription": "La cobertura histórica depende de los periodos declarados por el conjunto de datos seleccionado.",
+      "latestRun": "Último procesamiento de datos",
+      "loading": "Consultando el último registro de ingesta…",
+      "loadError": "No se pudo cargar la información del último procesamiento.",
+      "retry": "Reintentar",
+      "noRuns": "Todavía no hay ejecuciones de ingesta disponibles.",
+      "dataset": "Conjunto de datos",
+      "statusLabel": "Estado",
+      "status": {
+        "completed": "Completada",
+        "failed": "Fallida",
+        "running": "En curso"
+      },
+      "sourceUpdated": "Actualización de la fuente",
+      "processedAt": "Recuperado",
+      "notReported": "No informado",
+      "inserted": "Insertados",
+      "updated": "Actualizados",
+      "quarantined": "En cuarentena",
+      "openDataset": "Abrir conjunto de datos en Eurostat"
+    },
+    "explore": {
+      "title": "Elige tu próxima vista",
+      "description": "Empieza con el panorama general y después enfócate en economías, grupos de productos u operaciones declaradas.",
+      "dashboard": {
+        "title": "Panorama global",
+        "description": "Compara patrones comerciales entre mercados y periodos."
+      },
+      "items": {
+        "countries": {
+          "title": "Países",
+          "description": "Explora economías declarantes y sus socios comerciales."
+        },
+        "products": {
+          "title": "Productos",
+          "description": "Consulta clasificaciones de productos y comercio registrado."
+        },
+        "trade": {
+          "title": "Explorador comercial",
+          "description": "Abre observaciones comerciales declaradas y compara registros."
+        }
+      }
+    },
+    "globe": {
+      "accessibleLabel": "Globo interactivo con contornos de países",
+      "loading": "Cargando el mapa…",
+      "unavailable": "Este navegador no puede mostrar el globo interactivo. Explora los datos desde las secciones de TradeLens.",
+      "controls": "Controles del globo",
+      "zoomIn": "Acercar el globo",
+      "zoomOut": "Alejar el globo",
+      "reset": "Restablecer la vista del globo",
+      "noConnections": "Contornos geográficos · Los vínculos aparecerán cuando haya relaciones comerciales disponibles.",
+      "activeSeries": "Relaciones declaradas para {{series}}",
+      "connectionNote": "Las líneas representan relaciones comerciales, no rutas de transporte.",
+      "attribution": "Mapa: Natural Earth"
+    }
+  },
+  "dashboard": {
+    "analysisTitle": "Visualizaciones comerciales",
+    "analysisGuide": "Usa el mapa o el globo para ubicar los vínculos declarados. La evolución muestra cómo cambia la serie seleccionada con el tiempo. En Analítica y Mixta puedes consultar los rankings de socios y productos.",
+    "coverage": {
+      "title": "Cobertura de los datos",
+      "description": "Códigos geográficos, grupos de productos y fechas distintas en los resultados agrupados de la consulta actual.",
+      "economies": "Códigos geográficos",
+      "products": "Grupos de productos",
+      "periods": "Fechas de referencia"
+    },
+    "title": "Panorama del comercio global",
+    "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
+    "eyebrow": "Inteligencia comercial",
+    "loadError": "No se pudieron cargar los agregados del panel.",
+    "empty": "Ningún agregado comercial coincide con estos filtros.",
+    "catalogs": {
+      "loadError": "No se pudieron cargar los listados de países y productos; los filtros no están disponibles."
+    },
+    "globe": {
+      "empty": "Ninguna relación comercial coincide con estos filtros.",
+      "title": "Conexiones comerciales globales",
+      "description": "Vínculos bilaterales declarados en los resultados seleccionados. Las líneas no representan rutas de transporte."
+    },
+    "map": {
+      "title": "Relaciones comerciales",
+      "description": "Vínculos comerciales declarados entre economías; las líneas no representan rutas de transporte.",
+      "accessibleLabel": "Mapa interactivo de relaciones comerciales declaradas",
+      "loadError": "No se pudieron cargar las relaciones comerciales.",
+      "unavailable": "Este navegador no puede mostrar el mapa interactivo. La serie seleccionada sigue disponible en la vista analítica.",
+      "truncated": "Se muestran como máximo las primeras {{limit}} relaciones devueltas por la API.",
+      "relationshipCount": "{{count}} relaciones ubicadas",
+      "unmapped": "{{count}} relación(es) usan códigos geográficos que no están en los datos del mapa.",
+      "legend": "Los países resaltados tienen una relación declarada en esta serie.",
+      "attribution": "Mapa: Natural Earth",
+      "zoomIn": "Acercar el mapa",
+      "zoomOut": "Alejar el mapa",
+      "reset": "Restablecer vista del mapa"
+    },
+    "series": {
+      "label": "Serie comercial"
+    },
+    "views": {
+      "label": "Vista del panel",
+      "map": "Mapa",
+      "globe": "Globo",
+      "analytics": "Analítica",
+      "split": "Mixta"
+    },
+    "totalTrade": "Comercio total",
+    "topExporters": "Principales exportadores",
+    "topProducts": "Principales productos",
+    "tradeFlows": "Flujos comerciales",
+    "period": "Periodo",
+    "chart": {
+      "unavailable": "No se pudo mostrar esta gráfica en este navegador."
+    },
+    "aggregate": {
+      "truncated": "Se muestran como máximo {{limit}} grupos; los grupos coincidentes restantes se omiten."
+    },
+    "trend": {
+      "title": "Evolución comercial",
+      "description": "Valores registrados por periodo para una serie de datos compatible.",
+      "chartLabel": "{{series}} · {{count}} periodos",
+      "loadError": "No se pudo cargar la evolución comercial.",
+      "empty": "No hay observaciones temporales para esta consulta."
+    },
+    "partners": {
+      "title": "Principales socios comerciales",
+      "description": "Economías socias principales en la serie compatible seleccionada.",
+      "selectLabel": "Filtrar por socio",
+      "selectPlaceholder": "Todos los socios",
+      "chartLabel": "Principales socios · {{count}} economías",
+      "loadError": "No se pudieron cargar los socios comerciales.",
+      "empty": "No hay agregados de socios para esta consulta."
+    },
+    "productBreakdown": {
+      "title": "Comercio por grupo de producto",
+      "description": "Grupos HS principales en la serie compatible seleccionada.",
+      "selectLabel": "Filtrar por producto",
+      "selectPlaceholder": "Todos los productos",
+      "chartLabel": "Grupos HS principales · {{count}} categorías",
+      "loadError": "No se pudieron cargar los grupos de productos.",
+      "empty": "No hay agregados de productos para esta consulta."
+    }
+  },
+  "countries": {
+    "navigation": {
+      "directoryGuide": "Explora las economías en el mapa o búscalas en el directorio. Selecciona un país para abrir su ficha comercial.",
+      "backToDirectory": "Volver al directorio de países",
+      "comparisonGuide": "Elige de dos a cuatro países y compara sus valores declarados por producto o periodo.",
+      "analysisTitle": "Comercio en el directorio",
+      "analysisGuide": "Consulta la evolución y los principales socios de las economías declarantes. El buscador filtra la lista. Usa el selector de serie de cada gráfica para comparar valores compatibles."
+    },
+    "title": "Países",
+    "subtitle": "Compara el desempeño comercial de distintas economías.",
+    "country": "País",
+    "tradeValue": "Valor comercial",
+    "exports": "Exportaciones",
+    "imports": "Importaciones",
+    "balance": "Saldo comercial",
+    "topPartners": "Principales socios",
+    "search": {
+      "label": "Buscar un país",
+      "placeholder": "Buscar por nombre o código ISO",
+      "resultsLabel": "Países coincidentes",
+      "noResults": "No hay países que coincidan con la búsqueda."
+    },
+    "catalog": {
+      "title": "Directorio de países",
+      "loading": "Cargando países…",
+      "loadError": "No se pudo cargar la información de países.",
+      "empty": "No hay países disponibles."
+    },
+    "profile": {
+      "coverage": "Cobertura de Eurostat:",
+      "title": "Perfil del país",
+      "code": "Código",
+      "empty": "Selecciona un país del directorio.",
+      "loading": "Cargando el perfil del país…",
+      "loadError": "No se pudo cargar el perfil del país."
+    },
+    "analysis": {
+      "title": "Análisis comercial",
+      "description": "Explora series declaradas compatibles por periodo, socio y producto. Cada gráfica conserva su conjunto de datos, frecuencia, flujo e indicador.",
+      "partnerPerspective": "Los gráficos usan registros declarados por otras economías con este país como socio.",
+      "geographyTitle": "Relaciones geográficas",
+      "geographyDescription": "Vínculos comerciales declarados en los que el país seleccionado figura como informante o socio.",
+      "geographyView": "Visualización geográfica",
+      "loadError": "No se pudo cargar el análisis comercial.",
+      "truncated": "El servidor devolvió como máximo {{limit}} grupos; los resultados están incompletos.",
+      "empty": "No hay observaciones comerciales agrupadas para estos criterios.",
+      "notRequested": "Aún no se han solicitado agregados comerciales.",
+      "tableCaption": "Valores comerciales agrupados",
+      "filtersTitle": "Filtrar el periodo",
+      "periodHint": "Si dejas las fechas vacías, la consulta incluye todos los periodos registrados. Cada fila mantiene su flujo e indicador.",
+      "load": "Cargar análisis",
+      "invalidRange": "La fecha inicial no puede ser posterior a la fecha final.",
+      "group": "Grupo",
+      "partner": "Socio",
+      "product": "Producto",
+      "period": "Periodo",
+      "reporter": "Declarante",
+      "relationship": "Relación",
+      "source": "Conjunto de datos",
+      "series": "Flujo · indicador · frecuencia",
+      "value": "Valor agregado",
+      "observations": "Observaciones"
+    },
+    "comparison": {
+      "title": "Comparar países",
+      "description": "Los valores solo se alinean cuando coinciden el grupo comercial, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "selectorHint": "Selecciona entre 2 y 4 países para compararlos con el mismo filtro de periodo.",
+      "selectedCount": "{{count}} de {{max}} seleccionados",
+      "cancel": "Cancelar",
+      "chooseCountries": "Elegir países",
+      "perspective": "Papel del país",
+      "asReporter": "Economías declarantes",
+      "asPartner": "Socios en las declaraciones",
+      "chartLabel": "Gráfica comparativa de los países en la serie comercial seleccionada",
+      "chartGuide": "La gráfica usa una serie compatible a la vez y muestra hasta diez grupos de productos coincidentes. La tabla incluye todos los grupos devueltos y marca los valores ausentes.",
+      "chartUnavailable": "Para dibujar la comparación, al menos dos países necesitan valores del mismo grupo y de la misma serie comercial.",
+      "byProduct": "Por producto",
+      "byPeriod": "Por periodo",
+      "firstCountry": "Primer país",
+      "secondCountry": "Segundo país",
+      "chooseCountry": "Selecciona un país",
+      "compare": "Comparar datos",
+      "loadError": "No se pudo cargar la comparación de países.",
+      "truncated": "Uno o ambos conjuntos de resultados están truncados; la comparación está incompleta.",
+      "empty": "No hay grupos comerciales disponibles para comparar.",
+      "notRequested": "Aún no se ha solicitado una comparación.",
+      "tableCaption": "Comparación de grupos comerciales por país",
+      "group": "Grupo",
+      "series": "Flujo · indicador · fuente · frecuencia",
+      "noMatchingRecords": "Sin registros coincidentes"
+    }
+  },
+  "products": {
+    "navigation": {
+      "catalogGuide": "Busca productos por nombre o código HS/CN. Abre un producto para consultar su evolución, socios y relaciones comerciales.",
+      "backToCatalog": "Volver al catálogo de productos",
+      "analysisTitle": "Comercio en el catálogo",
+      "analysisGuide": "Explora los grupos de productos en los datos agrupados disponibles. La búsqueda filtra la lista del catálogo."
+    },
+    "title": "Productos",
+    "subtitle": "Analiza los bienes que circulan por los mercados globales.",
+    "product": "Producto",
+    "code": "Código SA",
+    "tradeValue": "Valor comercial",
+    "leadingMarkets": "Mercados principales",
+    "productCategory": "Categoría de producto",
+    "search": {
+      "label": "Buscar productos",
+      "placeholder": "Buscar por nombre, código SA/NC o descripción",
+      "resultsLabel": "Productos coincidentes",
+      "noResults": "No hay productos que coincidan con la búsqueda."
+    },
+    "catalog": {
+      "title": "Catálogo de productos",
+      "loading": "Cargando productos…",
+      "loadError": "No se pudo cargar la información de productos.",
+      "empty": "No hay productos disponibles.",
+      "pagination": "Paginación del catálogo de productos",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "profile": {
+      "title": "Perfil del producto",
+      "code": "Código SA/NC",
+      "empty": "Selecciona un producto del catálogo.",
+      "loading": "Cargando el perfil del producto…",
+      "loadError": "No se pudo cargar el perfil del producto."
+    },
+    "analysis": {
+      "title": "Análisis comercial del producto",
+      "periodHint": "Consulta los socios comerciales del producto en los periodos registrados. Cada fila mantiene su fuente, frecuencia, flujo e indicador.",
+      "load": "Consultar socios",
+      "invalidRange": "La fecha inicial no puede ser posterior a la fecha final."
+    },
+    "comparison": {
+      "title": "Comparar productos",
+      "resultsTitle": "Comercio comparado por socio",
+      "description": "Los valores se alinean solo cuando coinciden el socio, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
+      "selectorHint": "Elige dos productos y, si lo necesitas, un intervalo de fechas para comparar sus socios comerciales.",
+      "incompatibleLevels": "Elige códigos HS/CN de la misma longitud para comparar productos del mismo nivel de clasificación.",
+      "barGuide": "Las barras comparan los valores dentro de cada fila, para el mismo socio y la misma serie comercial.",
+      "firstProduct": "Primer producto",
+      "secondProduct": "Segundo producto",
+      "compare": "Comparar datos",
+      "partner": "Socio comercial",
+      "series": "Flujo · indicador · fuente · frecuencia",
+      "loadError": "No se pudo cargar la comparación de productos.",
+      "truncated": "Uno o ambos resultados están truncados; la comparación está incompleta.",
+      "empty": "No hay grupos comerciales disponibles para comparar.",
+      "notRequested": "Aún no se ha solicitado una comparación de productos.",
+      "tableCaption": "Comparación del comercio por socio",
+      "noMatchingRecords": "Sin registros coincidentes"
+    }
+  },
+  "trade": {
+    "visualizations": {
+      "openObservations": "Abrir la tabla de observaciones",
+      "openCharts": "Abrir las gráficas de esta consulta",
+      "observationsGuide": "Ordena y pagina las observaciones individuales. Abre las gráficas para ver los datos agrupados con los mismos filtros.",
+      "title": "Gráficas comerciales",
+      "description": "Evolución y distribución por producto de todas las observaciones que coinciden con los filtros.",
+      "error": "No se pudieron cargar las gráficas comerciales."
+    },
+    "title": "Explorador comercial",
+    "subtitle": "Define una consulta precisa sobre las observaciones comerciales.",
+    "declarant": "País declarante",
+    "partner": "Socio comercial",
+    "product": "Producto",
+    "flow": "Flujo comercial",
+    "period": "Periodo",
+    "value": "Valor",
+    "quantity": "Cantidad",
+    "observationDate": "Fecha de observación",
+    "results": "Resultados",
+    "filters": {
+      "title": "Filtros de observaciones",
+      "description": "Filtra las observaciones registradas usando los códigos y valores de la fuente.",
+      "geography": "Países",
+      "reporter": "País informante",
+      "partner": "Socio comercial",
+      "countryPlaceholder": "Buscar por nombre o código de país",
+      "productSection": "Producto y conjunto de datos",
+      "product": "Producto",
+      "productPlaceholder": "Buscar por nombre o código SA/NC",
+      "datasetCode": "Código del conjunto de datos",
+      "datasetPlaceholder": "Introduce el código exacto del conjunto",
+      "advanced": "Filtros avanzados",
+      "seriesTitle": "Serie comercial",
+      "flowCode": "Código del flujo",
+      "frequencyCode": "Código de frecuencia",
+      "indicatorCode": "Código del indicador",
+      "codePlaceholder": "Código exacto almacenado",
+      "codeHint": "Los códigos se envían tal como están almacenados. TradeLens no presupone valores propios de la fuente para flujo, frecuencia o indicador.",
+      "periodTitle": "Periodo de observación",
+      "from": "Desde (inclusive)",
+      "to": "Hasta (inclusive)",
+      "valueRange": "Intervalo del valor registrado",
+      "minimum": "Mínimo",
+      "maximum": "Máximo",
+      "valueUnitHint": "Los límites usan la unidad almacenada del indicador seleccionado. TradeLens no convierte los valores.",
+      "invalidDateRange": "La fecha inicial no puede ser posterior a la fecha final.",
+      "invalidValueRange": "Introduce valores finitos y comprueba que el mínimo no supere el máximo.",
+      "apply": "Aplicar filtros",
+      "reset": "Restablecer filtros"
+    },
+    "activeFilters": {
+      "title": "Criterios aplicados",
+      "clearAll": "Quitar todos",
+      "reporterName": "Nombre del país informante",
+      "minimumValue": "Valor mínimo",
+      "maximumValue": "Valor máximo"
+    },
+    "table": {
+      "caption": "Observaciones comerciales registradas que coinciden con los filtros seleccionados",
+      "notSearched": "Selecciona filtros y aplícalos para cargar observaciones comerciales.",
+      "loading": "Cargando observaciones comerciales…",
+      "error": "No se pudieron cargar las observaciones comerciales.",
+      "retry": "Reintentar consulta",
+      "empty": "Ninguna observación comercial coincide con estos criterios.",
+      "columns": {
+        "reporter": "Informante",
+        "partner": "Socio",
+        "product": "Producto",
+        "dataset": "Conjunto de datos",
+        "period": "Periodo",
+        "frequency": "Frecuencia",
+        "flow": "Flujo",
+        "indicator": "Indicador",
+        "value": "Valor",
+        "flag": "Marca estadística"
+      }
+    },
+    "pagination": {
+      "navigation": "Páginas de observaciones comerciales",
+      "showing": "Mostrando {{from}}–{{to}} de {{total}} observaciones",
+      "pageSize": "Filas por página",
+      "previous": "Anterior",
+      "next": "Siguiente"
+    },
+    "summary": {
+      "title": "Resumen de la consulta",
+      "observations": "Observaciones coincidentes",
+      "period": "Periodo consultado",
+      "periodBetween": "Desde {{from}} hasta {{to}}",
+      "periodFrom": "Desde {{from}} en adelante",
+      "periodTo": "Hasta {{to}}",
+      "allPeriods": "Todos los periodos registrados",
+      "indicator": "Indicador",
+      "allIndicators": "Todos los indicadores",
+      "unitUnavailable": "La API no devuelve la etiqueta de unidad de este indicador."
+    },
+    "catalogs": {
+      "loading": "Cargando los filtros de países y productos…",
+      "countriesUnavailable": "No se pudo cargar la lista de países.",
+      "productsUnavailable": "No se pudo cargar la lista de productos."
+    }
+  },
+  "filters": {
+    "title": "Filtros",
+    "country": "País",
+    "partner": "Socio",
+    "product": "Producto",
+    "period": "Periodo",
+    "valueRange": "Intervalo de valor",
+    "minimum": "Mínimo",
+    "maximum": "Máximo",
+    "apply": "Aplicar filtros",
+    "reset": "Restablecer filtros"
+  },
+  "errors": {
+    "generic": "Se ha producido un error. Inténtalo de nuevo.",
+    "network": "No se pudo conectar con el servicio. Comprueba tu conexión.",
+    "notFound": "No se encontró la información solicitada.",
+    "unavailable": "Esta información no está disponible temporalmente.",
+    "translations": "No se pudieron cargar las traducciones. Se usará el inglés."
+  },
+  "accessibility": {
+    "skipToContent": "Saltar al contenido principal",
+    "changeLanguage": "Cambiar idioma",
+    "toggleTheme": "Cambiar el tema de color",
+    "searchCountry": "Buscar un país",
+    "searchProduct": "Buscar un producto",
+    "closeDialog": "Cerrar el cuadro de diálogo",
+    "goToHome": "Inicio de TradeLens",
+    "primaryNavigation": "Navegación principal",
+    "sectionNavigation": "Navegación de sección",
+    "selectLanguage": "Seleccionar idioma",
+    "selectEnglish": "Cambiar idioma a inglés",
+    "selectSpanish": "Cambiar idioma a español",
+    "switchToLightTheme": "Cambiar al tema claro",
+    "switchToDarkTheme": "Cambiar al tema oscuro",
+    "openNavigation": "Abrir navegación principal",
+    "closeNavigation": "Cerrar navegación principal"
+  }
+}

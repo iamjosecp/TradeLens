@@ -1,0 +1,48 @@
+<section class="grid min-w-0 gap-8" aria-labelledby="country-directory-title">
+  <header class="max-w-[72ch]">
+    <h1 id="country-directory-title" class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+      {{ 'countries.title' | transloco }}
+    </h1>
+    <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'countries.navigation.directoryGuide' | transloco }}</p>
+  </header>
+
+  <div class="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(15rem,22rem)_minmax(0,1fr)]">
+    <div class="grid min-w-0 gap-5">
+      <app-country-search
+        [countries]="facade.countries()"
+        (queryChanged)="search.set($event)"
+        (countrySelected)="selectCountry($event)"
+      />
+      <app-country-catalog
+        [countries]="matchingCountries()"
+        [loading]="facade.countriesLoading()"
+        [hasError]="facade.countriesError() !== null"
+        (countrySelected)="selectCountry($event)"
+        (retry)="facade.loadCountries()"
+      />
+    </div>
+    <app-trade-flow-map
+      headingId="country-directory-map-title"
+      [expanded]="true"
+      [response]="directoryMap()?.data ?? null"
+      [loading]="!directoryMap()"
+      [hasError]="directoryMap()?.failed ?? false"
+      (countrySelected)="selectMappedCountry($event)"
+    />
+  </div>
+
+  <section class="grid min-w-0 gap-4" aria-labelledby="country-directory-analysis-title">
+    <header>
+      <h2 id="country-directory-analysis-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'countries.navigation.analysisTitle' | transloco }}
+      </h2>
+      <p class="mb-0 mt-2 max-w-[72ch] text-sm text-tl-muted">{{ 'countries.navigation.analysisGuide' | transloco }}</p>
+    </header>
+    <div class="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <app-trade-trend-chart [response]="directoryTrend()?.data ?? null"
+        [loading]="!directoryTrend()" [hasError]="directoryTrend()?.failed ?? false" />
+      <app-top-partners [response]="directoryPartners()?.data ?? null" [countries]="facade.countries()"
+        [loading]="!directoryPartners()" [hasError]="directoryPartners()?.failed ?? false" />
+    </div>
+  </section>
+</section>

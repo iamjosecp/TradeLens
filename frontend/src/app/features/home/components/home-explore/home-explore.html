@@ -1,0 +1,50 @@
+<section
+  class="bg-tl-chrome px-[clamp(1.25rem,5vw,4.5rem)] py-16 text-tl-on-chrome md:py-20"
+  aria-labelledby="home-explore-title"
+>
+  <div
+    class="mx-auto grid max-w-[88rem] gap-10 lg:grid-cols-[minmax(0,0.8fr)_minmax(25rem,1fr)] lg:items-start lg:gap-16"
+  >
+    <header class="max-w-[35rem]">
+      <h2
+        id="home-explore-title"
+        class="m-0 max-w-[13ch] text-[clamp(1.875rem,3vw,2.5rem)] font-semibold leading-tight tracking-[-0.03em] text-tl-sidebar-text"
+      >
+        {{ 'home.explore.title' | transloco }}
+      </h2>
+      <p class="mb-0 mt-5 text-base leading-7 text-tl-sidebar-muted">
+        {{ 'home.explore.description' | transloco }}
+      </p>
+    </header>
+
+    <nav class="grid" [attr.aria-label]="'home.explore.title' | transloco">
+      <a
+        class="group mb-2 grid min-h-24 items-center rounded-panel bg-tl-action px-6 py-5 text-tl-on-action no-underline transition-colors hover:bg-tl-action-hover active:bg-tl-action-active"
+        routerLink="/dashboard"
+      >
+        <span class="grid justify-items-start gap-1">
+          <span class="text-xl font-semibold leading-tight underline-offset-4 group-hover:underline">
+            {{ 'home.explore.dashboard.title' | transloco }}
+          </span>
+          <span class="text-sm leading-6">{{ 'home.explore.dashboard.description' | transloco }}</span>
+        </span>
+      </a>
+
+      @for (section of sections; track section.id) {
+        <a
+          class="group grid min-h-[4.75rem] items-center border-b border-white/15 py-4 text-tl-sidebar-text no-underline transition-colors hover:text-tl-action"
+          [routerLink]="section.route"
+        >
+          <span class="grid gap-1">
+            <span class="justify-self-start text-base font-semibold leading-snug underline-offset-4 group-hover:underline">
+              {{ 'home.explore.items.' + section.id + '.title' | transloco }}
+            </span>
+            <span class="text-sm leading-6 text-tl-sidebar-muted">
+              {{ 'home.explore.items.' + section.id + '.description' | transloco }}
+            </span>
+          </span>
+        </a>
+      }
+    </nav>
+  </div>
+</section>

@@ -1,0 +1,71 @@
+<div class="grid gap-2" (focusout)="onFocusOut($event)">
+  <label [for]="inputId()" class="text-label font-semibold text-tl-muted">
+    {{ labelKey() | transloco }}
+  </label>
+
+  <div class="relative">
+    <input
+      [id]="inputId()"
+      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted [&::-webkit-search-cancel-button]:hidden"
+      [class.pr-16]="!!displayValue()"
+      [class.pl-9]="!!selectedFlag()"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-activedescendant]="isOpen() && results().length ? inputId() + '-option-' + activeIndex() : null"
+      [attr.placeholder]="placeholderKey() | transloco"
+      [value]="displayValue()"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (keydown)="onKeydown($event)"
+    />
+    @if (selectedFlag()) {
+      <app-country-flag class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2" [code]="selectedId()" />
+    }
+    @if (displayValue()) {
+      <button
+        class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-tl-primary underline-offset-2 hover:underline"
+        type="button"
+        (click)="clear()"
+      >
+        {{ 'common.clear' | transloco }}
+      </button>
+    }
+
+    @if (isOpen()) {
+      <div
+        [id]="listboxId()"
+        class="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto border border-tl-border bg-tl-surface text-tl-text shadow-panel"
+        role="listbox"
+        [attr.aria-label]="'countries.search.resultsLabel' | transloco"
+      >
+        @if (results().length) {
+          @for (country of results(); track country.id; let index = $index) {
+            <button
+              class="flex min-h-11 w-full items-center justify-between gap-4 px-3 py-2 text-left transition-colors hover:bg-tl-surface-alt"
+              [class.bg-tl-surface-alt]="index === activeIndex()"
+              [id]="inputId() + '-option-' + index"
+              [attr.aria-selected]="country.id === selectedId()"
+              role="option"
+              type="button"
+              (click)="selectCountry(country)"
+            >
+              <span class="flex min-w-0 items-center gap-2">
+                <app-country-flag [code]="country.id" />
+                <span>{{ label(country) }}</span>
+              </span>
+              <span class="font-mono text-meta text-tl-muted">{{ country.id }}</span>
+            </button>
+          }
+        } @else {
+          <p class="m-0 px-3 py-3 text-sm text-tl-muted">
+            {{ 'countries.search.noResults' | transloco }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+</div>

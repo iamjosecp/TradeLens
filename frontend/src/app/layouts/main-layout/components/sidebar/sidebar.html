@@ -1,0 +1,60 @@
+<aside
+  class="contextual-sidebar sticky top-[var(--layout-header-height,4.5rem)] z-20 overflow-visible border-e border-white/10 px-4 py-6 max-[860px]:static max-[860px]:border-e-0 max-[860px]:border-b max-[860px]:py-3"
+>
+  <h2 class="sidebar-title mb-4 text-label font-semibold tracking-wider text-tl-sidebar-muted uppercase max-[860px]:mb-2">
+    {{ context().titleKey | transloco }}
+  </h2>
+
+  <nav
+    class="section-navigation flex flex-col gap-1 max-[860px]:flex-row max-[860px]:flex-wrap"
+    [attr.aria-label]="'accessibility.sectionNavigation' | transloco"
+  >
+    @for (item of context().items; track item.id) {
+      <a
+        class="section-link flex min-h-11 items-center gap-2 rounded-control px-3 py-2 text-sm text-tl-sidebar-muted no-underline transition-colors duration-150 hover:bg-tl-sidebar-hover hover:text-tl-sidebar-text max-[860px]:min-h-10"
+        [routerLink]="linkFor(item.id)"
+        [fragment]="isPageLink(item.id) ? undefined : item.id"
+        [queryParamsHandling]="sectionLinksArePages() && activeItemId() !== item.id ? '' : 'preserve'"
+        [class.is-active]="activeItemId() === item.id"
+        [class.bg-tl-sidebar-active]="activeItemId() === item.id"
+        [class.text-tl-sidebar-text]="activeItemId() === item.id"
+        [attr.aria-current]="activeItemId() === item.id ? (isPageLink(item.id) ? 'page' : 'location') : null"
+      >
+        @switch (item.icon) {
+          @case ('globe') {
+            <svg lucideGlobe aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('arrows') {
+            <svg lucideArrowLeftRight aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('chart') {
+            <svg lucideChartLine aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('map') {
+            <svg lucideMap aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('pin') {
+            <svg lucideMapPin aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('scale') {
+            <svg lucideScale aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('package-search') {
+            <svg lucidePackageSearch aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('package') {
+            <svg lucidePackage aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('filter') {
+            <svg lucideListFilter aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+          @case ('table') {
+            <svg lucideTable aria-hidden="true" class="size-4 shrink-0" [size]="16" [strokeWidth]="1.8"></svg>
+          }
+        }
+        {{ item.labelKey | transloco }}
+      </a>
+    }
+  </nav>
+  <ng-content />
+</aside>

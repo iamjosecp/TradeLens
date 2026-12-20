@@ -1,0 +1,71 @@
+<section aria-labelledby="product-catalog-title">
+  <header class="mb-3 flex items-baseline justify-between gap-4 border-b border-tl-border pb-3">
+    <h2 id="product-catalog-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'products.catalog.title' | transloco }}
+    </h2>
+    @if (!loading() && !hasError()) {
+      <span class="text-meta tabular-nums text-tl-muted">{{ sortedProducts().length }}</span>
+    }
+  </header>
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'products.catalog.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 py-5" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'products.catalog.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retry.emit()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (sortedProducts().length === 0) {
+    <p class="m-0 py-5 text-sm text-tl-muted">{{ 'products.catalog.empty' | transloco }}</p>
+  } @else {
+    <ul class="m-0 list-none divide-y divide-tl-border p-0">
+      @for (product of visibleProducts(); track product.id) {
+        <li>
+          <button
+            class="grid w-full grid-cols-[auto_minmax(0,1fr)] gap-x-4 gap-y-1 px-2 py-3 text-left transition-colors hover:bg-tl-surface-alt"
+            [class.bg-tl-primary-container]="product.id === selectedId()"
+            [attr.aria-pressed]="product.id === selectedId()"
+            type="button"
+            (click)="select(product)"
+          >
+            <code class="self-center font-mono text-meta text-tl-muted">{{ product.id }}</code>
+            <span class="truncate font-medium text-tl-text">{{ product.name }}</span>
+          </button>
+        </li>
+      }
+    </ul>
+    @if (pageCount() > 1) {
+      <nav class="mt-3 flex items-center justify-between gap-3 border-t border-tl-border pt-3" aria-label="{{ 'products.catalog.pagination' | transloco }}">
+        <button
+          class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="currentPage() === 0"
+          [attr.aria-label]="'products.catalog.previous' | transloco"
+          (click)="previousPage()"
+        >
+          {{ 'products.catalog.previous' | transloco }}
+        </button>
+        <span class="text-meta tabular-nums text-tl-muted" aria-live="polite">
+          {{ 'common.page' | transloco }} {{ currentPage() + 1 }} {{ 'common.of' | transloco }} {{ pageCount() }}
+        </span>
+        <button
+          class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="currentPage() >= pageCount() - 1"
+          [attr.aria-label]="'products.catalog.next' | transloco"
+          (click)="nextPage()"
+        >
+          {{ 'products.catalog.next' | transloco }}
+        </button>
+      </nav>
+    }
+  }
+</section>

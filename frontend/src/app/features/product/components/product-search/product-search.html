@@ -1,0 +1,64 @@
+<div class="grid gap-2" (focusout)="onFocusOut($event)">
+  <label [for]="inputId()" class="text-label font-semibold text-tl-muted">
+    {{ labelKey() | transloco }}
+  </label>
+
+  <div class="relative">
+    <input
+      [id]="inputId()"
+      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted [&::-webkit-search-cancel-button]:hidden"
+      [class.pr-16]="!!displayValue()"
+      type="search"
+      role="combobox"
+      autocomplete="off"
+      aria-autocomplete="list"
+      [attr.aria-controls]="listboxId()"
+      [attr.aria-expanded]="isOpen()"
+      [attr.aria-activedescendant]="isOpen() && results().length ? inputId() + '-option-' + activeIndex() : null"
+      [attr.placeholder]="placeholderKey() | transloco"
+      [value]="displayValue()"
+      (input)="onInput($event)"
+      (focus)="onFocus()"
+      (keydown)="onKeydown($event)"
+    />
+    @if (displayValue()) {
+      <button
+        class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-tl-primary underline-offset-2 hover:underline"
+        type="button"
+        (click)="clear()"
+      >
+        {{ 'common.clear' | transloco }}
+      </button>
+    }
+
+    @if (isOpen()) {
+      <div
+        [id]="listboxId()"
+        class="absolute z-20 mt-1 max-h-72 w-full overflow-y-auto border border-tl-border bg-tl-surface text-tl-text shadow-panel"
+        role="listbox"
+        [attr.aria-label]="'products.search.resultsLabel' | transloco"
+      >
+        @if (results().length) {
+          @for (product of results(); track product.id; let index = $index) {
+            <button
+              class="grid min-h-12 w-full grid-cols-[auto_minmax(0,1fr)] items-center gap-x-3 px-3 py-2 text-left transition-colors hover:bg-tl-surface-alt"
+              [class.bg-tl-surface-alt]="index === activeIndex()"
+              [id]="inputId() + '-option-' + index"
+              [attr.aria-selected]="product.id === selectedId()"
+              role="option"
+              type="button"
+              (click)="selectProduct(product)"
+            >
+              <span class="font-mono text-meta text-tl-muted">{{ product.id }}</span>
+              <span class="truncate font-medium text-tl-text">{{ product.name }}</span>
+            </button>
+          }
+        } @else {
+          <p class="m-0 px-3 py-3 text-sm text-tl-muted">
+            {{ 'products.search.noResults' | transloco }}
+          </p>
+        }
+      </div>
+    }
+  </div>
+</div>

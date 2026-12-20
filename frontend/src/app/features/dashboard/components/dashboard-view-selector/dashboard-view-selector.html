@@ -1,0 +1,58 @@
+<div
+  class="flex flex-wrap gap-1 border-b border-tl-border pb-2"
+  role="group"
+  [attr.aria-label]="'dashboard.views.label' | transloco"
+>
+  <button
+    class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
+    [class.bg-tl-action]="view() === 'map'"
+    [class.text-tl-on-action]="view() === 'map'"
+    [class.text-tl-muted]="view() !== 'map'"
+    [class.hover:bg-tl-surface-alt]="view() !== 'map'"
+    type="button"
+    [attr.aria-pressed]="view() === 'map'"
+    (click)="selectView('map')"
+  >
+    <svg lucideMap aria-hidden="true" [size]="16" [strokeWidth]="1.8"></svg>
+    {{ 'dashboard.views.map' | transloco }}
+  </button>
+  <button
+    class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
+    [class.bg-tl-action]="view() === 'globe'"
+    [class.text-tl-on-action]="view() === 'globe'"
+    [class.text-tl-muted]="view() !== 'globe'"
+    [class.hover:bg-tl-surface-alt]="view() !== 'globe'"
+    type="button"
+    [attr.aria-pressed]="view() === 'globe'"
+    (click)="selectView('globe')"
+  >
+    <svg lucideGlobe aria-hidden="true" [size]="16" [strokeWidth]="1.8"></svg>
+    {{ 'dashboard.views.globe' | transloco }}
+  </button>
+  <button
+    class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
+    [class.bg-tl-action]="view() === 'analytics'"
+    [class.text-tl-on-action]="view() === 'analytics'"
+    [class.text-tl-muted]="view() !== 'analytics'"
+    [class.hover:bg-tl-surface-alt]="view() !== 'analytics'"
+    type="button"
+    [attr.aria-pressed]="view() === 'analytics'"
+    (click)="selectView('analytics')"
+  >
+    <svg lucideChartLine aria-hidden="true" [size]="16" [strokeWidth]="1.8"></svg>
+    {{ 'dashboard.views.analytics' | transloco }}
+  </button>
+  <button
+    class="inline-flex min-h-10 items-center gap-2 rounded-control px-3 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
+    [class.bg-tl-action]="view() === 'split'"
+    [class.text-tl-on-action]="view() === 'split'"
+    [class.text-tl-muted]="view() !== 'split'"
+    [class.hover:bg-tl-surface-alt]="view() !== 'split'"
+    type="button"
+    [attr.aria-pressed]="view() === 'split'"
+    (click)="selectView('split')"
+  >
+    <svg lucideColumns2 aria-hidden="true" [size]="16" [strokeWidth]="1.8"></svg>
+    {{ 'dashboard.views.split' | transloco }}
+  </button>
+</div>

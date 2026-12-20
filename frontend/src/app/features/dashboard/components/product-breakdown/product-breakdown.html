@@ -1,0 +1,58 @@
+<section class="min-w-0 border-t-2 border-tl-blue" aria-labelledby="product-breakdown-title">
+  <header class="flex flex-wrap items-end justify-between gap-3 border-b border-tl-border py-3">
+    <div>
+      <h2 id="product-breakdown-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'dashboard.productBreakdown.title' | transloco }}
+      </h2>
+      <p class="mb-0 mt-1 text-label text-tl-muted">
+        {{ 'dashboard.productBreakdown.description' | transloco }}
+      </p>
+    </div>
+    @if (response(); as data) {
+      <app-trade-series-picker [aggregates]="data.content" [(selectedKey)]="seriesKey" />
+    }
+  </header>
+
+  @if (selectedProductId() !== undefined && filterOptions().length) {
+    <label class="mt-3 grid min-w-0 max-w-md grid-cols-[minmax(0,1fr)] gap-1 text-label text-tl-muted">
+      {{ 'dashboard.productBreakdown.selectLabel' | transloco }}
+      <select
+        class="min-h-10 w-full min-w-0 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+        (change)="selectProduct($event)"
+      >
+        <option value="" [selected]="!selectedProductId()">{{ 'dashboard.productBreakdown.selectPlaceholder' | transloco }}</option>
+        @for (id of filterOptions(); track id) {
+          <option [value]="id" [selected]="selectedProductId() === id">{{ productLabel(id) }}</option>
+        }
+      </select>
+    </label>
+  }
+
+  @if (loading()) {
+    <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'common.loading' | transloco }}
+    </p>
+  } @else if (hasError()) {
+    <p class="m-0 py-5 text-sm text-tl-negative" role="alert">
+      {{ 'dashboard.productBreakdown.loadError' | transloco }}
+    </p>
+  } @else if (rows().length > 0) {
+    @if (isTruncated()) {
+      <p class="m-0 border-b border-tl-border py-2 text-label text-tl-muted" role="status">
+        {{ 'dashboard.aggregate.truncated' | transloco: { limit: response()?.limit } }}
+      </p>
+    }
+    <div class="grid gap-3 py-3">
+      <app-echarts-canvas
+        [options]="chartOptions()"
+        [ariaLabel]="
+          'dashboard.productBreakdown.chartLabel' | transloco: { count: chartAriaCount() }
+        "
+      />
+    </div>
+  } @else {
+    <p class="m-0 py-5 text-sm text-tl-muted">
+      {{ 'dashboard.productBreakdown.empty' | transloco }}
+    </p>
+  }
+</section>

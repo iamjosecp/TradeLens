@@ -1,0 +1,19 @@
+@use '@angular/material' as mat;
+
+// styles.css owns the color palette and aliases Material's system roles to it.
+// This mixin supplies Material's typography and density system variables.
+$trade-lens-material-theme: (
+  typography: (
+    plain-family: ('Inter', 'Segoe UI', Roboto, system-ui, sans-serif),
+    brand-family: ('Inter', 'Segoe UI', Roboto, system-ui, sans-serif),
+    regular-weight: 400,
+    medium-weight: 500,
+    bold-weight: 700,
+  ),
+  density: 0,
+);
+
+html {
+  height: 100%;
+  @include mat.theme($trade-lens-material-theme);
+}

@@ -1,0 +1,95 @@
+<section
+  class="trade-globe relative aspect-square min-h-[17rem] w-full max-w-[36rem] overflow-hidden rounded-panel bg-tl-chrome text-tl-on-chrome"
+  [class.trade-globe-wide]="wide()"
+  [attr.aria-label]="'home.globe.accessibleLabel' | transloco"
+>
+  <div
+    #mapCanvas
+    class="trade-globe-map absolute inset-0 h-full w-full"
+    role="region"
+    tabindex="0"
+    [attr.aria-label]="'home.globe.accessibleLabel' | transloco"
+    [attr.aria-hidden]="isFallback() ? 'true' : null"
+  ></div>
+
+  @if (isLoading() && !isFallback()) {
+    <p
+      class="pointer-events-none absolute left-4 top-4 m-0 text-xs text-tl-sidebar-muted"
+      role="status"
+    >
+      {{ 'home.globe.loading' | transloco }}
+    </p>
+  }
+
+  @if (isFallback()) {
+    <div
+      class="absolute inset-0 flex flex-col items-center justify-center gap-4 px-8 text-center"
+      role="status"
+    >
+      <svg
+        lucideGlobe
+        class="text-tl-sidebar-text"
+        aria-hidden="true"
+        [size]="54"
+        [strokeWidth]="1"
+      ></svg>
+      <p class="m-0 max-w-[18rem] text-sm leading-6 text-tl-sidebar-text">
+        {{ 'home.globe.unavailable' | transloco }}
+      </p>
+    </div>
+  } @else {
+    <div
+      class="absolute right-3 top-3 inline-flex gap-1 rounded-control border border-white/15 bg-tl-chrome/90 p-1"
+      role="group"
+      [attr.aria-label]="'home.globe.controls' | transloco"
+    >
+      <button
+        class="inline-flex size-9 items-center justify-center rounded-control text-tl-sidebar-text transition-colors hover:bg-tl-sidebar-hover focus-visible:underline"
+        type="button"
+        [disabled]="isLoading()"
+        [attr.aria-label]="'home.globe.zoomOut' | transloco"
+        (click)="zoomOut()"
+      >
+        <svg lucideMinus aria-hidden="true" [size]="17" [strokeWidth]="1.8"></svg>
+      </button>
+      <button
+        class="inline-flex size-9 items-center justify-center rounded-control text-tl-sidebar-text transition-colors hover:bg-tl-sidebar-hover focus-visible:underline"
+        type="button"
+        [disabled]="isLoading()"
+        [attr.aria-label]="'home.globe.zoomIn' | transloco"
+        (click)="zoomIn()"
+      >
+        <svg lucidePlus aria-hidden="true" [size]="17" [strokeWidth]="1.8"></svg>
+      </button>
+      <button
+        class="inline-flex size-9 items-center justify-center rounded-control text-tl-sidebar-text transition-colors hover:bg-tl-sidebar-hover focus-visible:underline"
+        type="button"
+        [disabled]="isLoading()"
+        [attr.aria-label]="'home.globe.reset' | transloco"
+        (click)="resetView()"
+      >
+        <svg lucideRotateCcw aria-hidden="true" [size]="16" [strokeWidth]="1.8"></svg>
+      </button>
+    </div>
+  }
+
+  <div
+    class="pointer-events-none absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 bg-linear-to-t from-tl-chrome/95 to-transparent px-4 pb-4 pt-12 text-[0.6875rem] text-tl-sidebar-muted"
+  >
+    <p class="m-0 max-w-[17rem] leading-5">
+      @if (activeRelationshipSeries()) {
+        <span class="mb-1 block font-mono text-[0.625rem]">
+          {{ 'home.globe.activeSeries' | transloco: { series: activeRelationshipSeries() } }}
+        </span>
+      }
+      @if (hasConnections()) {
+        {{ 'home.globe.connectionNote' | transloco }}
+      } @else {
+        {{ 'home.globe.noConnections' | transloco }}
+      }
+    </p>
+    <p class="m-0 shrink-0 text-right">
+      {{ 'home.globe.attribution' | transloco }}
+    </p>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+.trade-globe {
+  isolation: isolate;
+}
+
+.trade-globe.trade-globe-wide {
+  max-width: none;
+}
+
+@media (min-width: 48rem) {
+  .trade-globe.trade-globe-wide {
+    aspect-ratio: auto;
+    height: clamp(25rem, 60svh, 50rem);
+  }
+}
+
+.trade-globe .maplibregl-map {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+.trade-globe .maplibregl-canvas-container {
+  position: absolute;
+  inset: 0;
+  cursor: grab;
+}
+
+.trade-globe .maplibregl-canvas-container:active {
+  cursor: grabbing;
+}
+
+.trade-globe .maplibregl-canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+}
+
+.trade-globe button:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}

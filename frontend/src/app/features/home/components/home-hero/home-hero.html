@@ -1,0 +1,42 @@
+<section
+  class="-mx-8 -mt-8 grid min-h-[calc(100vh-4.5rem)] items-center bg-tl-chrome px-[clamp(1.25rem,5vw,4.5rem)] py-12 text-tl-on-chrome max-[860px]:-mx-4 max-[860px]:-mt-5 max-[860px]:min-h-0 max-[860px]:px-4 max-[860px]:py-10"
+>
+  <div
+    class="mx-auto grid w-full max-w-[88rem] items-center gap-8 lg:grid-cols-[minmax(0,0.82fr)_minmax(24rem,1fr)] lg:gap-12"
+  >
+    <div class="max-w-[38rem]">
+      <h1
+        class="m-0 max-w-[13ch] text-[clamp(2.5rem,4.4vw,3.75rem)] font-semibold leading-[1.04] tracking-[-0.035em] text-tl-sidebar-text"
+      >
+        {{ 'home.title' | transloco }}
+      </h1>
+      <p class="mb-0 mt-6 max-w-[39rem] text-base leading-7 text-tl-sidebar-muted">
+        {{ 'home.description' | transloco }}
+      </p>
+
+      <nav
+        class="mt-8 flex flex-wrap items-center gap-3"
+        [attr.aria-label]="'home.hero.actions' | transloco"
+      >
+        <a
+          class="inline-flex min-h-11 items-center justify-center rounded-control bg-tl-action px-5 py-3 text-sm font-semibold text-tl-on-action no-underline transition-colors hover:bg-tl-action-hover active:bg-tl-action-active"
+          routerLink="/dashboard"
+        >
+          {{ 'home.exploreDashboard' | transloco }}
+        </a>
+        <a
+          class="inline-flex min-h-11 items-center justify-center rounded-control border border-white/25 px-5 py-3 text-sm font-semibold text-tl-sidebar-text no-underline transition-colors hover:bg-tl-sidebar-hover"
+          routerLink="/trade"
+        >
+          {{ 'home.exploreTrade' | transloco }}
+        </a>
+      </nav>
+
+      <p class="mb-0 mt-7 text-meta text-tl-sidebar-muted">
+        {{ 'home.hero.source' | transloco }}
+      </p>
+    </div>
+
+    <app-trade-globe class="mx-auto block w-full max-w-[36rem] lg:justify-self-end" />
+  </div>
+</section>

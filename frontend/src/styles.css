@@ -1,0 +1,321 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+
+  /* Brand chrome stays navy in both themes. */
+  --tl-chrome: #101b32;
+  --tl-on-chrome: #eaf6f7;
+  --tl-sidebar: #101e37;
+  --tl-sidebar-active: #263d64;
+  --tl-sidebar-hover: #1d314a;
+  --tl-sidebar-text: #eaf6f7;
+  --tl-sidebar-muted: #a9bbd3;
+
+  /* Light surfaces and semantic text. */
+  --tl-bg: #e8f0f2;
+  --tl-surface: #ffffff;
+  --tl-surface-alt: #edf5f6;
+  --tl-text: #122a34;
+  --tl-muted: #4f6672;
+  --tl-border: #d8e3e4;
+  --tl-border-strong: #77849a;
+
+  /* Brand, actions, and data states. */
+  --tl-primary: #00696d;
+  --tl-on-primary: #ffffff;
+  --tl-primary-hover: #00595e;
+  --tl-primary-container: #d7eae9;
+  --tl-on-primary-container: #122a34;
+  --tl-action: #f0b467;
+  --tl-on-action: #0b1922;
+  --tl-action-hover: #f5c780;
+  --tl-action-active: #d99a43;
+  --tl-series-teal: #00696d;
+  --tl-series-blue: #315c68;
+  --tl-series-muted: #68898d;
+  --tl-positive: #0f6e53;
+  --tl-positive-container: #d7ece4;
+  --tl-negative: #a32d49;
+  --tl-on-negative: #ffffff;
+  --tl-negative-container: #f7e3e8;
+  --tl-warning: #874d0e;
+  --tl-warning-container: #f7ebdd;
+  --tl-info: #315c68;
+  --tl-no-data: #cbd5da;
+  --tl-map-ocean: #edf5f6;
+  --tl-map-grid: #dce8eb;
+
+  /* Typography and measurement. */
+  --tl-font-sans: Inter, 'Segoe UI', Roboto, system-ui, sans-serif;
+  --tl-font-mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
+  --tl-type-display: 3rem;
+  --tl-type-page: 1.625rem;
+  --tl-type-section: 1.125rem;
+  --tl-type-body: 0.875rem;
+  --tl-type-label: 0.75rem;
+  --tl-type-meta: 0.6875rem;
+  --tl-line-display: 1.08;
+  --tl-line-page: 1.23;
+  --tl-line-section: 1.33;
+  --tl-line-body: 1.43;
+  --tl-line-label: 1.33;
+  --tl-line-meta: 1.45;
+  --tl-weight-regular: 400;
+  --tl-weight-medium: 500;
+  --tl-weight-semibold: 600;
+  --tl-weight-bold: 700;
+
+  /* Four-pixel spacing scale; Tailwind derives its standard steps from this unit. */
+  --tl-space-unit: 0.25rem;
+  --tl-space-1: 0.25rem;
+  --tl-space-2: 0.5rem;
+  --tl-space-3: 0.75rem;
+  --tl-space-4: 1rem;
+  --tl-space-5: 1.25rem;
+  --tl-space-6: 1.5rem;
+  --tl-space-8: 2rem;
+
+  --tl-radius-control: 0.25rem;
+  --tl-radius-group: 0.375rem;
+  --tl-radius-panel: 0.5rem;
+  --tl-radius-full: 9999px;
+  --tl-shadow-color: rgb(11 25 34 / 10%);
+  --tl-shadow-soft: 0 1px 3px var(--tl-shadow-color);
+  --tl-shadow-panel: 0 2px 8px var(--tl-shadow-color);
+  --tl-scrim: rgb(5 13 27 / 48%);
+  --tl-focus: var(--tl-primary);
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --tl-bg: #0b1922;
+  --tl-surface: #112631;
+  --tl-surface-alt: #183441;
+  --tl-text: #eaf6f7;
+  --tl-muted: #9fb9c2;
+  --tl-border: #2d454c;
+  --tl-border-strong: #70829d;
+
+  --tl-primary: #64d8cf;
+  --tl-on-primary: #0b1922;
+  --tl-primary-hover: #85e5de;
+  --tl-primary-container: #183441;
+  --tl-on-primary-container: #eaf6f7;
+  --tl-series-teal: #64d8cf;
+  --tl-series-blue: #8abdb8;
+  --tl-series-muted: #a6c8c7;
+  --tl-positive: #56d4ae;
+  --tl-positive-container: #173b34;
+  --tl-negative: #f2879e;
+  --tl-on-negative: #0b1922;
+  --tl-negative-container: #4a2530;
+  --tl-warning: #f0b467;
+  --tl-warning-container: #433319;
+  --tl-info: #8abdb8;
+  --tl-no-data: #38515d;
+  --tl-map-ocean: #102630;
+  --tl-map-grid: #24434b;
+
+  --tl-shadow-color: rgb(0 0 0 / 28%);
+  --tl-focus: var(--tl-primary);
+}
+
+/* Angular Material system roles alias the same semantic source as the app. */
+:root {
+  --mat-sys-primary: var(--tl-primary);
+  --mat-sys-on-primary: var(--tl-on-primary);
+  --mat-sys-primary-container: var(--tl-primary-container);
+  --mat-sys-on-primary-container: var(--tl-on-primary-container);
+  --mat-sys-primary-fixed: var(--tl-primary-container);
+  --mat-sys-primary-fixed-dim: var(--tl-primary-container);
+  --mat-sys-on-primary-fixed: var(--tl-on-primary-container);
+  --mat-sys-on-primary-fixed-variant: var(--tl-primary);
+
+  --mat-sys-secondary: var(--tl-primary);
+  --mat-sys-on-secondary: var(--tl-on-primary);
+  --mat-sys-secondary-container: var(--tl-primary-container);
+  --mat-sys-on-secondary-container: var(--tl-on-primary-container);
+  --mat-sys-secondary-fixed: var(--tl-primary-container);
+  --mat-sys-secondary-fixed-dim: var(--tl-primary-container);
+  --mat-sys-on-secondary-fixed: var(--tl-on-primary-container);
+  --mat-sys-on-secondary-fixed-variant: var(--tl-primary);
+
+  --mat-sys-tertiary: var(--tl-primary);
+  --mat-sys-on-tertiary: var(--tl-on-primary);
+  --mat-sys-tertiary-container: var(--tl-primary-container);
+  --mat-sys-on-tertiary-container: var(--tl-on-primary-container);
+  --mat-sys-tertiary-fixed: var(--tl-primary-container);
+  --mat-sys-tertiary-fixed-dim: var(--tl-primary-container);
+  --mat-sys-on-tertiary-fixed: var(--tl-on-primary-container);
+  --mat-sys-on-tertiary-fixed-variant: var(--tl-primary);
+
+  --mat-sys-error: var(--tl-negative);
+  --mat-sys-on-error: var(--tl-on-negative);
+  --mat-sys-error-container: var(--tl-negative-container);
+  --mat-sys-on-error-container: var(--tl-text);
+  --mat-sys-error-fixed: var(--tl-negative-container);
+  --mat-sys-error-fixed-dim: var(--tl-negative-container);
+  --mat-sys-on-error-fixed: var(--tl-text);
+  --mat-sys-on-error-fixed-variant: var(--tl-negative);
+
+  --mat-sys-background: var(--tl-bg);
+  --mat-sys-on-background: var(--tl-text);
+  --mat-sys-surface: var(--tl-surface);
+  --mat-sys-on-surface: var(--tl-text);
+  --mat-sys-surface-variant: var(--tl-surface-alt);
+  --mat-sys-on-surface-variant: var(--tl-muted);
+  --mat-sys-surface-dim: var(--tl-surface-alt);
+  --mat-sys-surface-bright: var(--tl-surface);
+  --mat-sys-surface-container-lowest: var(--tl-surface);
+  --mat-sys-surface-container-low: var(--tl-surface-alt);
+  --mat-sys-surface-container: var(--tl-surface-alt);
+  --mat-sys-surface-container-high: var(--tl-surface-alt);
+  --mat-sys-surface-container-highest: var(--tl-surface-alt);
+  --mat-sys-outline: var(--tl-border-strong);
+  --mat-sys-outline-variant: var(--tl-border);
+  --mat-sys-inverse-surface: var(--tl-chrome);
+  --mat-sys-inverse-on-surface: var(--tl-on-chrome);
+  --mat-sys-inverse-primary: var(--tl-primary);
+  --mat-sys-surface-tint: var(--tl-primary);
+  --mat-sys-shadow: var(--tl-shadow-color);
+  --mat-sys-scrim: var(--tl-scrim);
+  --mat-sys-neutral10: var(--tl-text);
+  --mat-sys-neutral-variant20: var(--tl-scrim);
+
+  --mat-sys-corner-extra-small: var(--tl-radius-control);
+  --mat-sys-corner-small: var(--tl-radius-control);
+  --mat-sys-corner-medium: var(--tl-radius-group);
+  --mat-sys-corner-large: var(--tl-radius-panel);
+  --mat-sys-corner-extra-large: var(--tl-radius-panel);
+  --mat-sys-corner-full: var(--tl-radius-full);
+}
+
+@theme inline {
+  --color-tl-bg: var(--tl-bg);
+  --color-tl-surface: var(--tl-surface);
+  --color-tl-surface-alt: var(--tl-surface-alt);
+  --color-tl-text: var(--tl-text);
+  --color-tl-muted: var(--tl-muted);
+  --color-tl-border: var(--tl-border);
+  --color-tl-border-strong: var(--tl-border-strong);
+  --color-tl-primary: var(--tl-primary);
+  --color-tl-on-primary: var(--tl-on-primary);
+  --color-tl-primary-hover: var(--tl-primary-hover);
+  --color-tl-primary-container: var(--tl-primary-container);
+  --color-tl-on-primary-container: var(--tl-on-primary-container);
+  --color-tl-action: var(--tl-action);
+  --color-tl-on-action: var(--tl-on-action);
+  --color-tl-action-hover: var(--tl-action-hover);
+  --color-tl-action-active: var(--tl-action-active);
+  --color-tl-series-teal: var(--tl-series-teal);
+  --color-tl-series-blue: var(--tl-series-blue);
+  --color-tl-series-muted: var(--tl-series-muted);
+  --color-tl-positive: var(--tl-positive);
+  --color-tl-positive-container: var(--tl-positive-container);
+  --color-tl-negative: var(--tl-negative);
+  --color-tl-on-negative: var(--tl-on-negative);
+  --color-tl-negative-container: var(--tl-negative-container);
+  --color-tl-warning: var(--tl-warning);
+  --color-tl-warning-container: var(--tl-warning-container);
+  --color-tl-info: var(--tl-info);
+  --color-tl-no-data: var(--tl-no-data);
+  --color-tl-map-ocean: var(--tl-map-ocean);
+  --color-tl-map-grid: var(--tl-map-grid);
+  --color-tl-chrome: var(--tl-chrome);
+  --color-tl-sidebar: var(--tl-sidebar);
+  --color-tl-sidebar-active: var(--tl-sidebar-active);
+  --color-tl-sidebar-hover: var(--tl-sidebar-hover);
+  --color-tl-sidebar-text: var(--tl-sidebar-text);
+  --color-tl-sidebar-muted: var(--tl-sidebar-muted);
+
+  --font-sans: var(--tl-font-sans);
+  --font-mono: var(--tl-font-mono);
+  --font-weight-regular: var(--tl-weight-regular);
+  --font-weight-medium: var(--tl-weight-medium);
+  --font-weight-semibold: var(--tl-weight-semibold);
+  --font-weight-bold: var(--tl-weight-bold);
+  --text-display: var(--tl-type-display);
+  --text-display--line-height: var(--tl-line-display);
+  --text-page: var(--tl-type-page);
+  --text-page--line-height: var(--tl-line-page);
+  --text-section: var(--tl-type-section);
+  --text-section--line-height: var(--tl-line-section);
+  --text-body: var(--tl-type-body);
+  --text-body--line-height: var(--tl-line-body);
+  --text-label: var(--tl-type-label);
+  --text-label--line-height: var(--tl-line-label);
+  --text-meta: var(--tl-type-meta);
+  --text-meta--line-height: var(--tl-line-meta);
+
+  --spacing: var(--tl-space-unit);
+  --radius-control: var(--tl-radius-control);
+  --radius-group: var(--tl-radius-group);
+  --radius-panel: var(--tl-radius-panel);
+  --shadow-soft: var(--tl-shadow-soft);
+  --shadow-panel: var(--tl-shadow-panel);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+html {
+  background: var(--tl-bg);
+  color: var(--tl-text);
+  font-family: var(--tl-font-sans);
+  text-size-adjust: 100%;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background: var(--tl-bg);
+  color: var(--tl-text);
+  font-family: var(--tl-font-sans);
+  font-size: var(--tl-type-body);
+  line-height: var(--tl-line-body);
+  font-variant-numeric: tabular-nums;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+::selection {
+  background: var(--tl-primary);
+  color: var(--tl-on-primary);
+}
+
+:where(:focus-visible) {
+  outline: none;
+}
+
+:where(a):focus-visible {
+  text-decoration-color: var(--tl-focus);
+  text-decoration-line: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+:where(button, [role='button'], [role='tab'], [role='option'], [role='menuitem'], summary, [tabindex]):focus-visible {
+  box-shadow: inset 0 -2px 0 var(--tl-focus);
+}
+
+:where(input, select, textarea):focus-visible {
+  border-color: var(--tl-focus);
+  box-shadow: inset 0 -2px 0 var(--tl-focus);
+}
+
+@media (forced-colors: active) {
+  :where(:focus-visible) {
+    outline: 2px solid CanvasText;
+    outline-offset: 2px;
+    box-shadow: none;
+  }
+}

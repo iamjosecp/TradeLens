@@ -5,6 +5,7 @@ import com.tradelens.product.entity.Product;
 import com.tradelens.shared.exception.ResourceNotFoundException;
 import com.tradelens.trade.dto.TradeObservationDto;
 import com.tradelens.trade.entity.TradeObservation;
+import com.tradelens.trade.repository.TradeObservationQueryRepository;
 import com.tradelens.trade.repository.TradeObservationRepository;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -36,6 +37,9 @@ class TradeObservationServiceTest {
 
     @Mock
     private TradeObservationRepository tradeObservationRepository;
+
+    @Mock
+    private TradeObservationQueryRepository tradeObservationQueries;
 
     @InjectMocks
     private TradeObservationService tradeObservationService;

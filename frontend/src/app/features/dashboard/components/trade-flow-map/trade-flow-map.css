@@ -1,0 +1,27 @@
+.trade-flow-map-canvas {
+  min-height: 20rem;
+  height: clamp(20rem, 52vw, 35rem);
+}
+
+@media (min-width: 48rem) {
+  .trade-flow-map-canvas.trade-flow-map-expanded {
+    height: clamp(35rem, 68svh, 50rem);
+  }
+}
+
+.map-control {
+  display: grid;
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  place-items: center;
+  color: var(--tl-text);
+}
+
+.map-control:hover {
+  background: var(--tl-surface-alt);
+}
+
+.map-control:focus-visible {
+  outline: 2px solid var(--tl-focus);
+  outline-offset: -2px;
+}

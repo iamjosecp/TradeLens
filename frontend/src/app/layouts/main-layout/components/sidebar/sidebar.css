@@ -1,0 +1,14 @@
+:host {
+  display: block;
+  min-width: 0;
+}
+
+.contextual-sidebar:has(details[open]) {
+  position: static;
+}
+
+@media (max-height: 850px) {
+  .contextual-sidebar:has(app-trade-filters) {
+    position: static;
+  }
+}

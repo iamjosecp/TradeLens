@@ -1,0 +1,29 @@
+<a
+  class="skip-link fixed left-2 top-2 z-[100] -translate-y-[160%] rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text focus-visible:translate-y-0"
+  href="#main-content"
+>
+  {{ 'accessibility.skipToContent' | transloco }}
+</a>
+
+<div class="application-shell min-h-screen bg-tl-bg text-tl-text">
+  <app-header class="sticky top-0 z-40" />
+
+  <div
+    class="workspace-shell grid min-h-[calc(100vh_-_4.5rem)] grid-cols-1 max-[860px]:min-h-0"
+    [class.workspace-has-sidebar]="page().contextualNavigation"
+  >
+    @if (page().contextualNavigation; as context) {
+      <app-sidebar class="bg-tl-sidebar text-tl-sidebar-text" [context]="context" [pagePath]="page().path">
+        @if (sidebar.content(); as panel) {
+          <div class="sidebar-tools mt-5 border-t border-tl-border pt-5">
+            <ng-container [ngTemplateOutlet]="panel" />
+          </div>
+        }
+      </app-sidebar>
+    }
+
+    <main id="main-content" class="main-content min-w-0 p-8 max-[860px]:px-4 max-[860px]:py-5" tabindex="-1">
+      <router-outlet />
+    </main>
+  </div>
+</div>
