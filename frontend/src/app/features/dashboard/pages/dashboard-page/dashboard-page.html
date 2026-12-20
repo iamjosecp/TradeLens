@@ -79,7 +79,7 @@
     <div class="grid min-w-0 items-start gap-8"
       [class]="facade.view() === 'split' ? 'min-[1150px]:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]' : ''">
       @if (facade.view() === 'map' || facade.view() === 'split') {
-        <app-trade-flow-map [response]="facade.data()?.relationships ?? null" [loading]="facade.loading()"
+        <app-trade-flow-map [response]="facade.data()?.relationships ?? null" [expanded]="facade.view() === 'map'" [loading]="facade.loading()"
           [hasError]="facade.error() !== null" (countrySelected)="selectReporter($event)" />
       } @else if (facade.view() === 'globe') {
         <section class="grid min-w-0 gap-4" aria-labelledby="dashboard-globe-title">

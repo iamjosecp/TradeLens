@@ -50,6 +50,7 @@ export class TradeFlowMap implements AfterViewInit {
   readonly response = input<TradeAggregateResponse | null>(null);
   readonly loading = input(false);
   readonly hasError = input(false);
+  readonly expanded = input(false);
   readonly focusedCountryId = input<string | null>(null);
   readonly headingId = input('trade-flow-map-title');
   readonly countrySelected = output<string>();

@@ -23,6 +23,7 @@
     </div>
     <app-trade-flow-map
       headingId="country-directory-map-title"
+      [expanded]="true"
       [response]="directoryMap()?.data ?? null"
       [loading]="!directoryMap()"
       [hasError]="directoryMap()?.failed ?? false"

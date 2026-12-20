@@ -3,6 +3,12 @@
   height: clamp(20rem, 52vw, 35rem);
 }
 
+@media (min-width: 48rem) {
+  .trade-flow-map-canvas.trade-flow-map-expanded {
+    height: clamp(35rem, 68svh, 50rem);
+  }
+}
+
 .map-control {
   display: grid;
   min-width: 2.5rem;

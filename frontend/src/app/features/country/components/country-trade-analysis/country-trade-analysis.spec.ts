@@ -27,14 +27,18 @@ class ProductBreakdownStub {
   readonly response = input<TradeAggregateResponse | null>(null);
   readonly products = input<readonly unknown[]>([]);
 }
-@Component({ selector: 'app-trade-flow-map', template: '<div data-map></div>' })
+@Component({ selector: 'app-trade-flow-map', template: '<div data-map [attr.data-expanded]="expanded()"></div>' })
 class TradeFlowMapStub {
   readonly response = input<TradeAggregateResponse | null>(null);
   readonly focusedCountryId = input<string | null>(null);
+  readonly expanded = input(false);
   readonly countrySelected = output<string>();
 }
-@Component({ selector: 'app-trade-globe', template: '<div data-globe></div>' })
-class TradeGlobeStub { readonly relationships = input<readonly unknown[]>([]); }
+@Component({ selector: 'app-trade-globe', template: '<div data-globe [attr.data-wide]="wide()"></div>' })
+class TradeGlobeStub {
+  readonly relationships = input<readonly unknown[]>([]);
+  readonly wide = input(false);
+}
 
 describe('CountryTradeAnalysis', () => {
   const countries: Country[] = [
@@ -100,15 +104,15 @@ describe('CountryTradeAnalysis', () => {
     fixture.destroy();
   });
 
-  it('switches the geographic view between map and the existing 3D globe', () => {
+  it('switches between the expanded map and the wide 3D globe', () => {
     const fixture = createAnalysis(analysis);
-    expect(fixture.nativeElement.querySelector('[data-map]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-map]')?.getAttribute('data-expanded')).toBe('true');
     const buttons = Array.from(fixture.nativeElement.querySelectorAll('button')) as HTMLButtonElement[];
     const globeButton = buttons.find((button) => button.textContent?.includes('Globe'))!;
     globeButton.click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelector('[data-map]')).toBeNull();
-    expect(fixture.nativeElement.querySelector('[data-globe]')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('[data-globe]')?.getAttribute('data-wide')).toBe('true');
     fixture.destroy();
   });
 

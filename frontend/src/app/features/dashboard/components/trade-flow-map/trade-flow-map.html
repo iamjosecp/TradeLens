@@ -22,7 +22,8 @@
     </p>
   }
 
-  <div class="trade-flow-map-canvas relative overflow-hidden rounded-panel border border-tl-border bg-tl-surface-alt">
+  <div class="trade-flow-map-canvas relative overflow-hidden rounded-panel border border-tl-border bg-tl-surface-alt"
+    [class.trade-flow-map-expanded]="expanded()">
     <div #mapCanvas class="absolute inset-0" role="region" tabindex="0"
       [attr.aria-label]="'dashboard.map.accessibleLabel' | transloco"
       [attr.aria-hidden]="isFallback() ? 'true' : null"></div>

@@ -65,11 +65,10 @@
         </div>
       </header>
       @if (geographicView() === 'map') {
-        <app-trade-flow-map [response]="groups.relationships" [focusedCountryId]="focusedCountryId()" (countrySelected)="countrySelected.emit($event)" />
+        <app-trade-flow-map [response]="groups.relationships" [expanded]="true"
+          [focusedCountryId]="focusedCountryId()" (countrySelected)="countrySelected.emit($event)" />
       } @else {
-        <div class="grid justify-items-center">
-          <app-trade-globe [relationships]="groups.relationships.content" />
-        </div>
+        <app-trade-globe class="block min-w-0" [wide]="true" [relationships]="groups.relationships.content" />
       }
     </section>
     @if (hasRows()) {
