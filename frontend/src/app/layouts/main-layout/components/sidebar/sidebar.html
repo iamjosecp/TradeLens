@@ -12,13 +12,13 @@
     @for (item of context().items; track item.id) {
       <a
         class="section-link flex min-h-11 items-center gap-2 rounded-control px-3 py-2 text-sm text-tl-sidebar-muted no-underline transition-colors duration-150 hover:bg-tl-sidebar-hover hover:text-tl-sidebar-text max-[860px]:min-h-10"
-        [routerLink]="['/', pagePath()]"
-        [fragment]="item.id"
-        queryParamsHandling="preserve"
+        [routerLink]="linkFor(item.id)"
+        [fragment]="pagePath() === 'countries' ? undefined : item.id"
+        [queryParamsHandling]="pagePath() === 'countries' && activeItemId() !== item.id ? '' : 'preserve'"
         [class.is-active]="activeItemId() === item.id"
         [class.bg-tl-sidebar-active]="activeItemId() === item.id"
         [class.text-tl-sidebar-text]="activeItemId() === item.id"
-        [attr.aria-current]="activeItemId() === item.id ? 'location' : null"
+        [attr.aria-current]="activeItemId() === item.id ? (pagePath() === 'countries' ? 'page' : 'location') : null"
       >
         @switch (item.icon) {
           @case ('globe') {

@@ -8,8 +8,10 @@ import { TranslocoTestingModule } from '@jsverse/transloco';
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import type { Country } from '../../models/country';
-import { CountryExplorerFacade } from '../../services/country-explorer.facade';
+import { countryRoutes } from '../../country.routes';
 import { CountryPage } from './country-page';
+import { CountryProfilePage } from './country-profile-page';
+import { CountryComparisonPage } from './country-comparison-page';
 
 describe('CountryPage', () => {
   const countriesUrl = '/api/v1/countries';
@@ -34,7 +36,15 @@ describe('CountryPage', () => {
         }),
       ],
       providers: [
-        provideRouter([{ path: 'countries', component: CountryPage }]),
+        provideRouter([{
+          path: 'countries',
+          children: countryRoutes.map(({ loadComponent, ...route }) => ({
+            ...route,
+            component: route.path === '' ? CountryPage
+              : route.path === 'compare' ? CountryComparisonPage
+              : CountryProfilePage,
+          })),
+        }]),
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
@@ -46,9 +56,11 @@ describe('CountryPage', () => {
 
   function flushInitialMaps(countrySelected = false): void {
     const requests = http.match((request) => request.url === aggregatesUrl);
-    expect(requests).toHaveLength(countrySelected ? 6 : 1);
-    expect(requests[0]?.request.params.get('groupBy')).toBe('RELATIONSHIP');
-    expect(requests[0]?.request.params.has('reporterId')).toBe(false);
+    expect(requests).toHaveLength(countrySelected ? 5 : 1);
+    if (!countrySelected) {
+      expect(requests[0]?.request.params.get('groupBy')).toBe('RELATIONSHIP');
+      expect(requests[0]?.request.params.has('reporterId')).toBe(false);
+    }
     for (const request of requests) request.flush({ content: [], truncated: false, limit: 500 });
   }
 
@@ -66,26 +78,47 @@ describe('CountryPage', () => {
     harness.fixture.destroy();
   });
 
-  it('restores a selected country and comparison IDs from the URL', async () => {
-    const harness = await RouterTestingHarness.create('/countries?country=PE&compare=PE,CL');
-    flushInitialMaps(true);
-    const requests = http.match((request) => request.url.startsWith(countriesUrl));
-    expect(requests.map((request) => request.request.url)).toEqual([
-      countriesUrl,
-      `${countriesUrl}/PE`,
-    ]);
-    requests[0]!.flush([peru, chile]);
-    requests[1]!.flush(peru);
-    await harness.fixture.whenStable();
+  it('filters only the directory while searching and opens the selected profile on its own route', async () => {
+    const harness = await RouterTestingHarness.create('/countries');
+    flushInitialMaps();
+    http.expectOne(countriesUrl).flush([peru, chile]);
     harness.detectChanges();
-    expect(harness.routeNativeElement?.querySelector('#profile h1')?.textContent).toContain('Peru');
-    expect(TestBed.inject(CountryExplorerFacade).comparisonCountryIds()).toEqual(['PE', 'CL']);
-    expect(harness.routeNativeElement?.querySelector('#comparison-results button')).not.toBeNull();
-    harness.fixture.destroy();
+
+    const map = harness.routeNativeElement?.querySelector('app-trade-flow-map');
+    const input = harness.routeNativeElement?.querySelector('app-country-search input') as HTMLInputElement;
+    input.value = 'perú';
+    input.dispatchEvent(new Event('input', { bubbles: true }));
+    harness.detectChanges();
+
+    const catalog = harness.routeNativeElement?.querySelector('app-country-catalog');
+    expect(catalog?.querySelectorAll('li')).toHaveLength(1);
+    expect(catalog?.textContent).toContain('Peru');
+    expect(harness.routeNativeElement?.querySelector('app-trade-flow-map')).toBe(map);
+    http.expectNone((request) => request.url === aggregatesUrl || request.url.startsWith(countriesUrl));
+
+    (catalog?.querySelector('button') as HTMLButtonElement).click();
+    await harness.fixture.whenStable();
+    flushInitialMaps(true);
+    http.expectOne(countriesUrl).flush([peru, chile]);
+    http.expectOne(`${countriesUrl}/PE`).flush(peru);
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toBe('/countries/PE');
+    expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Peru');
+    expect(harness.routeNativeElement?.querySelector('app-country-catalog')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-country-comparison')).toBeNull();
+  });
+
+  it('redirects an existing country bookmark to the profile', async () => {
+    await RouterTestingHarness.create('/countries?country=PE#profile');
+    expect(TestBed.inject(Router).url).toBe('/countries/PE');
+    flushInitialMaps(true);
+    http.expectOne(countriesUrl).flush([peru]);
+    http.expectOne(`${countriesUrl}/PE`).flush(peru);
   });
 
   it('loads filtered chart and map aggregates for the selected country', async () => {
-    const harness = await RouterTestingHarness.create('/countries?country=PE');
+    const harness = await RouterTestingHarness.create('/countries/PE');
     flushInitialMaps(true);
     http.expectOne(countriesUrl).flush([peru, chile]);
     http.expectOne(`${countriesUrl}/PE`).flush(peru);
@@ -117,7 +150,7 @@ describe('CountryPage', () => {
   });
 
   it('does not send an invalid date range to the API', async () => {
-    const harness = await RouterTestingHarness.create('/countries?country=PE');
+    const harness = await RouterTestingHarness.create('/countries/PE');
     flushInitialMaps(true);
     http.expectOne(countriesUrl).flush([peru]);
     http.expectOne(`${countriesUrl}/PE`).flush(peru);
@@ -139,10 +172,9 @@ describe('CountryPage', () => {
 
   it('compares the two URL-selected countries using the same product grouping', async () => {
     const harness = await RouterTestingHarness.create('/countries?compare=PE,CL');
-    flushInitialMaps();
+    expect(TestBed.inject(Router).url).toBe('/countries/compare?compare=PE,CL');
     http.expectOne(countriesUrl).flush([peru, chile]);
-    harness.detectChanges();
-    (harness.routeNativeElement?.querySelector('#comparison-results button[aria-pressed="true"]') as HTMLButtonElement).click();
+    expect(harness.routeNativeElement?.querySelector('app-trade-flow-map')).toBeNull();
     const requests = http.match((request) => request.url === aggregatesUrl);
     expect(requests).toHaveLength(2);
     expect(requests.map((request) => request.request.params.get('reporterId'))).toEqual(['PE', 'CL']);

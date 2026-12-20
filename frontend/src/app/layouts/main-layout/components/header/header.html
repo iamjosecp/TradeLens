@@ -29,7 +29,7 @@
           [routerLink]="item.path"
           routerLinkActive="is-active"
           [routerLinkActiveOptions]="{
-            paths: 'exact',
+            paths: item.path === '/countries' ? 'subset' : 'exact',
             queryParams: 'ignored',
             matrixParams: 'ignored',
             fragment: 'ignored',

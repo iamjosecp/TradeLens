@@ -16,6 +16,8 @@ describe('application navigation', () => {
   it.each([
     ['/dashboard#trends', 'dashboard'],
     ['/countries?country=PE', 'countries'],
+    ['/countries/PE', 'countries'],
+    ['/countries/compare?compare=PE,FR', 'countries'],
     ['/products#markets', 'products'],
     ['/trade?reporterId=PE', 'trade'],
   ])('resolves %s to the correct page shell', (url, path) => {

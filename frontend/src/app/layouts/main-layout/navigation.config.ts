@@ -90,5 +90,6 @@ const HOME_PAGE = APPLICATION_PAGES[0]!;
 
 export function resolveApplicationPage(url: string): ApplicationPage {
   const pathname = url.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, '');
-  return APPLICATION_PAGES.find((page) => page.path === pathname) ?? HOME_PAGE;
+  const pagePath = pathname.startsWith('countries/') ? 'countries' : pathname;
+  return APPLICATION_PAGES.find((page) => page.path === pagePath) ?? HOME_PAGE;
 }

@@ -1,0 +1,82 @@
+<section id="profile" class="grid min-w-0 gap-7">
+  <a class="w-fit text-sm font-medium text-tl-primary underline underline-offset-4" routerLink="/countries">
+    {{ 'countries.navigation.backToDirectory' | transloco }}
+  </a>
+  @if (facade.countryLoading()) {
+    <p class="m-0 py-4 text-sm text-tl-muted" role="status" aria-live="polite">
+      {{ 'countries.profile.loading' | transloco }}
+    </p>
+  } @else if (facade.countryError()) {
+    <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-4" role="alert">
+      <p class="m-0 text-sm text-tl-muted">{{ 'countries.profile.loadError' | transloco }}</p>
+      <button
+        class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary hover:text-tl-primary-hover"
+        type="button"
+        (click)="retryCountry()"
+      >
+        {{ 'common.retry' | transloco }}
+      </button>
+    </div>
+  } @else if (facade.selectedCountry()) {
+    <app-country-overview [country]="facade.selectedCountry()" />
+  } @else {
+    <header>
+      <h1 class="m-0 text-page font-semibold text-tl-text">{{ 'countries.profile.title' | transloco }}</h1>
+      <p class="mb-0 mt-2 text-sm text-tl-muted">{{ 'countries.profile.empty' | transloco }}</p>
+    </header>
+  }
+
+  @if (facade.selectedCountry()) {
+    <div class="grid gap-4 border-b border-tl-border pb-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
+      <div>
+        <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'countries.analysis.filtersTitle' | transloco }}</h2>
+        <p class="mb-0 mt-2 text-sm leading-6 text-tl-muted">{{ 'countries.analysis.periodHint' | transloco }}</p>
+      </div>
+      <div class="grid gap-3 sm:grid-cols-[10rem_10rem_auto] sm:items-end">
+        <label class="grid gap-1 text-label text-tl-muted">
+          {{ 'common.from' | transloco }}
+          <input
+            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+            type="date"
+            [value]="fromDate()"
+            [attr.aria-invalid]="dateRangeInvalid()"
+            (change)="setFromDate($event)"
+          />
+        </label>
+        <label class="grid gap-1 text-label text-tl-muted">
+          {{ 'common.to' | transloco }}
+          <input
+            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+            type="date"
+            [value]="toDate()"
+            [attr.aria-invalid]="dateRangeInvalid()"
+            (change)="setToDate($event)"
+          />
+        </label>
+        <button
+          class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
+          type="button"
+          [disabled]="dateRangeInvalid() || facade.aggregatesLoading()"
+          (click)="loadTradeAnalysis()"
+        >
+          {{ 'countries.analysis.load' | transloco }}
+        </button>
+      </div>
+      @if (dateRangeInvalid()) {
+        <p class="m-0 text-sm text-tl-negative sm:col-span-2" role="alert">
+          {{ 'countries.analysis.invalidRange' | transloco }}
+        </p>
+      }
+    </div>
+    <app-country-trade-analysis
+      [analysis]="facade.tradeAnalysis()"
+      [countries]="facade.countries()"
+      [focusedCountryId]="facade.selectedCountryId()"
+      [asPartner]="facade.analysisIsPartner()"
+      [loading]="facade.aggregatesLoading()"
+      [hasError]="facade.aggregatesError() !== null"
+      (retry)="loadTradeAnalysis()"
+      (countrySelected)="selectMappedCountry($event)"
+    />
+  }
+</section>

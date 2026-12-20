@@ -226,6 +226,11 @@
     }
   },
   "countries": {
+    "navigation": {
+      "directoryGuide": "Explore reporting economies on the map or search the directory. Select a country to open its trade profile.",
+      "backToDirectory": "Back to the country directory",
+      "comparisonGuide": "Select two to four countries, then compare their reported values by product or period."
+    },
     "title": "Countries",
     "subtitle": "Compare trade performance across economies.",
     "country": "Country",

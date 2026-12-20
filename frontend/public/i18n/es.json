@@ -226,6 +226,11 @@
     }
   },
   "countries": {
+    "navigation": {
+      "directoryGuide": "Explora las economías en el mapa o búscalas en el directorio. Selecciona un país para abrir su ficha comercial.",
+      "backToDirectory": "Volver al directorio de países",
+      "comparisonGuide": "Elige de dos a cuatro países y compara sus valores declarados por producto o periodo."
+    },
     "title": "Países",
     "subtitle": "Compara el desempeño comercial de distintas economías.",
     "country": "País",

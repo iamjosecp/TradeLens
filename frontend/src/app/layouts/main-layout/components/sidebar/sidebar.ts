@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
-import { NavigationEnd, Router, RouterLink } from '@angular/router';
+import { NavigationEnd, PRIMARY_OUTLET, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 import {
   LucideArrowLeftRight,
@@ -51,9 +51,24 @@ export class Sidebar {
   readonly context = input.required<ContextualNavigation>();
   readonly pagePath = input.required<string>();
 
+  private readonly countryPath = computed(
+    () => this.router.parseUrl(this.currentUrl()).root.children[PRIMARY_OUTLET]?.segments[1]?.path,
+  );
+
   protected readonly activeItemId = computed(() => {
+    if (this.pagePath() === 'countries') {
+      const path = this.countryPath();
+      return path === 'compare' ? 'comparison' : path ? 'profile' : 'directory';
+    }
     const fragment = this.router.parseUrl(this.currentUrl()).fragment;
-    if (this.pagePath() === 'countries' && fragment === 'comparison-results') return 'comparison';
     return fragment ?? this.context().items[0]?.id ?? null;
   });
+
+  protected linkFor(id: string): string[] {
+    const base = ['/', this.pagePath()];
+    if (this.pagePath() !== 'countries') return base;
+    if (id === 'comparison') return [...base, 'compare'];
+    if (id === 'profile') return [...base, this.activeItemId() === 'profile' ? this.countryPath()! : 'profile'];
+    return base;
+  }
 }

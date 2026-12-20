@@ -1,0 +1,53 @@
+<section id="comparison-results" class="grid min-w-0 gap-6 scroll-mt-24">
+  <header>
+    <h1 class="m-0 text-page font-semibold text-tl-text">{{ 'countries.comparison.title' | transloco }}</h1>
+    <p class="mb-0 mt-2 text-sm text-tl-muted">{{ 'countries.navigation.comparisonGuide' | transloco }}</p>
+  </header>
+  <div class="flex flex-wrap items-center gap-3">
+    <button class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action"
+      type="button" (click)="openComparison()">
+      {{ 'countries.comparison.chooseCountries' | transloco }}
+    </button>
+    @if (facade.comparisonCountryIds().length >= 2) {
+      <button class="min-h-10 rounded-control border border-tl-border px-3 text-sm"
+        type="button" [attr.aria-pressed]="comparisonDimension() === 'PRODUCT'"
+        (click)="setComparisonDimension('PRODUCT')">
+        {{ 'countries.comparison.byProduct' | transloco }}
+      </button>
+      <button class="min-h-10 rounded-control border border-tl-border px-3 text-sm"
+        type="button" [attr.aria-pressed]="comparisonDimension() === 'PERIOD'"
+        (click)="setComparisonDimension('PERIOD')">
+        {{ 'countries.comparison.byPeriod' | transloco }}
+      </button>
+    }
+  </div>
+
+  @if (facade.comparisonCountryIds().length >= 2) {
+    <form class="flex flex-wrap items-end gap-3" (submit)="applyPeriod($event, from.value, to.value)">
+      <label class="grid gap-1 text-label text-tl-muted">
+        {{ 'common.from' | transloco }}
+        <input #from type="date" class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+          [attr.aria-invalid]="dateRangeInvalid()" />
+      </label>
+      <label class="grid gap-1 text-label text-tl-muted">
+        {{ 'common.to' | transloco }}
+        <input #to type="date" class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+          [attr.aria-invalid]="dateRangeInvalid()" />
+      </label>
+      <button class="min-h-10 rounded-control border border-tl-border px-3 text-sm" type="submit">
+        {{ 'countries.analysis.load' | transloco }}
+      </button>
+      @if (dateRangeInvalid()) {
+        <p class="m-0 w-full text-sm text-tl-negative" role="alert">{{ 'countries.analysis.invalidRange' | transloco }}</p>
+      }
+    </form>
+  }
+
+  <app-country-comparison
+    [comparison]="facade.comparisonAggregates()"
+    [countries]="facade.countries()"
+    [loading]="facade.comparisonLoading()"
+    [hasError]="facade.comparisonError() !== null"
+    (retry)="loadComparison()"
+  />
+</section>

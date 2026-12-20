@@ -21,6 +21,7 @@ export class CountrySearch {
   readonly labelKey = input('countries.search.label');
   readonly placeholderKey = input('countries.search.placeholder');
   readonly countrySelected = output<Country | null>();
+  readonly queryChanged = output<string>();
   private readonly language = inject(LanguageService);
 
   protected readonly query = signal('');
@@ -33,12 +34,10 @@ export class CountrySearch {
     return selectedCountry ? this.label(selectedCountry) : this.query();
   });
   protected readonly results = computed(() => {
-    const query = normalize(this.query());
+    const query = this.query().trim();
     const countries = this.countries();
     const matches = query
-      ? countries.filter((country) =>
-          normalize(`${this.label(country)} ${country.name} ${country.id} ${country.description}`).includes(query),
-        )
+      ? countries.filter((country) => matchesCountry(country, query, this.language.language()))
       : countries;
     return matches.slice(0, 8);
   });
@@ -49,6 +48,7 @@ export class CountrySearch {
 
   protected onInput(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
+    this.queryChanged.emit(this.query());
     this.activeIndex.set(0);
     this.isOpen.set(true);
     this.countrySelected.emit(null);
@@ -104,10 +104,16 @@ export class CountrySearch {
 
   protected clear(): void {
     this.query.set('');
+    this.queryChanged.emit('');
     this.activeIndex.set(0);
     this.isOpen.set(false);
     this.countrySelected.emit(null);
   }
+}
+
+export function matchesCountry(country: Country, query: string, language: string): boolean {
+  const label = countryDisplayName(country, language);
+  return normalize(`${label} ${country.name} ${country.id} ${country.description}`).includes(normalize(query.trim()));
 }
 
 function normalize(value: string): string {

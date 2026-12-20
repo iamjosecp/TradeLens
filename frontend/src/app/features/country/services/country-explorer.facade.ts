@@ -1,4 +1,5 @@
 import { Service, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, forkJoin, map, of, switchMap, tap, Subject } from 'rxjs';
 
 import { CountryService } from './country.service';
@@ -83,6 +84,7 @@ export class CountryExplorerFacade {
             catchError((error: unknown) => of({ kind: 'error', error } as const)),
           ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.countriesLoading.set(false);
@@ -114,6 +116,7 @@ export class CountryExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.countryLoading.set(false);
@@ -139,6 +142,7 @@ export class CountryExplorerFacade {
               catchError((error: unknown) => of({ kind: 'error', error } as const)),
             ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.aggregatesLoading.set(false);
@@ -194,6 +198,7 @@ export class CountryExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.aggregatesLoading.set(false);
@@ -228,6 +233,7 @@ export class CountryExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.comparisonLoading.set(false);

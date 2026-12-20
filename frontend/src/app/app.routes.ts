@@ -24,10 +24,8 @@ export const routes: Routes = [
             }
           : page.path === 'countries'
           ? {
-              loadComponent: () =>
-                import('./features/country/pages/country-page/country-page').then(
-                  ({ CountryPage }) => CountryPage,
-                ),
+              loadChildren: () =>
+                import('./features/country/country.routes').then(({ countryRoutes }) => countryRoutes),
             }
           : page.path === 'products'
             ? {
