@@ -15,11 +15,11 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideMap, LucideMinus, LucidePlus, LucideRotateCcw } from '@lucide/angular';
-import { Map as MapLibreMap } from 'maplibre-gl';
-import type { GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl';
+import type { DataDrivenPropertyValueSpecification, GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
 
 import { ThemeService } from '../../../../core/services/theme.service';
+import { configureMapLibre, MapLibreMap } from '../../../../shared/map/maplibre';
 import type { TradeAggregate, TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
 import { aggregateSeriesFor, rowsForAggregateSeries } from '../../models/aggregate-series';
 import { TradeSeriesPicker } from '../trade-series-picker/trade-series-picker';
@@ -125,6 +125,7 @@ export class TradeFlowMap implements AfterViewInit {
   }
 
   private createMap(): void {
+    configureMapLibre(document.baseURI);
     const map = new MapLibreMap({
       container: this.mapCanvas!.nativeElement,
       style: {
@@ -208,12 +209,16 @@ export class TradeFlowMap implements AfterViewInit {
 
   private applyCountryHighlights(): void {
     if (!this.map?.getStyle()?.layers?.some((layer) => layer.id === 'country-fill')) return;
-    const expression = [
-      'match', ['upcase', ['get', 'isoA2']], [...this.countriesWithData()],
-      this.cssToken('--tl-primary-container', '#183441'),
-      this.cssToken('--tl-sidebar-active', '#263d64'),
-    ] as never;
-    this.map.setPaintProperty('country-fill', 'fill-color', expression);
+    const countries = this.countriesWithData();
+    const neutral = this.cssToken('--tl-sidebar-active', '#263d64');
+    const fill: DataDrivenPropertyValueSpecification<string> = countries.length
+      ? [
+          'match', ['upcase', ['to-string', ['get', 'isoA2']]], [...countries],
+          this.cssToken('--tl-primary-container', '#183441'),
+          neutral,
+        ]
+      : neutral;
+    this.map.setPaintProperty('country-fill', 'fill-color', fill);
   }
 
   private refreshRelationships(): void {

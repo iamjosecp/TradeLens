@@ -15,11 +15,11 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideGlobe, LucideMinus, LucidePlus, LucideRotateCcw } from '@lucide/angular';
-import { Map as MapLibreMap } from 'maplibre-gl';
 import type { GeoJSONSource } from 'maplibre-gl';
 import type { Feature, FeatureCollection, Geometry, LineString } from 'geojson';
 
 import { ThemeService } from '../../../../core/services/theme.service';
+import { configureMapLibre, MapLibreMap } from '../../../../shared/map/maplibre';
 import type { TradeObservation } from '../../../trade/models/trade-observation';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 
@@ -137,6 +137,7 @@ export class TradeGlobe implements AfterViewInit {
   }
 
   private createMap(): void {
+    configureMapLibre(document.baseURI);
     this.fittedZoom = this.defaultZoom();
     const map = new MapLibreMap({
       container: this.mapCanvas!.nativeElement,

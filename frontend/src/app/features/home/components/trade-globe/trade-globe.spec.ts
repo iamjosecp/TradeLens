@@ -41,6 +41,7 @@ const mapMocks = vi.hoisted(() => {
 
 vi.mock('maplibre-gl', () => ({
   Map: mapMocks.Map,
+  setWorkerUrl: vi.fn(),
 }));
 
 describe('TradeGlobe', () => {

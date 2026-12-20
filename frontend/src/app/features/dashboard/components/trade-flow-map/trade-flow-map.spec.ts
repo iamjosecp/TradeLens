@@ -16,10 +16,10 @@ const mapMocks = vi.hoisted(() => {
     remove: vi.fn(), resize: vi.fn(), setPaintProperty: vi.fn(), zoomIn: vi.fn(), zoomOut: vi.fn(),
   };
   const Map = vi.fn(class MockMap { constructor(_options: unknown) { Object.assign(this, map); } });
-  return { map, source, Map };
+  return { map, source, Map, setWorkerUrl: vi.fn() };
 });
 
-vi.mock('maplibre-gl', () => ({ Map: mapMocks.Map }));
+vi.mock('maplibre-gl', () => ({ Map: mapMocks.Map, setWorkerUrl: mapMocks.setWorkerUrl }));
 
 const row = (reporterId: string, partnerId: string): TradeAggregate => ({
   groupBy: 'RELATIONSHIP', datasetCode: 'DS-045409', frequency: 'A', flow: 'EXPORT', indicator: 'TRADE_VALUE',
@@ -62,6 +62,9 @@ describe('TradeFlowMap', () => {
     const fixture = TestBed.createComponent(TradeFlowMap);
     fixture.detectChanges();
     expect(mapMocks.Map).toHaveBeenCalledOnce();
+    expect(mapMocks.setWorkerUrl).toHaveBeenCalledWith(
+      new URL('assets/maplibre/maplibre-gl-worker.mjs', document.baseURI).href,
+    );
     const options = mapMocks.Map.mock.calls[0]?.[0] as { style: { sources: Record<string, { data: unknown }>; layers: readonly { id: string }[] } };
     expect(options.style.sources['countries']?.data).toBe('/geodata/world-countries.geojson');
     expect(options.style.layers.map((layer) => layer.id)).toContain('trade-relationships');
@@ -81,10 +84,16 @@ describe('TradeFlowMap', () => {
     fixture.detectChanges();
     const onStyleLoad = mapMocks.map.on.mock.calls.find(([event]) => event === 'style.load')?.[1] as () => void;
     onStyleLoad();
+    expect(mapMocks.map.setPaintProperty).toHaveBeenCalledWith(
+      'country-fill', 'fill-color', '#263d64',
+    );
     await new Promise((resolve) => setTimeout(resolve, 0));
     const data = mapMocks.source.setData.mock.calls.at(-1)?.[0] as { features: readonly { properties: { reporterId: string; partnerId: string } }[] };
     expect(data.features).toHaveLength(1);
     expect(data.features[0]?.properties).toEqual({ reporterId: 'FR', partnerId: 'DE' });
+    expect(mapMocks.map.setPaintProperty).toHaveBeenCalledWith('country-fill', 'fill-color', [
+      'match', ['upcase', ['to-string', ['get', 'isoA2']]], ['FR', 'DE'], '#183441', '#263d64',
+    ]);
     expect(fixture.nativeElement.textContent).toContain('first 500 relationships');
     expect(fixture.nativeElement.textContent).toContain('1 relationship(s) use geographic codes');
     fixture.destroy();
