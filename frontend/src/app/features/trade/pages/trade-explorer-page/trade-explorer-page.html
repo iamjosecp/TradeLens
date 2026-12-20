@@ -89,4 +89,22 @@
       (pageSizeChanged)="setPageSize($event)"
     />
   </section>
+
+  <section id="charts" class="grid min-w-0 gap-5 border-t border-tl-border pt-5" aria-labelledby="trade-charts-title">
+    <header>
+      <h2 id="trade-charts-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'trade.visualizations.title' | transloco }}
+      </h2>
+      <p class="mb-0 mt-2 text-sm text-tl-muted">{{ 'trade.visualizations.description' | transloco }}</p>
+    </header>
+    @defer (on viewport) {
+      <app-trade-explorer-charts
+        [filters]="facade.filters()"
+        [products]="products()"
+        (productSelected)="selectChartProduct($event)"
+      />
+    } @placeholder {
+      <p class="m-0 min-h-12 text-sm text-tl-muted">{{ 'common.loading' | transloco }}</p>
+    }
+  </section>
 </div>

@@ -80,6 +80,7 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
       items: [
         { id: 'filters', labelKey: 'navigation.sections.tradeFilters', icon: 'filter' },
         { id: 'observations', labelKey: 'navigation.sections.tradeObservations', icon: 'table' },
+        { id: 'charts', labelKey: 'trade.visualizations.title', icon: 'chart' },
       ],
     },
   },

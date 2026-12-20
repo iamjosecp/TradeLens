@@ -11,6 +11,7 @@ import type { Country } from '../../../country/models/country';
 import { ProductService } from '../../../product/services/product.service';
 import type { Product } from '../../../product/models/product';
 import { TradeActiveFilters } from '../../components/trade-active-filters/trade-active-filters';
+import { TradeExplorerCharts } from '../../components/trade-explorer-charts/trade-explorer-charts';
 import { TradeFilters } from '../../components/trade-filters/trade-filters';
 import { TradeObservationTable } from '../../components/trade-observation-table/trade-observation-table';
 import { TradePagination } from '../../components/trade-pagination/trade-pagination';
@@ -36,6 +37,7 @@ const FILTER_KEYS = [
   imports: [
     SidebarPanelContent,
     TradeActiveFilters,
+    TradeExplorerCharts,
     TradeFilters,
     TradeObservationTable,
     TradePagination,
@@ -71,6 +73,10 @@ export class TradeExplorerPage {
 
   applyFilters(filters: TradeObservationFilter): void {
     if (this.facade.applyFilters(filters)) this.writeQueryState();
+  }
+
+  protected selectChartProduct(productId: string): void {
+    this.applyFilters({ ...this.facade.filters(), productId });
   }
 
   resetFilters(): void {

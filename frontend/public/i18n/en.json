@@ -359,6 +359,11 @@
     }
   },
   "trade": {
+    "visualizations": {
+      "title": "Trade charts",
+      "description": "Evolution and product breakdown for all observations matching the filters.",
+      "error": "The trade charts could not be loaded."
+    },
     "title": "Trade explorer",
     "subtitle": "Build a focused view of reported trade observations.",
     "declarant": "Reporting country",

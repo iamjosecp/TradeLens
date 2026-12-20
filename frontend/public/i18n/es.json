@@ -359,6 +359,11 @@
     }
   },
   "trade": {
+    "visualizations": {
+      "title": "Gráficas comerciales",
+      "description": "Evolución y distribución por producto de todas las observaciones que coinciden con los filtros.",
+      "error": "No se pudieron cargar las gráficas comerciales."
+    },
     "title": "Explorador comercial",
     "subtitle": "Define una consulta precisa sobre las observaciones comerciales.",
     "declarant": "País declarante",
