@@ -30,6 +30,17 @@
       </p>
     }
     @if (rows().length) {
+      @if (comparableSeries().length) {
+        <div class="mb-5 grid gap-3 border-b border-tl-border pb-4">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <p class="m-0 max-w-[72ch] text-sm text-tl-muted">{{ 'countries.comparison.chartGuide' | transloco }}</p>
+            <app-trade-series-picker [aggregates]="comparableSeries()" [(selectedKey)]="chartSeriesKey" />
+          </div>
+          <app-echarts-canvas [options]="chartOptions()" [ariaLabel]="'countries.comparison.chartLabel' | transloco" />
+        </div>
+      } @else {
+        <p class="mb-4 text-sm text-tl-muted">{{ 'countries.comparison.chartUnavailable' | transloco }}</p>
+      }
       <div class="overflow-x-auto">
         <table class="w-full min-w-[42rem] border-collapse text-sm">
           <caption class="sr-only">{{ 'countries.comparison.tableCaption' | transloco }}</caption>

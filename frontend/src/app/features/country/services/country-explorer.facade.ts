@@ -23,6 +23,7 @@ interface ComparisonQuery {
   readonly filters: TradeObservationFilter;
   readonly dimension: TradeAggregationDimension;
   readonly limit: number;
+  readonly perspective: 'reporterId' | 'partnerId';
 }
 
 interface CountryAnalysisQuery {
@@ -223,7 +224,7 @@ export class CountryExplorerFacade {
             ? of({ kind: 'cleared' as const })
             : forkJoin(query.countryIds.map((reporterId) =>
                 this.tradeService.getAggregates(
-                  { ...query.filters, reporterId }, query.dimension, query.limit,
+                  { ...query.filters, [query.perspective]: reporterId }, query.dimension, query.limit,
                 ),
               )).pipe(
                 map((responses): Result<CountryComparisonAggregates> => ({
@@ -283,6 +284,7 @@ export class CountryExplorerFacade {
     dimension: TradeAggregationDimension,
     filters: TradeObservationFilter = {},
     limit = 100,
+    perspective: ComparisonQuery['perspective'] = 'reporterId',
   ): boolean {
     const ids = this.comparisonCountryIds();
     if (ids.length < 2) return false;
@@ -292,6 +294,7 @@ export class CountryExplorerFacade {
       filters,
       dimension,
       limit,
+      perspective,
     });
     return true;
   }

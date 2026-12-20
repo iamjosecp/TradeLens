@@ -108,8 +108,10 @@ describe('MainLayout', () => {
       await harness.navigateByUrl(route.path);
       if (route.path === '/countries') {
         http.expectOne('/api/v1/countries').flush([]);
-        http.expectOne((request) => request.url === '/api/v1/traders/aggregates' &&
-          request.params.get('groupBy') === 'RELATIONSHIP').flush({ content: [], truncated: false, limit: 500 });
+        for (const groupBy of ['RELATIONSHIP', 'PERIOD', 'PARTNER']) {
+          http.expectOne((request) => request.url === '/api/v1/traders/aggregates' &&
+            request.params.get('groupBy') === groupBy).flush({ content: [], truncated: false, limit: 500 });
+        }
       }
       if (route.path === '/products') {
         http.expectOne('/api/v1/products').flush([]);

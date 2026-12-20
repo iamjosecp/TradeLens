@@ -56,10 +56,12 @@ describe('CountryPage', () => {
 
   function flushInitialMaps(countrySelected = false): void {
     const requests = http.match((request) => request.url === aggregatesUrl);
-    expect(requests).toHaveLength(countrySelected ? 5 : 1);
+    expect(requests).toHaveLength(countrySelected ? 5 : 3);
     if (!countrySelected) {
-      expect(requests[0]?.request.params.get('groupBy')).toBe('RELATIONSHIP');
-      expect(requests[0]?.request.params.has('reporterId')).toBe(false);
+      expect(requests.map(({ request }) => request.params.get('groupBy'))).toEqual(['RELATIONSHIP', 'PERIOD', 'PARTNER']);
+      expect(requests.every(({ request }) => !request.params.has('reporterId'))).toBe(true);
+    } else {
+      http.expectOne('/api/v1/products').flush([]);
     }
     for (const request of requests) request.flush({ content: [], truncated: false, limit: 500 });
   }
@@ -71,6 +73,8 @@ describe('CountryPage', () => {
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Countries');
     expect(harness.routeNativeElement?.querySelector('app-country-overview h1')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-trade-trend-chart')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-top-partners')).not.toBeNull();
     expect(
       (harness.routeNativeElement?.querySelector('app-country-search input') as HTMLInputElement).value,
     ).toBe('');
@@ -174,6 +178,7 @@ describe('CountryPage', () => {
     const harness = await RouterTestingHarness.create('/countries?compare=PE,CL');
     expect(TestBed.inject(Router).url).toBe('/countries/compare?compare=PE,CL');
     http.expectOne(countriesUrl).flush([peru, chile]);
+    http.expectOne('/api/v1/products').flush([]);
     expect(harness.routeNativeElement?.querySelector('app-trade-flow-map')).toBeNull();
     const requests = http.match((request) => request.url === aggregatesUrl);
     expect(requests).toHaveLength(2);
@@ -182,6 +187,13 @@ describe('CountryPage', () => {
     for (const request of requests) request.flush({ content: [], truncated: false, limit: 100 });
     harness.detectChanges();
     expect(harness.routeNativeElement?.textContent).toContain('No trade groups are available to compare.');
+    const perspective = harness.routeNativeElement?.querySelector('#comparison-results select') as HTMLSelectElement;
+    perspective.value = 'partnerId';
+    perspective.dispatchEvent(new Event('change', { bubbles: true }));
+    const partners = http.match((request) => request.url === aggregatesUrl);
+    expect(partners.map(({ request }) => request.params.get('partnerId'))).toEqual(['PE', 'CL']);
+    expect(partners.every(({ request }) => !request.params.has('reporterId'))).toBe(true);
+    for (const request of partners) request.flush({ content: [], truncated: false, limit: 100 });
     harness.fixture.destroy();
   });
 });

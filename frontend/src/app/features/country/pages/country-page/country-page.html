@@ -29,4 +29,19 @@
       (countrySelected)="selectMappedCountry($event)"
     />
   </div>
+
+  <section class="grid min-w-0 gap-4" aria-labelledby="country-directory-analysis-title">
+    <header>
+      <h2 id="country-directory-analysis-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'countries.navigation.analysisTitle' | transloco }}
+      </h2>
+      <p class="mb-0 mt-2 max-w-[72ch] text-sm text-tl-muted">{{ 'countries.navigation.analysisGuide' | transloco }}</p>
+    </header>
+    <div class="grid min-w-0 gap-8 xl:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]">
+      <app-trade-trend-chart [response]="directoryTrend()?.data ?? null"
+        [loading]="!directoryTrend()" [hasError]="directoryTrend()?.failed ?? false" />
+      <app-top-partners [response]="directoryPartners()?.data ?? null" [countries]="facade.countries()"
+        [loading]="!directoryPartners()" [hasError]="directoryPartners()?.failed ?? false" />
+    </div>
+  </section>
 </section>

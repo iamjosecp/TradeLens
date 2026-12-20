@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
+import { vi } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
@@ -7,6 +8,11 @@ import type { TradeAggregateResponse } from '../../../trade/models/trade-aggrega
 import type { CountryComparisonAggregates } from '../../services/country-explorer.facade';
 import type { Country } from '../../models/country';
 import { CountryComparison } from './country-comparison';
+
+vi.mock('echarts/core', () => ({
+  init: () => ({ setOption: vi.fn(), resize: vi.fn(), dispose: vi.fn() }),
+  use: vi.fn(),
+}));
 
 describe('CountryComparison', () => {
   const countries: Country[] = [
@@ -70,6 +76,7 @@ describe('CountryComparison', () => {
     expect(rows[0]?.textContent).toContain('75');
     expect(fixture.nativeElement.textContent).toContain('Peru');
     expect(fixture.nativeElement.textContent).toContain('Chile');
+    expect(fixture.nativeElement.querySelector('app-echarts-canvas')).not.toBeNull();
     fixture.destroy();
   });
 
@@ -82,6 +89,7 @@ describe('CountryComparison', () => {
     const cells = Array.from(fixture.nativeElement.querySelectorAll('tbody tr td')) as HTMLTableCellElement[];
     expect(cells[2]?.textContent?.trim()).toBe('—');
     expect(cells[2]?.querySelector('[aria-label]')?.getAttribute('aria-label')).toBe('No matching records');
+    expect(fixture.nativeElement.querySelector('app-echarts-canvas')).toBeNull();
     fixture.destroy();
   });
 

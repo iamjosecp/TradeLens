@@ -1,10 +1,12 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { catchError, of } from 'rxjs';
 
+import { ProductService } from '../../../product/services/product.service';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import { CountryComparison } from '../../components/country-comparison/country-comparison';
 import { CountryComparisonDialog } from '../../components/country-comparison/country-comparison-dialog';
@@ -19,12 +21,14 @@ import { CountryExplorerFacade } from '../../services/country-explorer.facade';
 })
 export class CountryComparisonPage {
   protected readonly facade = inject(CountryExplorerFacade);
+  protected readonly products = toSignal(inject(ProductService).getAll().pipe(catchError(() => of([]))), { initialValue: [] });
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
   private comparisonDialog?: MatDialogRef<CountryComparisonDialog, readonly string[]>;
   protected readonly comparisonDimension = signal<'PRODUCT' | 'PERIOD'>('PRODUCT');
+  protected readonly perspective = signal<'reporterId' | 'partnerId'>('reporterId');
   protected readonly dateRangeInvalid = signal(false);
   private period: TradeObservationFilter = {};
 
@@ -61,7 +65,13 @@ export class CountryComparisonPage {
   }
 
   protected loadComparison(): void {
-    this.facade.loadComparisonAggregates(this.comparisonDimension(), this.period);
+    this.facade.loadComparisonAggregates(this.comparisonDimension(), this.period, 100, this.perspective());
+  }
+
+  protected selectPerspective(event: Event): void {
+    const value = (event.target as HTMLSelectElement).value;
+    this.perspective.set(value === 'partnerId' ? 'partnerId' : 'reporterId');
+    this.loadComparison();
   }
 
   protected applyPeriod(event: Event, from: string, to: string): void {

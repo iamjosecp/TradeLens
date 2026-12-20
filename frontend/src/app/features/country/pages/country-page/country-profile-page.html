@@ -71,6 +71,7 @@
     <app-country-trade-analysis
       [analysis]="facade.tradeAnalysis()"
       [countries]="facade.countries()"
+      [products]="products()"
       [focusedCountryId]="facade.selectedCountryId()"
       [asPartner]="facade.analysisIsPartner()"
       [loading]="facade.aggregatesLoading()"

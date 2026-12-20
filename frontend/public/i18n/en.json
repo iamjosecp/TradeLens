@@ -239,7 +239,9 @@
     "navigation": {
       "directoryGuide": "Explore reporting economies on the map or search the directory. Select a country to open its trade profile.",
       "backToDirectory": "Back to the country directory",
-      "comparisonGuide": "Select two to four countries, then compare their reported values by product or period."
+      "comparisonGuide": "Select two to four countries, then compare their reported values by product or period.",
+      "analysisTitle": "Trade across the directory",
+      "analysisGuide": "Explore trends and leading partners across reporting economies. The country search changes the list. Use each chart's trade series to compare compatible values."
     },
     "title": "Countries",
     "subtitle": "Compare trade performance across economies.",
@@ -303,6 +305,12 @@
       "selectedCount": "{{count}} of {{max}} selected",
       "cancel": "Cancel",
       "chooseCountries": "Choose countries",
+      "perspective": "Country role",
+      "asReporter": "Reporting economies",
+      "asPartner": "Partners named in reports",
+      "chartLabel": "Comparison chart for the selected countries and trade series",
+      "chartGuide": "The chart uses one compatible series at a time and shows up to ten matching product groups. The table includes all returned groups and marks missing values.",
+      "chartUnavailable": "At least two countries need values for the same group and trade series to draw a comparison.",
       "byProduct": "By product",
       "byPeriod": "By period",
       "firstCountry": "First country",

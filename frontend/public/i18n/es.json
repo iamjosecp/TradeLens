@@ -239,7 +239,9 @@
     "navigation": {
       "directoryGuide": "Explora las economías en el mapa o búscalas en el directorio. Selecciona un país para abrir su ficha comercial.",
       "backToDirectory": "Volver al directorio de países",
-      "comparisonGuide": "Elige de dos a cuatro países y compara sus valores declarados por producto o periodo."
+      "comparisonGuide": "Elige de dos a cuatro países y compara sus valores declarados por producto o periodo.",
+      "analysisTitle": "Comercio en el directorio",
+      "analysisGuide": "Consulta la evolución y los principales socios de las economías declarantes. El buscador filtra la lista. Usa el selector de serie de cada gráfica para comparar valores compatibles."
     },
     "title": "Países",
     "subtitle": "Compara el desempeño comercial de distintas economías.",
@@ -303,6 +305,12 @@
       "selectedCount": "{{count}} de {{max}} seleccionados",
       "cancel": "Cancelar",
       "chooseCountries": "Elegir países",
+      "perspective": "Papel del país",
+      "asReporter": "Economías declarantes",
+      "asPartner": "Socios en las declaraciones",
+      "chartLabel": "Gráfica comparativa de los países en la serie comercial seleccionada",
+      "chartGuide": "La gráfica usa una serie compatible a la vez y muestra hasta diez grupos de productos coincidentes. La tabla incluye todos los grupos devueltos y marca los valores ausentes.",
+      "chartUnavailable": "Para dibujar la comparación, al menos dos países necesitan valores del mismo grupo y de la misma serie comercial.",
       "byProduct": "Por producto",
       "byPeriod": "Por periodo",
       "firstCountry": "Primer país",

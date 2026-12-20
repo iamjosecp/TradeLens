@@ -1,10 +1,11 @@
 import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
-import { distinctUntilChanged, map } from 'rxjs';
+import { catchError, distinctUntilChanged, map, of } from 'rxjs';
 
+import { ProductService } from '../../../product/services/product.service';
 import { CountryOverview } from '../../components/country-overview/country-overview';
 import { CountryTradeAnalysis } from '../../components/country-trade-analysis/country-trade-analysis';
 import { CountryExplorerFacade } from '../../services/country-explorer.facade';
@@ -19,6 +20,7 @@ import { CountryExplorerFacade } from '../../services/country-explorer.facade';
 export class CountryProfilePage {
   protected readonly facade = inject(CountryExplorerFacade);
   private readonly router = inject(Router);
+  protected readonly products = toSignal(inject(ProductService).getAll().pipe(catchError(() => of([]))), { initialValue: [] });
   protected readonly fromDate = signal('');
   protected readonly toDate = signal('');
   protected readonly dateRangeInvalid = computed(
