@@ -1,4 +1,5 @@
 import { Service, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, map, of, Subject, switchMap, tap } from 'rxjs';
 
 import type { PageResponse } from '../../../shared/models/page-response';
@@ -77,6 +78,7 @@ export class TradeExplorerFacade {
             catchError((error: unknown) => of({ kind: 'error', error } as const)),
           ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.loading.set(false);
@@ -95,20 +97,20 @@ export class TradeExplorerFacade {
     this.searches.next(this.currentQuery());
   }
 
-  restore(filters: TradeObservationFilter, page: number, size: number, sort: string): void {
+  restore(filters: TradeObservationFilter, page: number, size: number, sort: string, searchObservations = true): void {
     if (!isValidFilters(filters)) return;
     this.filters.set(filters);
     this.page.set(validNonNegativeInteger(page) ? page : 0);
     this.pageSize.set(validPageSize(size) ? size : DEFAULT_PAGE_SIZE);
     this.sort.set(isTradeSort(sort) ? sort : DEFAULT_SORT);
-    this.load();
+    if (searchObservations) this.load();
   }
 
-  applyFilters(filters: TradeObservationFilter): boolean {
+  applyFilters(filters: TradeObservationFilter, searchObservations = true): boolean {
     if (!isValidFilters(filters)) return false;
     this.filters.set(filters);
     this.page.set(0);
-    this.load();
+    if (searchObservations) this.load();
     return true;
   }
 

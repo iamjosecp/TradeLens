@@ -53,58 +53,69 @@
     </section>
   </ng-template>
 
-  <section id="observations" class="grid min-w-0 gap-5 scroll-mt-6">
-    <app-trade-active-filters
-      [filters]="facade.filters()"
-      [countries]="countries()"
-      [products]="products()"
-      (filterRemoved)="removeFilter($event)"
-      (filtersCleared)="resetFilters()"
-    />
+  <app-trade-active-filters
+    [filters]="facade.filters()"
+    [countries]="countries()"
+    [products]="products()"
+    (filterRemoved)="removeFilter($event)"
+    (filtersCleared)="resetFilters()"
+  />
 
-    <app-trade-results-summary
-      [metadata]="facade.pageResponse()"
-      [filters]="facade.filters()"
-      [hasSearched]="facade.hasSearched()"
-      [loading]="facade.loading()"
-      [hasError]="facade.error() !== null"
-    />
-
-    <app-trade-observation-table
-      [observations]="facade.results()"
-      [countries]="countries()"
-      [products]="products()"
-      [loading]="facade.loading()"
-      [hasError]="facade.error() !== null"
-      [hasSearched]="facade.hasSearched()"
-      [sort]="facade.sort()"
-      (sortChanged)="setSort($event)"
-      (retry)="retrySearch()"
-    />
-
-    <app-trade-pagination
-      [metadata]="facade.pageResponse()"
-      [loading]="facade.loading()"
-      (pageChanged)="setPage($event)"
-      (pageSizeChanged)="setPageSize($event)"
-    />
-  </section>
-
-  <section id="charts" class="grid min-w-0 gap-5 border-t border-tl-border pt-5" aria-labelledby="trade-charts-title">
-    <header>
-      <h2 id="trade-charts-title" class="m-0 text-section font-semibold text-tl-text">
-        {{ 'trade.visualizations.title' | transloco }}
-      </h2>
-      <p class="mb-0 mt-2 text-sm text-tl-muted">{{ 'trade.visualizations.description' | transloco }}</p>
-    </header>
-    @defer (on viewport) {
-      <app-trade-explorer-charts
+  @if (showingCharts) {
+    <section id="charts" class="grid min-w-0 gap-5 border-t border-tl-border pt-5" aria-labelledby="trade-charts-title">
+      <header class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 id="trade-charts-title" class="m-0 text-section font-semibold text-tl-text">
+            {{ 'trade.visualizations.title' | transloco }}
+          </h2>
+          <p class="mb-0 mt-2 max-w-[72ch] text-sm text-tl-muted">{{ 'trade.visualizations.description' | transloco }}</p>
+        </div>
+        <a routerLink="/trade" queryParamsHandling="preserve" class="text-sm font-medium text-tl-primary underline underline-offset-4">
+          {{ 'trade.visualizations.openObservations' | transloco }}
+        </a>
+      </header>
+      <app-trade-explorer-charts [filters]="facade.filters()" [products]="products()"
+        (productSelected)="selectChartProduct($event)" />
+    </section>
+  } @else {
+    <section id="observations" class="grid min-w-0 gap-5" aria-labelledby="trade-observations-title">
+      <header class="flex flex-wrap items-start justify-between gap-3 border-t border-tl-border pt-5">
+        <div>
+          <h2 id="trade-observations-title" class="m-0 text-section font-semibold text-tl-text">
+            {{ 'navigation.sections.tradeObservations' | transloco }}
+          </h2>
+          <p class="mb-0 mt-2 max-w-[72ch] text-sm text-tl-muted">{{ 'trade.visualizations.observationsGuide' | transloco }}</p>
+        </div>
+        <a routerLink="/trade/charts" queryParamsHandling="preserve" class="text-sm font-medium text-tl-primary underline underline-offset-4">
+          {{ 'trade.visualizations.openCharts' | transloco }}
+        </a>
+      </header>
+      <app-trade-results-summary
+        [metadata]="facade.pageResponse()"
         [filters]="facade.filters()"
-        [products]="products()"
-        (productSelected)="selectChartProduct($event)"
+        [hasSearched]="facade.hasSearched()"
+        [loading]="facade.loading()"
+        [hasError]="facade.error() !== null"
       />
-    } @placeholder {
-      <p class="m-0 min-h-12 text-sm text-tl-muted">{{ 'common.loading' | transloco }}</p>
-    }
-  </section>
+
+      <app-trade-observation-table
+        [observations]="facade.results()"
+        [countries]="countries()"
+        [products]="products()"
+        [loading]="facade.loading()"
+        [hasError]="facade.error() !== null"
+        [hasSearched]="facade.hasSearched()"
+        [sort]="facade.sort()"
+        (sortChanged)="setSort($event)"
+        (retry)="retrySearch()"
+      />
+
+      <app-trade-pagination
+        [metadata]="facade.pageResponse()"
+        [loading]="facade.loading()"
+        (pageChanged)="setPage($event)"
+        (pageSizeChanged)="setPageSize($event)"
+      />
+    </section>
+  }
 </div>

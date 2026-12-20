@@ -1,6 +1,7 @@
+import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute, type ParamMap, Router } from '@angular/router';
+import { ActivatedRoute, type ParamMap, Router, RouterLink } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
@@ -42,8 +43,10 @@ const FILTER_KEYS = [
     TradeObservationTable,
     TradePagination,
     TradeResultsSummary,
+    RouterLink,
     TranslocoPipe,
   ],
+  providers: [TradeExplorerFacade],
   selector: 'app-trade-explorer-page',
   templateUrl: './trade-explorer-page.html',
   host: { class: 'block' },
@@ -55,6 +58,7 @@ export class TradeExplorerPage {
   private readonly router = inject(Router);
   private readonly countryService = inject(CountryService);
   private readonly productService = inject(ProductService);
+  protected readonly showingCharts = this.route.snapshot.data['visualizations'] === true;
 
   protected readonly countries = signal<Country[]>([]);
   protected readonly products = signal<Product[]>([]);
@@ -64,6 +68,7 @@ export class TradeExplorerPage {
   protected readonly productsError = signal(false);
 
   constructor() {
+    inject(ViewportScroller).scrollToPosition([0, 0]);
     this.loadCountries();
     this.loadProducts();
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
@@ -72,7 +77,7 @@ export class TradeExplorerPage {
   }
 
   applyFilters(filters: TradeObservationFilter): void {
-    if (this.facade.applyFilters(filters)) this.writeQueryState();
+    if (this.facade.applyFilters(filters, !this.showingCharts)) this.writeQueryState();
   }
 
   protected selectChartProduct(productId: string): void {
@@ -80,8 +85,7 @@ export class TradeExplorerPage {
   }
 
   resetFilters(): void {
-    this.facade.resetFilters();
-    this.writeQueryState();
+    this.applyFilters({});
   }
 
   removeFilter(key: keyof TradeObservationFilter): void {
@@ -157,7 +161,7 @@ export class TradeExplorerPage {
     const sort = sortParameter(params.get('sort'));
 
     if (
-      this.facade.hasSearched() &&
+      (this.showingCharts || this.facade.hasSearched()) &&
       filtersEqual(filters, this.facade.filters()) &&
       page === this.facade.page() &&
       pageSize === this.facade.pageSize() &&
@@ -166,7 +170,7 @@ export class TradeExplorerPage {
       return;
     }
 
-    this.facade.restore(filters, page, pageSize, sort);
+    this.facade.restore(filters, page, pageSize, sort, !this.showingCharts);
     this.writeQueryState();
   }
 

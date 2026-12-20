@@ -11,6 +11,7 @@ import type { Country } from '../../../country/models/country';
 import type { Product } from '../../../product/models/product';
 import type { PageResponse } from '../../../../shared/models/page-response';
 import type { TradeObservation } from '../../models/trade-observation';
+import { tradeRoutes } from '../../trade.routes';
 import { TradeExplorerPage } from './trade-explorer-page';
 
 describe('TradeExplorerPage', () => {
@@ -50,7 +51,10 @@ describe('TradeExplorerPage', () => {
         }),
       ],
       providers: [
-        provideRouter([{ path: 'trade', component: TradeExplorerPage }]),
+        provideRouter([{
+          path: 'trade',
+          children: tradeRoutes.map(({ loadComponent, ...route }) => ({ ...route, component: TradeExplorerPage })),
+        }]),
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
@@ -88,6 +92,36 @@ describe('TradeExplorerPage', () => {
     } satisfies PageResponse<TradeObservation>);
     return request;
   }
+
+  it('opens the charts with the same filters without fetching a page of observations', async () => {
+    const harness = await RouterTestingHarness.create('/trade?reporterId=PE&productId=0901&page=1');
+    flushCatalogs();
+    flushSearch({ number: 1, totalPages: 2 });
+    harness.detectChanges();
+    http.expectNone((request) => request.url === '/api/v1/traders/aggregates');
+    const openCharts = harness.routeNativeElement?.querySelector('#observations a') as HTMLAnchorElement;
+    openCharts.click();
+    await harness.fixture.whenStable();
+    harness.detectChanges();
+
+    expect(TestBed.inject(Router).url).toContain('/trade/charts?');
+    http.expectNone((request) => request.url === '/api/v1/traders/search');
+    flushCatalogs();
+    const requests = http.match((request) => request.url === '/api/v1/traders/aggregates');
+    expect(requests.map(({ request }) => request.params.get('groupBy'))).toEqual(['PERIOD', 'PRODUCT']);
+    for (const request of requests) {
+      expect(request.request.params.get('reporterId')).toBe('PE');
+      expect(request.request.params.get('productId')).toBe('0901');
+      expect(request.request.params.has('page')).toBe(false);
+      request.flush({ content: [], truncated: false, limit: 500 });
+    }
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('app-trade-observation-table')).toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-trade-trend-chart')).not.toBeNull();
+    const observations = harness.routeNativeElement?.querySelector('#charts a') as HTMLAnchorElement;
+    expect(observations.getAttribute('href')).toContain('productId=0901');
+    expect(observations.getAttribute('href')).toContain('page=1');
+  });
 
   it('restores supported filters, pagination, and sort from the URL into one bounded API query', async () => {
     const harness = await RouterTestingHarness.create(

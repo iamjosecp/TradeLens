@@ -391,6 +391,9 @@
   },
   "trade": {
     "visualizations": {
+      "openObservations": "Abrir la tabla de observaciones",
+      "openCharts": "Abrir las gráficas de esta consulta",
+      "observationsGuide": "Ordena y pagina las observaciones individuales. Abre las gráficas para ver los datos agrupados con los mismos filtros.",
       "title": "Gráficas comerciales",
       "description": "Evolución y distribución por producto de todas las observaciones que coinciden con los filtros.",
       "error": "No se pudieron cargar las gráficas comerciales."

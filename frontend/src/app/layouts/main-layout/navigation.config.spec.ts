@@ -22,6 +22,7 @@ describe('application navigation', () => {
     ['/products/0901', 'products'],
     ['/products/compare?compare=0901,0804', 'products'],
     ['/trade?reporterId=PE', 'trade'],
+    ['/trade/charts?reporterId=PE', 'trade'],
   ])('resolves %s to the correct page shell', (url, path) => {
     expect(resolveApplicationPage(url).path).toBe(path);
   });

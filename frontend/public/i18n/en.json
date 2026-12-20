@@ -391,6 +391,9 @@
   },
   "trade": {
     "visualizations": {
+      "openObservations": "Open the observations table",
+      "openCharts": "Open charts for this query",
+      "observationsGuide": "Sort and page through individual records. Open the charts to see aggregates for the same filters.",
       "title": "Trade charts",
       "description": "Evolution and product breakdown for all observations matching the filters.",
       "error": "The trade charts could not be loaded."

@@ -21,29 +21,23 @@ type ChartState =
   selector: 'app-trade-explorer-charts',
   host: { class: 'block min-w-0' },
   template: `
-    @if (state(); as data) {
-      @switch (data.kind) {
-        @case ('loading') {
-          <p class="text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
-        }
-        @case ('error') {
-          <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-3" role="alert">
-            <p class="m-0 text-sm text-tl-muted">{{ 'trade.visualizations.error' | transloco }}</p>
-            <button type="button" class="border-b border-tl-primary pb-1 text-sm text-tl-primary"
-              (click)="retry()">
-              {{ 'common.retry' | transloco }}
-            </button>
-          </div>
-        }
-        @case ('ready') {
-          <div class="grid min-w-0 gap-8 xl:grid-cols-2">
-            <app-trade-trend-chart [response]="data.periods" />
-            <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="filters().productId ?? ''"
-              (productSelected)="productSelected.emit($event)" />
-          </div>
-        }
-      }
+    @let data = state();
+    @if (data.kind === 'error') {
+      <div class="mb-4 flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-3" role="alert">
+        <p class="m-0 text-sm text-tl-muted">{{ 'trade.visualizations.error' | transloco }}</p>
+        <button type="button" class="border-b border-tl-primary pb-1 text-sm text-tl-primary"
+          (click)="retry()">
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
     }
+    <div class="grid min-w-0 gap-8 xl:grid-cols-2">
+      <app-trade-trend-chart [response]="data.kind === 'ready' ? data.periods : null"
+        [loading]="data.kind === 'loading'" [hasError]="data.kind === 'error'" />
+      <app-product-breakdown [response]="data.kind === 'ready' ? data.products : null" [products]="products()"
+        [loading]="data.kind === 'loading'" [hasError]="data.kind === 'error'"
+        [selectedProductId]="filters().productId ?? ''" (productSelected)="productSelected.emit($event)" />
+    </div>
   `,
 })
 export class TradeExplorerCharts {
@@ -75,7 +69,7 @@ export class TradeExplorerCharts {
         ),
       ),
     ),
-    { initialValue: { kind: 'loading' } as ChartState },
+    { initialValue: { kind: 'loading' } satisfies ChartState },
   );
 
   protected retry(): void {

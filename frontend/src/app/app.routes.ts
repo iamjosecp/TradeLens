@@ -34,10 +34,8 @@ export const routes: Routes = [
               }
             : page.path === 'trade'
               ? {
-                  loadComponent: () =>
-                    import('./features/trade/pages/trade-explorer-page/trade-explorer-page').then(
-                      ({ TradeExplorerPage }) => TradeExplorerPage,
-                    ),
+                  loadChildren: () =>
+                    import('./features/trade/trade.routes').then(({ tradeRoutes }) => tradeRoutes),
                 }
               : { component: PagePlaceholder }),
       data: {
