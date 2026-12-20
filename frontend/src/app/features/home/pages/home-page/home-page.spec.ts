@@ -8,15 +8,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import { ThemeService } from '../../../../core/services/theme.service';
-import type { IngestionRun } from '../../../ingestion/models/ingestion-run';
-import { IngestionRunService } from '../../../ingestion/services/ingestion-run.service';
-import type { PageResponse } from '../../../../shared/models/page-response';
+import { TradeObservationService } from '../../../trade/services/trade-observation.service';
 import { routes } from '../../../../app.routes';
-
-const emptyRuns: PageResponse<IngestionRun> = {
-  content: [],
-  page: { number: 0, size: 1, totalElements: 0, totalPages: 0 },
-};
 
 describe('HomePage', () => {
   beforeEach(async () => {
@@ -37,10 +30,7 @@ describe('HomePage', () => {
       ],
       providers: [
         provideRouter(routes),
-        {
-          provide: IngestionRunService,
-          useValue: { getAll: vi.fn(() => of(emptyRuns)) },
-        },
+        { provide: TradeObservationService, useValue: { getAggregateSet: vi.fn(() => of()) } },
       ],
     }).compileComponents();
   });

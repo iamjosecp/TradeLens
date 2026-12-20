@@ -37,6 +37,10 @@ describe('MainLayout', () => {
   function flushDashboardRequests(): void {
     http.expectOne('/api/v1/countries').flush([]);
     http.expectOne('/api/v1/products').flush([]);
+    flushOverview();
+  }
+
+  function flushOverview(): void {
     for (const groupBy of ['PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP']) {
       http
         .expectOne(
@@ -55,6 +59,22 @@ describe('MainLayout', () => {
         });
     }
   }
+
+  it('prefetches only the aggregate data on Home and reuses it on the dashboard', async () => {
+    const harness = await RouterTestingHarness.create('/');
+    flushOverview();
+    http.expectNone((request) => request.url === '/api/v1/ingestions');
+    http.expectNone('/api/v1/traders');
+    http.expectNone((request) => request.url === '/api/v1/traders/search');
+
+    await harness.navigateByUrl('/dashboard');
+    http.expectOne('/api/v1/countries').flush([]);
+    http.expectOne('/api/v1/products').flush([]);
+    http.expectNone((request) => request.url === '/api/v1/traders/aggregates');
+    harness.detectChanges();
+
+    expect(harness.routeNativeElement?.querySelector('app-trade-globe')).not.toBeNull();
+  });
 
   it('keeps one global header and shows contextual navigation on analysis routes', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
@@ -118,10 +138,6 @@ describe('MainLayout', () => {
     }
 
     await harness.navigateByUrl('/');
-    http.expectOne('/api/v1/ingestions?page=0&size=1').flush({
-      content: [],
-      page: { number: 0, size: 1, totalElements: 0, totalPages: 0 },
-    });
     harness.detectChanges();
 
     expect(harness.routeNativeElement?.querySelector('app-sidebar')).toBeNull();

@@ -1,6 +1,6 @@
 import { Service, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { catchError, forkJoin, map, of, Subject, switchMap, tap } from 'rxjs';
+import { catchError, map, of, Subject, switchMap, tap } from 'rxjs';
 
 import type { TradeObservationFilter } from '../../trade/models/trade-observation-filter';
 import { TradeObservationService } from '../../trade/services/trade-observation.service';
@@ -9,8 +9,6 @@ import type { DashboardAnalytics, DashboardView } from '../models/dashboard-anal
 type AnalyticsResult =
   | { readonly kind: 'success'; readonly data: DashboardAnalytics }
   | { readonly kind: 'error'; readonly error: unknown };
-
-const AGGREGATE_LIMIT = 500;
 
 @Service()
 export class DashboardFacade {
@@ -55,16 +53,7 @@ export class DashboardFacade {
           this.hasLoaded.set(true);
         }),
         switchMap((filters) =>
-          forkJoin({
-            periods: this.tradeService.getAggregates(filters, 'PERIOD', AGGREGATE_LIMIT),
-            partners: this.tradeService.getAggregates(filters, 'PARTNER', AGGREGATE_LIMIT),
-            products: this.tradeService.getAggregates(filters, 'PRODUCT', AGGREGATE_LIMIT),
-            relationships: this.tradeService.getAggregates(
-              filters,
-              'RELATIONSHIP',
-              AGGREGATE_LIMIT,
-            ),
-          }).pipe(
+          this.tradeService.getAggregateSet(filters).pipe(
             map((data): AnalyticsResult => ({ kind: 'success', data })),
             catchError((error: unknown) => of({ kind: 'error', error } as const)),
           ),
