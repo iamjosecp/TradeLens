@@ -77,7 +77,7 @@
     }
 
     <div class="grid min-w-0 items-start gap-8"
-      [class]="facade.view() === 'split' ? '2xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]' : ''">
+      [class]="facade.view() === 'split' ? 'min-[1150px]:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]' : ''">
       @if (facade.view() === 'map' || facade.view() === 'split') {
         <app-trade-flow-map [response]="facade.data()?.relationships ?? null" [loading]="facade.loading()"
           [hasError]="facade.error() !== null" (countrySelected)="selectReporter($event)" />

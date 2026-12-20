@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -28,7 +27,6 @@ export class CountryProfilePage {
   );
 
   constructor() {
-    const viewport = inject(ViewportScroller);
     inject(ActivatedRoute).paramMap.pipe(
       map((params) => params.get('countryId')),
       distinctUntilChanged(),
@@ -36,7 +34,6 @@ export class CountryProfilePage {
     ).subscribe((id) => {
       this.facade.selectCountry(id);
       this.loadTradeAnalysis();
-      viewport.scrollToPosition([0, 0]);
     });
     this.facade.loadCountries();
   }

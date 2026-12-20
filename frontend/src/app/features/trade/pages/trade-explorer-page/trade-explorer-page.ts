@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, type ParamMap, Router, RouterLink } from '@angular/router';
@@ -68,7 +67,6 @@ export class TradeExplorerPage {
   protected readonly productsError = signal(false);
 
   constructor() {
-    inject(ViewportScroller).scrollToPosition([0, 0]);
     this.loadCountries();
     this.loadProducts();
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
@@ -190,6 +188,7 @@ export class TradeExplorerPage {
       relativeTo: this.route,
       queryParams,
       replaceUrl: true,
+      scroll: 'manual',
     });
   }
 }

@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
@@ -73,7 +72,6 @@ export class ProductPage {
   private analysisPeriod: TradeObservationFilter = {};
 
   constructor() {
-    inject(ViewportScroller).scrollToPosition([0, 0]);
     this.facade.loadProducts();
     if (this.view === 'catalog') return;
 
@@ -139,7 +137,7 @@ export class ProductPage {
       from: this.fromDate() || null,
       to: this.toDate() || null,
     };
-    void this.router.navigate([], { relativeTo: this.route, queryParams });
+    void this.router.navigate([], { relativeTo: this.route, queryParams, scroll: 'manual' });
   }
 
   protected retryComparison(): void {

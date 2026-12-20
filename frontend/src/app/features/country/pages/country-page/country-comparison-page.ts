@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
@@ -34,7 +33,6 @@ export class CountryComparisonPage {
 
   constructor() {
     this.facade.loadCountries();
-    inject(ViewportScroller).scrollToPosition([0, 0]);
     this.route.queryParamMap.pipe(takeUntilDestroyed()).subscribe((params) => {
       this.facade.setComparisonCountries((params.get('compare') ?? '').split(',').filter(Boolean));
       this.loadComparison();
@@ -55,6 +53,7 @@ export class CountryComparisonPage {
       void this.router.navigate([], {
         relativeTo: this.route,
         queryParams: { compare: ids.join(',') },
+        scroll: 'manual',
       });
     });
   }

@@ -14,10 +14,10 @@
   </header>
 
   @if (selectedPartnerId() !== undefined && filterOptions().length) {
-    <label class="mt-3 grid max-w-md gap-1 text-label text-tl-muted">
+    <label class="mt-3 grid min-w-0 max-w-md grid-cols-[minmax(0,1fr)] gap-1 text-label text-tl-muted">
       {{ 'dashboard.partners.selectLabel' | transloco }}
       <select
-        class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+        class="min-h-10 w-full min-w-0 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
         (change)="selectPartner($event)"
       >
         <option value="" [selected]="!selectedPartnerId()">{{ 'dashboard.partners.selectPlaceholder' | transloco }}</option>

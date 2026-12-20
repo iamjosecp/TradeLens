@@ -1,4 +1,3 @@
-import { ViewportScroller } from '@angular/common';
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
@@ -41,7 +40,6 @@ export class CountryPage {
   protected readonly directoryPartners = this.loadAggregate('PARTNER');
 
   constructor() {
-    inject(ViewportScroller).scrollToPosition([0, 0]);
     this.facade.loadCountries();
   }
 
