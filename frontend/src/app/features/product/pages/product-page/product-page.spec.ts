@@ -9,7 +9,7 @@ import english from '../../../../../../public/i18n/en.json';
 import spanish from '../../../../../../public/i18n/es.json';
 import type { Country } from '../../../country/models/country';
 import type { Product } from '../../models/product';
-import { ProductExplorerFacade } from '../../services/product-explorer.facade';
+import { productRoutes } from '../../product.routes';
 import { ProductPage } from './product-page';
 
 describe('ProductPage', () => {
@@ -48,7 +48,10 @@ describe('ProductPage', () => {
         }),
       ],
       providers: [
-        provideRouter([{ path: 'products', component: ProductPage }]),
+        provideRouter([{
+          path: 'products',
+          children: productRoutes.map(({ loadComponent, ...route }) => ({ ...route, component: ProductPage })),
+        }]),
         provideHttpClient(),
         provideHttpClientTesting(),
       ],
@@ -65,34 +68,41 @@ describe('ProductPage', () => {
 
   it('loads the catalog without selecting a default product', async () => {
     const harness = await RouterTestingHarness.create('/products');
-    flushCatalog();
+    http.expectOne(productsUrl).flush(products);
+    const request = http.expectOne((candidate) => candidate.url === aggregatesUrl);
+    expect(request.request.params.get('groupBy')).toBe('PRODUCT');
+    request.flush({ content: [], truncated: false, limit: 500 });
+    http.expectNone(countriesUrl);
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Products');
     expect(harness.routeNativeElement?.querySelector('app-product-overview h1')).toBeNull();
     expect(TestBed.inject(Router).url).toBe('/products');
     expect(harness.routeNativeElement?.querySelectorAll('app-product-catalog li')).toHaveLength(2);
-    expect(
-      Array.from(harness.routeNativeElement?.querySelectorAll('#markets h2') ?? []).map((heading) =>
-        heading.textContent?.trim(),
-      ),
-    ).toEqual(['Compare products', 'Trade comparison by partner']);
+    expect(harness.routeNativeElement?.querySelector('app-product-breakdown')).not.toBeNull();
+    expect(harness.routeNativeElement?.querySelector('app-product-comparison')).toBeNull();
+    const search = harness.routeNativeElement?.querySelector('#product-search') as HTMLInputElement;
+    search.value = '090111';
+    search.dispatchEvent(new Event('input', { bubbles: true }));
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelectorAll('app-product-catalog li')).toHaveLength(1);
+    http.expectNone((candidate) => candidate.url === aggregatesUrl);
     harness.fixture.destroy();
   });
 
-  it('restores product and comparison codes from the URL without losing leading zeros', async () => {
+  it('restores comparison codes from the URL without opening a product profile', async () => {
     const harness = await RouterTestingHarness.create(
-      '/products?product=090111&compare=090111,090210',
+      '/products/compare?compare=090111,090210',
     );
     http.expectOne(productsUrl).flush(products);
     http.expectOne(countriesUrl).flush(countries);
-    http.expectOne(`${productsUrl}/090111`).flush(coffee);
+    const requests = http.match((request) => request.url === aggregatesUrl);
+    expect(requests.map(({ request }) => request.params.get('productId'))).toEqual(['090111', '090210']);
+    for (const request of requests) request.flush({ content: [], truncated: false, limit: 100 });
     await harness.fixture.whenStable();
     harness.detectChanges();
 
-    const facade = TestBed.inject(ProductExplorerFacade);
-    expect(facade.selectedProductId()).toBe('090111');
-    expect(facade.selectedProduct()?.id).toBe('090111');
-    expect(facade.comparisonProductIds()).toEqual(['090111', '090210']);
+    http.expectNone(`${productsUrl}/090111`);
+    expect(harness.routeNativeElement?.querySelector('app-product-overview')).toBeNull();
     const firstSearch = harness.routeNativeElement?.querySelector(
       '#product-comparison-search-first',
     ) as HTMLInputElement;
@@ -109,6 +119,11 @@ describe('ProductPage', () => {
     http.expectOne(productsUrl).flush(products);
     http.expectOne(countriesUrl).flush(countries);
     http.expectOne(`${productsUrl}/090111`).flush(coffee);
+    expect(TestBed.inject(Router).url).toBe('/products/090111');
+    const initial = http.match((request) => request.url === aggregatesUrl);
+    expect(initial).toHaveLength(4);
+    expect(initial.every(({ request }) => request.params.get('productId') === '090111')).toBe(true);
+    for (const request of initial) request.flush({ content: [], truncated: false, limit: 500 });
     await harness.fixture.whenStable();
     harness.detectChanges();
 
@@ -147,7 +162,7 @@ describe('ProductPage', () => {
   });
 
   it('compares two products through bounded partner aggregates', async () => {
-    const harness = await RouterTestingHarness.create('/products');
+    const harness = await RouterTestingHarness.create('/products/compare');
     flushCatalog();
     harness.detectChanges();
     const chooseComparisonProduct = async (inputId: string, code: string) => {
@@ -171,6 +186,7 @@ describe('ProductPage', () => {
       harness.routeNativeElement?.querySelectorAll('#markets button') ?? [],
     ).find((element) => element.textContent?.includes('Compare data')) as HTMLButtonElement;
     button.click();
+    await harness.fixture.whenStable();
     const requests = http.match((request) => request.url === aggregatesUrl);
     expect(requests).toHaveLength(2);
     expect(requests.map((request) => request.request.params.get('productId'))).toEqual([

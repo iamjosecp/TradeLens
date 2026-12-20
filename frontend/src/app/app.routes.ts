@@ -29,10 +29,8 @@ export const routes: Routes = [
             }
           : page.path === 'products'
             ? {
-                loadComponent: () =>
-                  import('./features/product/pages/product-page/product-page').then(
-                    ({ ProductPage }) => ProductPage,
-                  ),
+                loadChildren: () =>
+                  import('./features/product/product.routes').then(({ productRoutes }) => productRoutes),
               }
             : page.path === 'trade'
               ? {

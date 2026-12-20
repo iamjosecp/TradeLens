@@ -17,6 +17,7 @@ export class ProductSearch {
   readonly labelKey = input('products.search.label');
   readonly placeholderKey = input('products.search.placeholder');
   readonly productSelected = output<Product | null>();
+  readonly queryChanged = output<string>();
 
   protected readonly query = signal('');
   protected readonly isOpen = signal(false);
@@ -27,18 +28,17 @@ export class ProductSearch {
     return selectedProduct ? `${selectedProduct.id} · ${selectedProduct.name}` : this.query();
   });
   protected readonly results = computed(() => {
-    const query = normalize(this.query());
+    const query = this.query().trim();
     const products = this.products();
     const matches = query
-      ? products.filter((product) =>
-          normalize(`${product.id} ${product.name} ${product.description}`).includes(query),
-        )
+      ? products.filter((product) => matchesProduct(product, query))
       : products;
     return matches.slice(0, 8);
   });
 
   protected onInput(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);
+    this.queryChanged.emit(this.query());
     this.activeIndex.set(0);
     this.isOpen.set(true);
     this.productSelected.emit(null);
@@ -91,10 +91,15 @@ export class ProductSearch {
 
   protected clear(): void {
     this.query.set('');
+    this.queryChanged.emit('');
     this.activeIndex.set(0);
     this.isOpen.set(false);
     this.productSelected.emit(null);
   }
+}
+
+export function matchesProduct(product: Product, query: string): boolean {
+  return normalize(`${product.id} ${product.name} ${product.description}`).includes(normalize(query.trim()));
 }
 
 function normalize(value: string): string {

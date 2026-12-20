@@ -1,4 +1,5 @@
 import { Service, computed, inject, signal } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { catchError, forkJoin, map, of, switchMap, tap, Subject } from 'rxjs';
 
 import type { TradeAggregateResponse, TradeAggregationDimension } from '../../trade/models/trade-aggregate';
@@ -78,6 +79,7 @@ export class ProductExplorerFacade {
             catchError((error: unknown) => of({ kind: 'error', error } as const)),
           ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.productsLoading.set(false);
@@ -108,6 +110,7 @@ export class ProductExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.productLoading.set(false);
@@ -131,6 +134,7 @@ export class ProductExplorerFacade {
             catchError((error: unknown) => of({ kind: 'error', error } as const)),
           ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.aggregatesLoading.set(false);
@@ -162,6 +166,7 @@ export class ProductExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.aggregatesLoading.set(false);
@@ -194,6 +199,7 @@ export class ProductExplorerFacade {
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
+        takeUntilDestroyed(),
       )
       .subscribe((result) => {
         this.comparisonLoading.set(false);

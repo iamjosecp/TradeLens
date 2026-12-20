@@ -51,13 +51,16 @@ export class Sidebar {
   readonly context = input.required<ContextualNavigation>();
   readonly pagePath = input.required<string>();
 
-  private readonly countryPath = computed(
+  private readonly childPath = computed(
     () => this.router.parseUrl(this.currentUrl()).root.children[PRIMARY_OUTLET]?.segments[1]?.path,
+  );
+  protected readonly sectionLinksArePages = computed(
+    () => this.pagePath() === 'countries' || this.pagePath() === 'products',
   );
 
   protected readonly activeItemId = computed(() => {
-    if (this.pagePath() === 'countries') {
-      const path = this.countryPath();
+    if (this.sectionLinksArePages()) {
+      const path = this.childPath();
       return path === 'compare' ? 'comparison' : path ? 'profile' : 'directory';
     }
     const fragment = this.router.parseUrl(this.currentUrl()).fragment;
@@ -66,9 +69,9 @@ export class Sidebar {
 
   protected linkFor(id: string): string[] {
     const base = ['/', this.pagePath()];
-    if (this.pagePath() !== 'countries') return base;
+    if (!this.sectionLinksArePages()) return base;
     if (id === 'comparison') return [...base, 'compare'];
-    if (id === 'profile') return [...base, this.activeItemId() === 'profile' ? this.countryPath()! : 'profile'];
+    if (id === 'profile') return [...base, this.activeItemId() === 'profile' ? (this.childPath() ?? 'profile') : 'profile'];
     return base;
   }
 }

@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output } f
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { LanguageService } from '../../../../core/services/language.service';
+import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 import type { Country } from '../../../country/models/country';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 import type { ProductComparisonAggregates } from '../../services/product-explorer.facade';
@@ -16,7 +17,7 @@ interface ComparisonRow {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe],
+  imports: [CountryFlag, TranslocoPipe],
   selector: 'app-product-comparison',
   templateUrl: './product-comparison.html',
   host: { class: 'block' },
@@ -50,6 +51,12 @@ export class ProductComparison {
     if (value === null) return '—';
     const locale = this.language.language() === 'es' ? 'es-ES' : 'en-GB';
     return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
+  }
+
+  protected relativeWidth(value: number, comparison: number | undefined): number | null {
+    if (comparison === undefined || value < 0 || comparison < 0) return null;
+    const maximum = Math.max(value, comparison);
+    return maximum ? value / maximum * 100 : null;
   }
 
   private makeRows(): ComparisonRow[] {

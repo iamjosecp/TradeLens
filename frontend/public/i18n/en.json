@@ -328,6 +328,12 @@
     }
   },
   "products": {
+    "navigation": {
+      "catalogGuide": "Find products by name or HS/CN code. Open a product to see its trade history, partners and geographic relationships.",
+      "backToCatalog": "Back to the product catalog",
+      "analysisTitle": "Trade across the catalog",
+      "analysisGuide": "Explore product groups in the available aggregate data. The catalog search narrows the list."
+    },
     "title": "Products",
     "subtitle": "Understand the goods moving through global markets.",
     "product": "Product",
@@ -367,7 +373,9 @@
       "title": "Compare products",
       "resultsTitle": "Trade comparison by partner",
       "description": "Values align only when partner, source, frequency, trade flow, and indicator match. Missing records stay missing.",
-      "selectorHint": "Choose two products to compare their trade partners using the period applied in the analysis.",
+      "selectorHint": "Choose two products and an optional date range to compare their trade partners.",
+      "incompatibleLevels": "Choose products with the same HS/CN code length to compare the same classification level.",
+      "barGuide": "The bars compare values within each row, for the same partner and trade series.",
       "firstProduct": "First product",
       "secondProduct": "Second product",
       "compare": "Compare data",

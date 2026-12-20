@@ -65,9 +65,9 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.products',
       items: [
-        { id: 'catalog', labelKey: 'navigation.sections.productCatalog', icon: 'package-search' },
-        { id: 'product-profile', labelKey: 'navigation.sections.productProfile', icon: 'package' },
-        { id: 'markets', labelKey: 'navigation.sections.leadingMarkets', icon: 'chart' },
+        { id: 'directory', labelKey: 'navigation.sections.productCatalog', icon: 'package-search' },
+        { id: 'profile', labelKey: 'navigation.sections.productProfile', icon: 'package' },
+        { id: 'comparison', labelKey: 'products.comparison.title', icon: 'scale' },
       ],
     },
   },
@@ -90,6 +90,7 @@ const HOME_PAGE = APPLICATION_PAGES[0]!;
 
 export function resolveApplicationPage(url: string): ApplicationPage {
   const pathname = url.split(/[?#]/, 1)[0].replace(/^\/+|\/+$/g, '');
-  const pagePath = pathname.startsWith('countries/') ? 'countries' : pathname;
+  const [base] = pathname.split('/');
+  const pagePath = base === 'countries' || base === 'products' ? base : pathname;
   return APPLICATION_PAGES.find((page) => page.path === pagePath) ?? HOME_PAGE;
 }

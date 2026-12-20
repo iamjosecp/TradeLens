@@ -30,6 +30,7 @@
       </p>
     }
     @if (rows().length) {
+      <p class="mb-3 text-sm text-tl-muted">{{ 'products.comparison.barGuide' | transloco }}</p>
       <div class="min-w-0 overflow-x-auto">
         <table class="w-full min-w-[42rem] border-collapse text-sm">
           <caption class="sr-only">{{ 'products.comparison.tableCaption' | transloco }}</caption>
@@ -45,6 +46,7 @@
             @for (row of rows(); track row.key) {
               <tr class="border-b border-tl-border align-top">
                 <th scope="row" class="max-w-[18rem] px-2 py-3 text-left font-medium text-tl-text">
+                  <app-country-flag class="me-1" [code]="row.partnerId" />
                   {{ partnerName(row.partnerId) }}
                 </th>
                 <td class="px-2 py-3">
@@ -58,6 +60,12 @@
                 <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
                   @if (row.left; as left) {
                     {{ formatValue(left.value) }}
+                    @let width = relativeWidth(left.value, row.right?.value);
+                    @if (width !== null) {
+                      <span aria-hidden="true" class="mt-1 ms-auto block w-24 max-w-full">
+                        <span class="block h-1 rounded-sm bg-tl-blue" [style.width.%]="width"></span>
+                      </span>
+                    }
                   } @else {
                     <span [attr.aria-label]="'products.comparison.noMatchingRecords' | transloco">—</span>
                   }
@@ -65,6 +73,12 @@
                 <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
                   @if (row.right; as right) {
                     {{ formatValue(right.value) }}
+                    @let width = relativeWidth(right.value, row.left?.value);
+                    @if (width !== null) {
+                      <span aria-hidden="true" class="mt-1 ms-auto block w-24 max-w-full">
+                        <span class="block h-1 rounded-sm bg-tl-purple" [style.width.%]="width"></span>
+                      </span>
+                    }
                   } @else {
                     <span [attr.aria-label]="'products.comparison.noMatchingRecords' | transloco">—</span>
                   }

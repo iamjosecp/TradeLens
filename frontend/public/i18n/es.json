@@ -328,6 +328,12 @@
     }
   },
   "products": {
+    "navigation": {
+      "catalogGuide": "Busca productos por nombre o código HS/CN. Abre un producto para consultar su evolución, socios y relaciones comerciales.",
+      "backToCatalog": "Volver al catálogo de productos",
+      "analysisTitle": "Comercio en el catálogo",
+      "analysisGuide": "Explora los grupos de productos en los datos agrupados disponibles. La búsqueda filtra la lista del catálogo."
+    },
     "title": "Productos",
     "subtitle": "Analiza los bienes que circulan por los mercados globales.",
     "product": "Producto",
@@ -367,7 +373,9 @@
       "title": "Comparar productos",
       "resultsTitle": "Comercio comparado por socio",
       "description": "Los valores se alinean solo cuando coinciden el socio, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
-      "selectorHint": "Selecciona dos productos para comparar sus socios comerciales usando el mismo periodo aplicado en el análisis.",
+      "selectorHint": "Elige dos productos y, si lo necesitas, un intervalo de fechas para comparar sus socios comerciales.",
+      "incompatibleLevels": "Elige códigos HS/CN de la misma longitud para comparar productos del mismo nivel de clasificación.",
+      "barGuide": "Las barras comparan los valores dentro de cada fila, para el mismo socio y la misma serie comercial.",
       "firstProduct": "Primer producto",
       "secondProduct": "Segundo producto",
       "compare": "Comparar datos",
