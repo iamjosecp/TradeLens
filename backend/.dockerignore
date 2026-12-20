@@ -1,0 +1,12 @@
+# Archivos generados por Maven
+target/
+
+# Configuración de editores
+.idea/
+.vscode/
+*.iml
+
+# Archivos locales que pueden contener secretos
+.env
+.env.*
+!.env.example
