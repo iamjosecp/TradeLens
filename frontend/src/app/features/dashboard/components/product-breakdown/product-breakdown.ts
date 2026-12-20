@@ -14,7 +14,7 @@ import { LanguageService } from '../../../../core/services/language.service';
 import { ThemeService } from '../../../../core/services/theme.service';
 import type { Product } from '../../../product/models/product';
 import type { TradeAggregate, TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
-import { aggregateSeriesFor, rowsForAggregateSeries } from '../../models/aggregate-series';
+import { rowsForAggregateSeries } from '../../models/aggregate-series';
 import { EChartsCanvas } from '../echarts-canvas/echarts-canvas';
 import { TradeSeriesPicker } from '../trade-series-picker/trade-series-picker';
 
@@ -32,10 +32,16 @@ export class ProductBreakdown {
   readonly products = input<readonly Product[]>([]);
   readonly loading = input(false);
   readonly hasError = input(false);
+  readonly selectedProductId = input<string>();
   readonly productSelected = output<string>();
 
   protected readonly seriesKey = signal('');
-  protected readonly selectedProductId = signal('');
+  protected readonly filterOptions = computed(() => {
+    const ids = this.products().map(({ id }) => id);
+    const selected = this.selectedProductId();
+    if (selected && !ids.includes(selected)) ids.push(selected);
+    return ids;
+  });
 
   private readonly themeService = inject(ThemeService);
   private readonly languageService = inject(LanguageService);
@@ -67,9 +73,7 @@ export class ProductBreakdown {
   }
 
   protected selectProduct(event: Event): void {
-    const id = (event.target as HTMLSelectElement).value;
-    this.selectedProductId.set(id);
-    if (id) this.productSelected.emit(id);
+    this.productSelected.emit((event.target as HTMLSelectElement).value);
   }
 
   private token(name: string, fallback: string): string {

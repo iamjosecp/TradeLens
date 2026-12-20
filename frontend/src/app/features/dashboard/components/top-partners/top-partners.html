@@ -13,6 +13,21 @@
     }
   </header>
 
+  @if (selectedPartnerId() !== undefined && filterOptions().length) {
+    <label class="mt-3 grid max-w-md gap-1 text-label text-tl-muted">
+      {{ 'dashboard.partners.selectLabel' | transloco }}
+      <select
+        class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
+        (change)="selectPartner($event)"
+      >
+        <option value="" [selected]="!selectedPartnerId()">{{ 'dashboard.partners.selectPlaceholder' | transloco }}</option>
+        @for (id of filterOptions(); track id) {
+          <option [value]="id" [selected]="selectedPartnerId() === id">{{ partnerLabel(id) }}</option>
+        }
+      </select>
+    </label>
+  }
+
   @if (loading()) {
     <p class="m-0 py-5 text-sm text-tl-muted" role="status" aria-live="polite">
       {{ 'common.loading' | transloco }}
@@ -28,21 +43,6 @@
       </p>
     }
     <div class="grid gap-3 py-3">
-      <label class="grid max-w-md gap-1 text-label text-tl-muted">
-        {{ 'dashboard.partners.selectLabel' | transloco }}
-        <select
-          class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-tl-primary"
-          [value]="selectedPartnerId()"
-          (change)="selectPartner($event)"
-        >
-          <option value="">{{ 'dashboard.partners.selectPlaceholder' | transloco }}</option>
-          @for (row of rows(); track row.partnerId) {
-            @if (row.partnerId; as partnerId) {
-              <option [value]="partnerId">{{ partnerLabel(partnerId) }}</option>
-            }
-          }
-        </select>
-      </label>
       <app-echarts-canvas
         [options]="chartOptions()"
         [ariaLabel]="'dashboard.partners.chartLabel' | transloco: { count: chartAriaLabel() }"

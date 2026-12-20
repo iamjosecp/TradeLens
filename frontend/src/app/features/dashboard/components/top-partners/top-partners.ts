@@ -15,7 +15,7 @@ import { ThemeService } from '../../../../core/services/theme.service';
 import { countryFlagUrl } from '../../../../shared/country-flag/country-flag-url';
 import type { Country } from '../../../country/models/country';
 import type { TradeAggregate, TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
-import { aggregateSeriesFor, rowsForAggregateSeries } from '../../models/aggregate-series';
+import { rowsForAggregateSeries } from '../../models/aggregate-series';
 import { EChartsCanvas } from '../echarts-canvas/echarts-canvas';
 import { TradeSeriesPicker } from '../trade-series-picker/trade-series-picker';
 
@@ -31,10 +31,16 @@ export class TopPartners {
   readonly countries = input<readonly Country[]>([]);
   readonly loading = input(false);
   readonly hasError = input(false);
+  readonly selectedPartnerId = input<string>();
   readonly partnerSelected = output<string>();
 
   protected readonly seriesKey = signal('');
-  protected readonly selectedPartnerId = signal('');
+  protected readonly filterOptions = computed(() => {
+    const ids = this.countries().map(({ id }) => id);
+    const selected = this.selectedPartnerId();
+    if (selected && !ids.includes(selected)) ids.push(selected);
+    return ids;
+  });
 
   private readonly themeService = inject(ThemeService);
   private readonly languageService = inject(LanguageService);
@@ -66,9 +72,7 @@ export class TopPartners {
   }
 
   protected selectPartner(event: Event): void {
-    const id = (event.target as HTMLSelectElement).value;
-    this.selectedPartnerId.set(id);
-    if (id) this.partnerSelected.emit(id);
+    this.partnerSelected.emit((event.target as HTMLSelectElement).value);
   }
 
   private token(name: string, fallback: string): string {

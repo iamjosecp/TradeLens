@@ -52,7 +52,7 @@
             {{ 'common.retry' | transloco }}
           </button>
         </div>
-      } @else if (facade.hasNoResults()) {
+      } @else if (facade.hasNoResults() && facade.view() !== 'analytics' && facade.view() !== 'split') {
         <p class="m-0 border-y border-tl-border py-6 text-sm text-tl-muted" role="status">{{ 'dashboard.empty' | transloco }}</p>
       } @else if (facade.data(); as data) {
         @switch (facade.view()) {
@@ -74,8 +74,8 @@
             <section id="trends" class="provisional-section grid min-w-0 gap-8 scroll-mt-6">
               <app-trade-trend-chart [response]="data.periods" />
               <div class="grid min-w-0 gap-8 lg:grid-cols-2">
-                <app-top-partners [response]="data.partners" [countries]="countries()" (partnerSelected)="selectPartner($event)" />
-                <app-product-breakdown [response]="data.products" [products]="products()" (productSelected)="selectProduct($event)" />
+                <app-top-partners [response]="data.partners" [countries]="countries()" [selectedPartnerId]="facade.filters().partnerId ?? ''" (partnerSelected)="selectPartner($event)" />
+                <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="facade.filters().productId ?? ''" (productSelected)="selectProduct($event)" />
               </div>
             </section>
           }
@@ -86,8 +86,8 @@
               </section>
               <section id="trends" class="provisional-section grid min-w-0 content-start gap-8 scroll-mt-6">
                 <app-trade-trend-chart [response]="data.periods" />
-                <app-top-partners [response]="data.partners" [countries]="countries()" (partnerSelected)="selectPartner($event)" />
-                <app-product-breakdown [response]="data.products" [products]="products()" (productSelected)="selectProduct($event)" />
+                <app-top-partners [response]="data.partners" [countries]="countries()" [selectedPartnerId]="facade.filters().partnerId ?? ''" (partnerSelected)="selectPartner($event)" />
+                <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="facade.filters().productId ?? ''" (productSelected)="selectProduct($event)" />
               </section>
             </div>
           }

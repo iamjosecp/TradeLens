@@ -72,11 +72,11 @@ export class DashboardPage {
   }
 
   selectPartner(partnerId: string): void {
-    this.facade.applyFilters({ ...this.facade.filters(), partnerId });
+    this.facade.applyFilters({ ...this.facade.filters(), partnerId: partnerId || undefined });
   }
 
   selectProduct(productId: string): void {
-    this.facade.applyFilters({ ...this.facade.filters(), productId });
+    this.facade.applyFilters({ ...this.facade.filters(), productId: productId || undefined });
   }
 
   retryCatalogs(): void {

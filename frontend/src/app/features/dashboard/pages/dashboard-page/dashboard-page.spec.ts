@@ -57,9 +57,11 @@ describe('DashboardPage', () => {
     http.expectOne('/api/v1/countries').flush([
       { id: 'FR', name: 'France', description: 'Example reporter' },
       { id: 'DE', name: 'Germany', description: 'Example partner' },
+      { id: 'PE', name: 'Peru', description: 'Example partner' },
     ]);
     http.expectOne('/api/v1/products').flush([
       { id: '090111', name: 'Coffee', description: 'Example HS item' },
+      { id: '0804', name: 'Fruit', description: 'Example HS item' },
     ]);
     for (const groupBy of ['PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP'] as const) {
       http.expectOne((request) => request.url === '/api/v1/traders/aggregates' && request.params.get('groupBy') === groupBy)
@@ -134,5 +136,40 @@ describe('DashboardPage', () => {
       request.flush(responseFor(groupBy));
     }
     fixture.detectChanges();
+  });
+
+  it('lets users switch or clear chart filters even when the previous query returned no bars', () => {
+    flushInitialRequests();
+    fixture.componentInstance.facade.setView('analytics');
+    fixture.detectChanges();
+    const changeFilter = (chart: string, value: string): void => {
+      const select = fixture.nativeElement.querySelector(`${chart} label select`) as HTMLSelectElement;
+      expect(Array.from(select.options, (option) => option.value)).toContain(value);
+      select.value = value;
+      select.dispatchEvent(new Event('change', { bubbles: true }));
+      fixture.detectChanges();
+    };
+    const flushQuery = (partnerId: string | null, productId: string | null): void => {
+      const requests = http.match((request) => request.url === '/api/v1/traders/aggregates');
+      expect(requests).toHaveLength(4);
+      for (const request of requests) {
+        expect(request.request.params.get('partnerId')).toBe(partnerId);
+        expect(request.request.params.get('productId')).toBe(productId);
+        request.flush({ content: [], truncated: false, limit: 500 });
+      }
+      fixture.detectChanges();
+    };
+
+    changeFilter('app-top-partners', 'PE');
+    flushQuery('PE', null);
+    expect(fixture.nativeElement.querySelector('app-top-partners select')?.value).toBe('PE');
+    changeFilter('app-top-partners', 'DE');
+    flushQuery('DE', null);
+    changeFilter('app-product-breakdown', '0804');
+    flushQuery('DE', '0804');
+    changeFilter('app-product-breakdown', '090111');
+    flushQuery('DE', '090111');
+    changeFilter('app-top-partners', '');
+    flushQuery(null, '090111');
   });
 });

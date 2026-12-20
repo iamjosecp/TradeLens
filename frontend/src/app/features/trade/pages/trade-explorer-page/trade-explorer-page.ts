@@ -76,7 +76,7 @@ export class TradeExplorerPage {
   }
 
   protected selectChartProduct(productId: string): void {
-    this.applyFilters({ ...this.facade.filters(), productId });
+    this.applyFilters({ ...this.facade.filters(), productId: productId || undefined });
   }
 
   resetFilters(): void {

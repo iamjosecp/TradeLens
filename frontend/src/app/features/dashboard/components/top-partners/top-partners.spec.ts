@@ -109,6 +109,8 @@ describe('TopPartners', () => {
   });
 
   it('uses country names in the selector and emits the chosen country identifier', () => {
+    fixture.componentRef.setInput('selectedPartnerId', '');
+    fixture.detectChanges();
     const selected = vi.fn<(id: string) => void>();
     fixture.componentInstance.partnerSelected.subscribe(selected);
     const labels = fixture.nativeElement.querySelectorAll('label') as NodeListOf<HTMLLabelElement>;
@@ -117,7 +119,7 @@ describe('TopPartners', () => {
     );
     const select = partnerLabel?.querySelector('select') as HTMLSelectElement;
     expect(Array.from(select.options, (option) => option.textContent?.trim())).toEqual([
-      'Select a partner to filter',
+      'All partners',
       'Germany',
       'Peru',
     ]);

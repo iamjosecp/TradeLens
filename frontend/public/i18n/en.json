@@ -210,7 +210,7 @@
       "title": "Top trading partners",
       "description": "Leading partner economies in the selected compatible series.",
       "selectLabel": "Filter by a partner",
-      "selectPlaceholder": "Select a partner to filter",
+      "selectPlaceholder": "All partners",
       "chartLabel": "Top trading partners · {{count}} economies",
       "loadError": "Trading partners could not be loaded.",
       "empty": "No partner aggregates match this query."
@@ -219,7 +219,7 @@
       "title": "Product trade by group",
       "description": "Leading HS product groups in the selected compatible series.",
       "selectLabel": "Filter by a product",
-      "selectPlaceholder": "Select a product to filter",
+      "selectPlaceholder": "All products",
       "chartLabel": "Leading HS product groups · {{count}} categories",
       "loadError": "Product groups could not be loaded.",
       "empty": "No product aggregates match this query."

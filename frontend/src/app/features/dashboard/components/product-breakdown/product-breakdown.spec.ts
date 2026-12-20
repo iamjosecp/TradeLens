@@ -109,6 +109,8 @@ describe('ProductBreakdown', () => {
   });
 
   it('uses product names and codes and emits the selected product identifier', () => {
+    fixture.componentRef.setInput('selectedProductId', '');
+    fixture.detectChanges();
     const selected = vi.fn<(id: string) => void>();
     fixture.componentInstance.productSelected.subscribe(selected);
     const labels = fixture.nativeElement.querySelectorAll('label') as NodeListOf<HTMLLabelElement>;
@@ -118,7 +120,7 @@ describe('ProductBreakdown', () => {
     const select = selectLabel?.querySelector('select') as HTMLSelectElement;
 
     expect(Array.from(select.options, (option) => option.textContent?.trim())).toEqual([
-      'Select a product to filter',
+      'All products',
       'Coffee (0901)',
       'Wheat (1001)',
     ]);

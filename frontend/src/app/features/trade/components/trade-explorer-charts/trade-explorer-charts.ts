@@ -38,7 +38,7 @@ type ChartState =
         @case ('ready') {
           <div class="grid min-w-0 gap-8 xl:grid-cols-2">
             <app-trade-trend-chart [response]="data.periods" />
-            <app-product-breakdown [response]="data.products" [products]="products()"
+            <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="filters().productId ?? ''"
               (productSelected)="productSelected.emit($event)" />
           </div>
         }
