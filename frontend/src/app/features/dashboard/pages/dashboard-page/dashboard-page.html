@@ -1,19 +1,27 @@
-<div class="grid w-full min-w-0 gap-7">
-  <section id="overview" class="grid gap-5 border-b border-tl-border pb-5">
-    <header class="max-w-[52rem]">
-      <p class="mb-2 mt-0 font-mono text-meta uppercase tracking-[0.12em] text-tl-primary">
-        {{ 'dashboard.eyebrow' | transloco }}
-      </p>
-      <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
-        {{ 'dashboard.title' | transloco }}
-      </h1>
-      <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'dashboard.subtitle' | transloco }}</p>
-    </header>
-    <app-dashboard-view-selector [view]="facade.view()" (viewChange)="facade.setView($event)" />
-    @if (facade.hasTruncatedData()) {
-      <p class="m-0 text-meta text-tl-muted" role="status">{{ 'dashboard.aggregate.truncated' | transloco: { limit: 500 } }}</p>
-    }
-  </section>
+<div class="grid w-full min-w-0 gap-8">
+  <header class="max-w-[72ch]">
+    <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+      {{ 'dashboard.title' | transloco }}
+    </h1>
+    <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'dashboard.subtitle' | transloco }}</p>
+  </header>
+
+  <ng-template appSidebarPanel>
+    <section id="filters" class="min-w-0 scroll-mt-6">
+      @if (catalogsLoading()) {
+        <p class="m-0 py-4 text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
+      } @else {
+        <app-trade-filters
+          [compact]="true"
+          [countries]="countries()"
+          [products]="products()"
+          [filters]="facade.filters()"
+          (filtersApplied)="applyFilters($event)"
+          (filtersReset)="resetFilters()"
+        />
+      }
+    </section>
+  </ng-template>
 
   @if (catalogsError()) {
     <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-3" role="alert">
@@ -24,75 +32,83 @@
     </div>
   }
 
-  <div class="min-w-0">
-    <ng-template appSidebarPanel>
-      <section id="filters" class="min-w-0 scroll-mt-6">
-        @if (catalogsLoading()) {
-          <p class="m-0 py-4 text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
-        } @else {
-          <app-trade-filters
-            [compact]="true"
-            [countries]="countries()"
-            [products]="products()"
-            [filters]="facade.filters()"
-            (filtersApplied)="applyFilters($event)"
-            (filtersReset)="resetFilters()"
-          />
+  <section id="coverage" class="grid gap-3 border-y border-tl-border py-5" aria-labelledby="dashboard-coverage-title">
+    <h2 id="dashboard-coverage-title" class="m-0 text-section font-semibold text-tl-text">
+      {{ 'dashboard.coverage.title' | transloco }}
+    </h2>
+    <p class="m-0 max-w-[72ch] text-sm text-tl-muted">{{ 'dashboard.coverage.description' | transloco }}</p>
+    @if (coverage().length) {
+      <dl class="m-0 grid gap-4 sm:grid-cols-3 sm:divide-x sm:divide-tl-border">
+        @for (metric of coverage(); track metric.key) {
+          <div class="min-w-0 sm:ps-4 sm:first:ps-0">
+            <dt class="text-sm text-tl-muted">{{ ('dashboard.coverage.' + metric.key) | transloco }}</dt>
+            <dd class="m-0 mt-1 font-mono text-2xl font-semibold tabular-nums text-tl-text">{{ metric.value }}</dd>
+          </div>
         }
-      </section>
-    </ng-template>
+      </dl>
+    }
+    @if (facade.hasTruncatedData()) {
+      <p class="m-0 text-meta text-tl-muted" role="status">{{ 'dashboard.aggregate.truncated' | transloco: { limit: 500 } }}</p>
+    }
+  </section>
 
-    <main class="grid min-w-0 content-start gap-8">
-      @if (facade.loading()) {
-        <p class="m-0 py-6 text-sm text-tl-muted" role="status" aria-live="polite">{{ 'common.loading' | transloco }}</p>
-      } @else if (facade.error()) {
-        <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-4" role="alert">
-          <p class="m-0 text-sm text-tl-muted">{{ 'dashboard.loadError' | transloco }}</p>
-          <button class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary" type="button" (click)="facade.load()">
-            {{ 'common.retry' | transloco }}
-          </button>
-        </div>
-      } @else if (facade.hasNoResults() && facade.view() !== 'analytics' && facade.view() !== 'split') {
-        <p class="m-0 border-y border-tl-border py-6 text-sm text-tl-muted" role="status">{{ 'dashboard.empty' | transloco }}</p>
-      } @else if (facade.data(); as data) {
-        @switch (facade.view()) {
-          @case ('map') {
-            <section id="flows" class="provisional-section scroll-mt-6">
-              <app-trade-flow-map [response]="data.relationships" (countrySelected)="selectReporter($event)" />
-            </section>
+  <section id="visualizations" class="grid min-w-0 gap-5" aria-labelledby="dashboard-analysis-title">
+    <header>
+      <h2 id="dashboard-analysis-title" class="m-0 text-section font-semibold text-tl-text">
+        {{ 'dashboard.analysisTitle' | transloco }}
+      </h2>
+      <p class="mb-0 mt-2 max-w-[72ch] text-sm text-tl-muted">{{ 'dashboard.analysisGuide' | transloco }}</p>
+    </header>
+    <app-dashboard-view-selector [view]="facade.view()" (viewChange)="facade.setView($event)" />
+    <app-trade-active-filters
+      [filters]="facade.filters()" [countries]="countries()" [products]="products()"
+      (filterRemoved)="removeFilter($event)" (filtersCleared)="resetFilters()"
+    />
+
+    @if (facade.error()) {
+      <div class="flex flex-wrap items-center justify-between gap-3 border-y border-tl-border py-4" role="alert">
+        <p class="m-0 text-sm text-tl-muted">{{ 'dashboard.loadError' | transloco }}</p>
+        <button class="border-b border-tl-primary pb-0.5 text-sm font-medium text-tl-primary" type="button" (click)="facade.load()">
+          {{ 'common.retry' | transloco }}
+        </button>
+      </div>
+    } @else if (facade.hasNoResults()) {
+      <p class="m-0 text-sm text-tl-muted" role="status">{{ 'dashboard.empty' | transloco }}</p>
+    }
+
+    <div class="grid min-w-0 items-start gap-8"
+      [class]="facade.view() === 'split' ? '2xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]' : ''">
+      @if (facade.view() === 'map' || facade.view() === 'split') {
+        <app-trade-flow-map [response]="facade.data()?.relationships ?? null" [loading]="facade.loading()"
+          [hasError]="facade.error() !== null" (countrySelected)="selectReporter($event)" />
+      } @else if (facade.view() === 'globe') {
+        <section class="grid min-w-0 gap-4" aria-labelledby="dashboard-globe-title">
+          <header class="w-full border-b border-tl-border pb-3">
+            <h3 id="dashboard-globe-title" class="m-0 text-section font-semibold text-tl-text">{{ 'dashboard.globe.title' | transloco }}</h3>
+            <p class="mb-0 mt-1 text-sm text-tl-muted">{{ 'dashboard.globe.description' | transloco }}</p>
+          </header>
+          @if (facade.data()?.relationships.content; as relationships) {
+            @if (relationships.length) {
+              <app-trade-globe class="block min-w-0" [wide]="true" [relationships]="relationships" />
+            } @else {
+              <p class="m-0 text-sm text-tl-muted">{{ 'dashboard.globe.empty' | transloco }}</p>
+            }
           }
-          @case ('globe') {
-            <section id="flows" class="provisional-section grid min-w-0 gap-4 scroll-mt-6">
-              <header class="w-full border-b border-tl-border pb-3">
-                <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'dashboard.globe.title' | transloco }}</h2>
-                <p class="mb-0 mt-1 text-sm text-tl-muted">{{ 'dashboard.globe.description' | transloco }}</p>
-              </header>
-              <app-trade-globe class="block min-w-0" [wide]="true" [relationships]="data.relationships.content" />
-            </section>
-          }
-          @case ('analytics') {
-            <section id="trends" class="provisional-section grid min-w-0 gap-8 scroll-mt-6">
-              <app-trade-trend-chart [response]="data.periods" />
-              <div class="grid min-w-0 gap-8 lg:grid-cols-2">
-                <app-top-partners [response]="data.partners" [countries]="countries()" [selectedPartnerId]="facade.filters().partnerId ?? ''" (partnerSelected)="selectPartner($event)" />
-                <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="facade.filters().productId ?? ''" (productSelected)="selectProduct($event)" />
-              </div>
-            </section>
-          }
-          @case ('split') {
-            <div class="grid min-w-0 gap-8 2xl:grid-cols-[minmax(0,1.15fr)_minmax(20rem,0.85fr)]">
-              <section id="flows" class="provisional-section min-w-0 scroll-mt-6">
-                <app-trade-flow-map [response]="data.relationships" (countrySelected)="selectReporter($event)" />
-              </section>
-              <section id="trends" class="provisional-section grid min-w-0 content-start gap-8 scroll-mt-6">
-                <app-trade-trend-chart [response]="data.periods" />
-                <app-top-partners [response]="data.partners" [countries]="countries()" [selectedPartnerId]="facade.filters().partnerId ?? ''" (partnerSelected)="selectPartner($event)" />
-                <app-product-breakdown [response]="data.products" [products]="products()" [selectedProductId]="facade.filters().productId ?? ''" (productSelected)="selectProduct($event)" />
-              </section>
-            </div>
-          }
-        }
+        </section>
       }
-    </main>
-  </div>
+      <app-trade-trend-chart [response]="facade.data()?.periods ?? null" [loading]="facade.loading()"
+        [hasError]="facade.error() !== null" />
+    </div>
+
+    @if (facade.view() === 'analytics' || facade.view() === 'split') {
+      <div class="grid min-w-0 gap-8 lg:grid-cols-2">
+        <app-top-partners [response]="facade.data()?.partners ?? null" [countries]="countries()"
+          [loading]="facade.loading()" [hasError]="facade.error() !== null"
+          [selectedPartnerId]="facade.filters().partnerId ?? ''" (partnerSelected)="selectPartner($event)" />
+        <app-product-breakdown [response]="facade.data()?.products ?? null" [products]="products()"
+          [loading]="facade.loading()" [hasError]="facade.error() !== null"
+          [selectedProductId]="facade.filters().productId ?? ''" (productSelected)="selectProduct($event)" />
+      </div>
+    }
+  </section>
 </div>

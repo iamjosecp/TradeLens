@@ -39,9 +39,9 @@ export const APPLICATION_PAGES: readonly ApplicationPage[] = [
     contextualNavigation: {
       titleKey: 'navigation.sections.dashboard',
       items: [
-        { id: 'overview', labelKey: 'navigation.sections.dashboardOverview', icon: 'globe' },
-        { id: 'flows', labelKey: 'navigation.sections.tradeFlows', icon: 'arrows' },
-        { id: 'trends', labelKey: 'navigation.sections.trendsAndRankings', icon: 'chart' },
+        { id: 'coverage', labelKey: 'dashboard.coverage.title', icon: 'globe' },
+        { id: 'filters', labelKey: 'navigation.sections.tradeFilters', icon: 'filter' },
+        { id: 'visualizations', labelKey: 'dashboard.analysisTitle', icon: 'chart' },
       ],
     },
   },

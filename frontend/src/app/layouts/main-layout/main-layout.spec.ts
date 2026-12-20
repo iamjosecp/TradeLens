@@ -4,11 +4,16 @@ import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../public/i18n/en.json';
 import spanish from '../../../../public/i18n/es.json';
 import { routes } from '../../app.routes';
+
+vi.mock('echarts/core', () => ({
+  init: () => ({ setOption: vi.fn(), resize: vi.fn(), dispose: vi.fn() }),
+  use: vi.fn(),
+}));
 
 describe('MainLayout', () => {
   let http: HttpTestingController;
@@ -150,18 +155,19 @@ describe('MainLayout', () => {
     expect(harness.routeNativeElement?.textContent).not.toContain('Ingestions');
   });
 
-  it('uses the contextual sidebar to navigate to a section fragment', async () => {
+  it('uses the dashboard sidebar to reach analysis without changing the selected visualization', async () => {
     const harness = await RouterTestingHarness.create('/dashboard');
     flushDashboardRequests();
-    const flowsLink = harness.routeNativeElement?.querySelector(
-      '.section-navigation a[href="/dashboard#flows"]',
+    const visualizationsLink = harness.routeNativeElement?.querySelector(
+      '.section-navigation a[href="/dashboard#visualizations"]',
     ) as HTMLAnchorElement;
 
-    flowsLink.click();
+    visualizationsLink.click();
     await harness.fixture.whenStable();
     harness.detectChanges();
 
-    expect(harness.routeNativeElement?.querySelector('.provisional-section#flows')).not.toBeNull();
-    expect(flowsLink.getAttribute('aria-current')).toBe('location');
+    expect(harness.routeNativeElement?.querySelector('#visualizations app-trade-globe')).not.toBeNull();
+    expect(visualizationsLink.getAttribute('aria-current')).toBe('location');
+    http.expectNone((request) => request.url === '/api/v1/traders/aggregates');
   });
 });

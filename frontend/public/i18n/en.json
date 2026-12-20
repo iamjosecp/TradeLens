@@ -151,6 +151,15 @@
     }
   },
   "dashboard": {
+    "analysisTitle": "Trade visualizations",
+    "analysisGuide": "Use the map or globe to locate reported links. The trend shows how the selected series changes over time. Switch to Analytics or Split to see partner and product rankings.",
+    "coverage": {
+      "title": "Data coverage",
+      "description": "Distinct geographic codes, product groups and dates represented in the current aggregate results.",
+      "economies": "Geographic codes",
+      "products": "Product groups",
+      "periods": "Reference dates"
+    },
     "title": "Global trade overview",
     "subtitle": "A clear view of trade flows across markets and time.",
     "eyebrow": "Trade intelligence",
@@ -161,7 +170,8 @@
     },
     "globe": {
       "title": "Global trade connections",
-      "description": "Bilateral links reported in the selected results. Lines do not represent transport routes."
+      "description": "Bilateral links reported in the selected results. Lines do not represent transport routes.",
+      "empty": "No trade relationships match these filters."
     },
     "map": {
       "title": "Trade relationships",

@@ -151,6 +151,15 @@
     }
   },
   "dashboard": {
+    "analysisTitle": "Visualizaciones comerciales",
+    "analysisGuide": "Usa el mapa o el globo para ubicar los vínculos declarados. La evolución muestra cómo cambia la serie seleccionada con el tiempo. En Analítica y Mixta puedes consultar los rankings de socios y productos.",
+    "coverage": {
+      "title": "Cobertura de los datos",
+      "description": "Códigos geográficos, grupos de productos y fechas distintas en los resultados agrupados de la consulta actual.",
+      "economies": "Códigos geográficos",
+      "products": "Grupos de productos",
+      "periods": "Fechas de referencia"
+    },
     "title": "Panorama del comercio global",
     "subtitle": "Una visión clara de los flujos comerciales entre mercados y periodos.",
     "eyebrow": "Inteligencia comercial",
@@ -160,6 +169,7 @@
       "loadError": "No se pudieron cargar los listados de países y productos; los filtros no están disponibles."
     },
     "globe": {
+      "empty": "Ninguna relación comercial coincide con estos filtros.",
       "title": "Conexiones comerciales globales",
       "description": "Vínculos bilaterales declarados en los resultados seleccionados. Las líneas no representan rutas de transporte."
     },

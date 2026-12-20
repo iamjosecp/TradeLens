@@ -1,9 +1,7 @@
 import { provideHttpClient } from '@angular/common/http';
 import { HttpTestingController, provideHttpClientTesting } from '@angular/common/http/testing';
 import { TestBed } from '@angular/core/testing';
-import { ActivatedRoute } from '@angular/router';
 import { TranslocoTestingModule } from '@jsverse/transloco';
-import { BehaviorSubject } from 'rxjs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import english from '../../../../../../public/i18n/en.json';
@@ -25,10 +23,8 @@ vi.mock('echarts/core', () => ({ init: initMock, use: vi.fn() }));
 describe('DashboardPage', () => {
   let http: HttpTestingController;
   let fixture: ReturnType<typeof TestBed.createComponent<DashboardPage>>;
-  let fragment: BehaviorSubject<string | null>;
 
   beforeEach(async () => {
-    fragment = new BehaviorSubject<string | null>(null);
     await TestBed.configureTestingModule({
       imports: [
         DashboardPage,
@@ -40,7 +36,6 @@ describe('DashboardPage', () => {
       providers: [
         provideHttpClient(),
         provideHttpClientTesting(),
-        { provide: ActivatedRoute, useValue: { fragment: fragment.asObservable() } },
       ],
     }).compileComponents();
     http = TestBed.inject(HttpTestingController);
@@ -85,6 +80,8 @@ describe('DashboardPage', () => {
     expect(fixture.nativeElement.querySelector('h1')?.textContent).toContain('Global trade overview');
     expect(fixture.nativeElement.querySelectorAll('app-dashboard-view-selector button')).toHaveLength(4);
     expect(fixture.nativeElement.querySelector('app-trade-globe')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-trade-trend-chart')).not.toBeNull();
+    expect(Array.from(fixture.nativeElement.querySelectorAll('#coverage dd'), (cell) => (cell as HTMLElement).textContent.trim())).toEqual(['2', '1', '1']);
     expect(fixture.nativeElement.querySelector('#trade-dataset-code')).not.toBeNull();
   });
 
@@ -97,13 +94,15 @@ describe('DashboardPage', () => {
     mapButton.click();
     fixture.detectChanges();
     expect(fixture.nativeElement.querySelectorAll('app-trade-flow-map')).toHaveLength(1);
+    expect(fixture.nativeElement.querySelector('app-trade-trend-chart')).not.toBeNull();
     http.expectNone('/api/v1/traders/aggregates');
   });
 
-  it('opens the analytics view when the trends sidebar fragment is selected', () => {
+  it('shows rankings and a trend when selecting Analytics', () => {
     flushInitialRequests();
 
-    fragment.next('trends');
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('app-dashboard-view-selector button')) as HTMLButtonElement[];
+    buttons.find((button) => button.textContent?.includes('Analytics'))!.click();
     fixture.detectChanges();
 
     expect(fixture.componentInstance.facade.view()).toBe('analytics');
@@ -112,14 +111,17 @@ describe('DashboardPage', () => {
     expect(fixture.nativeElement.querySelector('app-product-breakdown')).not.toBeNull();
   });
 
-  it('opens the map view when the trade flows sidebar fragment is selected', () => {
+  it('shows the map, trend, and rankings together in Split view', () => {
     flushInitialRequests();
 
-    fragment.next('flows');
+    const buttons = Array.from(fixture.nativeElement.querySelectorAll('app-dashboard-view-selector button')) as HTMLButtonElement[];
+    buttons.find((button) => button.textContent?.includes('Split'))!.click();
     fixture.detectChanges();
 
-    expect(fixture.componentInstance.facade.view()).toBe('map');
+    expect(fixture.componentInstance.facade.view()).toBe('split');
     expect(fixture.nativeElement.querySelector('app-trade-flow-map')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-trade-trend-chart')).not.toBeNull();
+    expect(fixture.nativeElement.querySelector('app-top-partners')).not.toBeNull();
   });
 
   it('passes applied filters to all aggregate queries', () => {

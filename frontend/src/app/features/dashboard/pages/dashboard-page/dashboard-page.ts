@@ -1,8 +1,8 @@
-import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
-import { ActivatedRoute } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { LanguageService } from '../../../../core/services/language.service';
 import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
 import { catchError, forkJoin, of } from 'rxjs';
 
@@ -10,6 +10,7 @@ import type { Country } from '../../../country/models/country';
 import { CountryService } from '../../../country/services/country.service';
 import type { Product } from '../../../product/models/product';
 import { ProductService } from '../../../product/services/product.service';
+import { TradeActiveFilters } from '../../../trade/components/trade-active-filters/trade-active-filters';
 import { TradeFilters } from '../../../trade/components/trade-filters/trade-filters';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import { TradeGlobe } from '../../../home/components/trade-globe/trade-globe';
@@ -27,6 +28,7 @@ import { DashboardFacade } from '../../services/dashboard.facade';
     DashboardViewSelector,
     ProductBreakdown,
     TopPartners,
+    TradeActiveFilters,
     TradeFilters,
     TradeFlowMap,
     TradeGlobe,
@@ -40,21 +42,30 @@ import { DashboardFacade } from '../../services/dashboard.facade';
 export class DashboardPage {
   readonly facade = inject(DashboardFacade);
 
-  private readonly route = inject(ActivatedRoute);
   private readonly countryService = inject(CountryService);
   private readonly productService = inject(ProductService);
+  private readonly language = inject(LanguageService);
 
   protected readonly countries = signal<Country[]>([]);
   protected readonly products = signal<Product[]>([]);
   protected readonly catalogsLoading = signal(true);
   protected readonly catalogsError = signal(false);
+  protected readonly coverage = computed(() => {
+    const data = this.facade.data();
+    if (!data) return [];
+    const relationships = data.relationships.content;
+    const formatter = new Intl.NumberFormat(this.language.language() === 'es' ? 'es-ES' : 'en-GB');
+    return [
+      { key: 'economies', codes: relationships.flatMap(({ reporterId, partnerId }) => [reporterId, partnerId]) },
+      { key: 'products', codes: data.products.content.map(({ productId }) => productId) },
+      { key: 'periods', codes: data.periods.content.map(({ period }) => period) },
+    ].map(({ key, codes }) => {
+      const count = new Set(codes.filter(Boolean)).size;
+      return { key, value: count ? formatter.format(count) : '—' };
+    });
+  });
 
   constructor() {
-    this.route.fragment.pipe(takeUntilDestroyed()).subscribe((fragment) => {
-      if (fragment === 'overview') this.facade.setView('globe');
-      if (fragment === 'flows') this.facade.setView('map');
-      if (fragment === 'trends') this.facade.setView('analytics');
-    });
     this.loadCatalogs();
     this.facade.load();
   }
@@ -65,6 +76,12 @@ export class DashboardPage {
 
   resetFilters(): void {
     this.facade.resetFilters();
+  }
+
+  protected removeFilter(key: keyof TradeObservationFilter): void {
+    const filters = { ...this.facade.filters() };
+    delete filters[key];
+    this.applyFilters(filters);
   }
 
   selectReporter(reporterId: string): void {
