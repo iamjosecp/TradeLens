@@ -36,11 +36,8 @@
             type="button"
             (click)="select(product)"
           >
-            <code class="row-span-2 self-center font-mono text-meta text-tl-muted">{{ product.id }}</code>
+            <code class="self-center font-mono text-meta text-tl-muted">{{ product.id }}</code>
             <span class="truncate font-medium text-tl-text">{{ product.name }}</span>
-            <span class="col-start-2 line-clamp-2 text-sm leading-5 text-tl-muted">
-              {{ product.description }}
-            </span>
           </button>
         </li>
       }

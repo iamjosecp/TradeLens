@@ -45,13 +45,13 @@ describe('ProductCatalog', () => {
     return fixture;
   }
 
-  it('lists products with descriptions and preserves string codes with leading zeros', () => {
+  it('lists names and preserves string codes with leading zeros', () => {
     const fixture = createCatalog();
     const rows = Array.from(fixture.nativeElement.querySelectorAll('li')) as HTMLLIElement[];
     expect(rows).toHaveLength(2);
     expect(rows[0]?.textContent).toContain('090111');
     expect(rows[0]?.textContent).toContain('Coffee beans');
-    expect(rows[0]?.textContent).toContain('Unroasted coffee with caffeine.');
+    expect(rows[0]?.textContent).not.toContain('Unroasted coffee with caffeine.');
     expect(rows[1]?.textContent).toContain('090210');
     fixture.destroy();
   });

@@ -6,7 +6,8 @@
   <div class="relative">
     <input
       [id]="inputId()"
-      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 pr-20 text-tl-text placeholder:text-tl-muted"
+      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted [&::-webkit-search-cancel-button]:hidden"
+      [class.pr-16]="!!displayValue()"
       type="search"
       role="combobox"
       autocomplete="off"
@@ -20,7 +21,7 @@
       (focus)="onFocus()"
       (keydown)="onKeydown($event)"
     />
-    @if (query()) {
+    @if (displayValue()) {
       <button
         class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-tl-primary underline-offset-2 hover:underline"
         type="button"
@@ -48,9 +49,8 @@
               type="button"
               (click)="selectProduct(product)"
             >
-              <span class="row-span-2 font-mono text-meta text-tl-muted">{{ product.id }}</span>
+              <span class="font-mono text-meta text-tl-muted">{{ product.id }}</span>
               <span class="truncate font-medium text-tl-text">{{ product.name }}</span>
-              <span class="col-start-2 line-clamp-1 text-meta text-tl-muted">{{ product.description }}</span>
             </button>
           }
         } @else {
