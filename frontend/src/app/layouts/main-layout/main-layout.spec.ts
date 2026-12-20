@@ -71,6 +71,8 @@ describe('MainLayout', () => {
     http.expectNone((request) => request.url === '/api/v1/ingestions');
     http.expectNone('/api/v1/traders');
     http.expectNone((request) => request.url === '/api/v1/traders/search');
+    harness.detectChanges();
+    expect(harness.routeNativeElement?.querySelector('app-home-data-overview app-trade-trend-chart')).not.toBeNull();
 
     await harness.navigateByUrl('/dashboard');
     http.expectOne('/api/v1/countries').flush([]);

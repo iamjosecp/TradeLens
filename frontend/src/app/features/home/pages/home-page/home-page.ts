@@ -1,7 +1,8 @@
-import { afterNextRender, ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { afterNextRender, ChangeDetectionStrategy, Component, inject, signal } from '@angular/core';
 import { timeout } from 'rxjs';
 
 import { TradeObservationService } from '../../../trade/services/trade-observation.service';
+import type { TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
 import { HomeDataOverview } from '../../components/home-data-overview/home-data-overview';
 import { HomeExplore } from '../../components/home-explore/home-explore';
 import { HomeFeatures } from '../../components/home-features/home-features';
@@ -15,6 +16,8 @@ import { HomeHero } from '../../components/home-hero/home-hero';
   host: { class: 'block' },
 })
 export class HomePage {
+  protected readonly periods = signal<TradeAggregateResponse | null>(null);
+
   constructor() {
     const tradeService = inject(TradeObservationService);
     afterNextRender(() => {
@@ -23,6 +26,7 @@ export class HomePage {
         .getAggregateSet()
         .pipe(timeout(15_000))
         .subscribe({
+          next: ({ periods }) => this.periods.set(periods),
           error: () => {
             // A failed prefetch can be retried from the dashboard.
           },

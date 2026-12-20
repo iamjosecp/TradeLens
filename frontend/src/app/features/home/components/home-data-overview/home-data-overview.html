@@ -49,5 +49,13 @@
         </dd>
       </div>
     </dl>
+    @if (periods()?.content?.length) {
+      <div class="mt-10 grid min-w-0 gap-4">
+        <app-trade-trend-chart [response]="periods()" />
+        <a routerLink="/trade/charts" class="w-fit text-sm font-medium text-tl-primary underline underline-offset-4">
+          {{ 'trade.visualizations.openCharts' | transloco }}
+        </a>
+      </div>
+    }
   </div>
 </section>
