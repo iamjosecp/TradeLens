@@ -375,6 +375,7 @@
       "productPlaceholder": "Buscar por nombre o código SA/NC",
       "datasetCode": "Código del conjunto de datos",
       "datasetPlaceholder": "Introduce el código exacto del conjunto",
+      "advanced": "Filtros avanzados",
       "seriesTitle": "Serie comercial",
       "flowCode": "Código del flujo",
       "frequencyCode": "Código de frecuencia",

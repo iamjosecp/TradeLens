@@ -8,6 +8,19 @@
   grid-template-columns: 15rem minmax(0, 1fr);
 }
 
+.sidebar-tools {
+  --tl-bg: var(--tl-sidebar);
+  --tl-surface: var(--tl-chrome);
+  --tl-surface-alt: var(--tl-sidebar-hover);
+  --tl-text: var(--tl-sidebar-text);
+  --tl-muted: var(--tl-sidebar-muted);
+  --tl-border: #ffffff26;
+  --tl-border-strong: #ffffff55;
+  --tl-primary: #64d8cf;
+  --tl-primary-hover: #9ce8e2;
+  --tl-on-primary: #0c202a;
+}
+
 @media (max-width: 860px) {
   :host {
     --layout-header-height: 4rem;

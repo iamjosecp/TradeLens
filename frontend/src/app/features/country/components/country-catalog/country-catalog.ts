@@ -1,11 +1,12 @@
 import { ChangeDetectionStrategy, Component, computed, input, output } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 
 import type { Country } from '../../models/country';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe],
+  imports: [CountryFlag, TranslocoPipe],
   selector: 'app-country-catalog',
   templateUrl: './country-catalog.html',
   host: { class: 'block' },

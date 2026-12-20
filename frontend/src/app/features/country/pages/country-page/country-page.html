@@ -1,16 +1,17 @@
-<div class="mx-auto grid max-w-[88rem] gap-12">
+<div class="grid w-full min-w-0 gap-12">
   <section id="directory" class="grid gap-8 lg:grid-cols-[minmax(16rem,0.72fr)_minmax(0,1.28fr)] lg:items-start">
     <header class="max-w-[35rem]">
       <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
         {{ 'countries.title' | transloco }}
       </h1>
       <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'countries.subtitle' | transloco }}</p>
-      <app-country-search
-        class="mt-6"
-        [countries]="facade.countries()"
-        [selectedId]="facade.selectedCountryId()"
-        (countrySelected)="selectCountry($event)"
-      />
+      <ng-template appSidebarPanel>
+        <app-country-search
+          [countries]="facade.countries()"
+          [selectedId]="facade.selectedCountryId()"
+          (countrySelected)="selectCountry($event)"
+        />
+      </ng-template>
     </header>
 
     <app-country-catalog

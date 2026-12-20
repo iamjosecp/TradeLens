@@ -1,11 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { CountryFlag } from '../../../../shared/country-flag/country-flag';
+import { countryFlagUrl } from '../../../../shared/country-flag/country-flag-url';
 import type { Country } from '../../models/country';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe],
+  imports: [CountryFlag, TranslocoPipe],
   selector: 'app-country-search',
   templateUrl: './country-search.html',
   host: { class: 'block' },
@@ -22,6 +24,7 @@ export class CountrySearch {
   protected readonly isOpen = signal(false);
   protected readonly activeIndex = signal(0);
   protected readonly listboxId = computed(() => `${this.inputId()}-listbox`);
+  protected readonly selectedFlag = computed(() => countryFlagUrl(this.selectedId()));
   protected readonly displayValue = computed(() => {
     const selectedCountry = this.countries().find((country) => country.id === this.selectedId());
     return selectedCountry?.name ?? this.query();

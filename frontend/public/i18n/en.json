@@ -375,6 +375,7 @@
       "productPlaceholder": "Search by product name or HS/CN code",
       "datasetCode": "Dataset code",
       "datasetPlaceholder": "Enter the exact dataset code",
+      "advanced": "Advanced filters",
       "seriesTitle": "Trade series",
       "flowCode": "Flow code",
       "frequencyCode": "Frequency code",

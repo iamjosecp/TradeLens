@@ -176,10 +176,12 @@
           @for (observation of observations(); track observation.id) {
             <tr class="transition-colors hover:bg-tl-surface-alt">
               <td class="whitespace-nowrap px-2 py-3">
+                <app-country-flag class="me-1" [code]="observation.reporterId" />
                 {{ countryName(observation.reporterId) }}
                 <span class="font-mono text-meta text-tl-muted">{{ observation.reporterId }}</span>
               </td>
               <td class="whitespace-nowrap px-2 py-3">
+                <app-country-flag class="me-1" [code]="observation.partnerId" />
                 {{ countryName(observation.partnerId) }}
                 <span class="font-mono text-meta text-tl-muted">{{ observation.partnerId }}</span>
               </td>

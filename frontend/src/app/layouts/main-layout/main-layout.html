@@ -13,7 +13,13 @@
     [class.workspace-has-sidebar]="page().contextualNavigation"
   >
     @if (page().contextualNavigation; as context) {
-      <app-sidebar class="bg-tl-sidebar text-tl-sidebar-text" [context]="context" [pagePath]="page().path" />
+      <app-sidebar class="bg-tl-sidebar text-tl-sidebar-text" [context]="context" [pagePath]="page().path">
+        @if (sidebar.content(); as panel) {
+          <div class="sidebar-tools mt-5 border-t border-tl-border pt-5">
+            <ng-container [ngTemplateOutlet]="panel" />
+          </div>
+        }
+      </app-sidebar>
     }
 
     <main id="main-content" class="main-content min-w-0 p-8 max-[860px]:px-4 max-[860px]:py-5" tabindex="-1">

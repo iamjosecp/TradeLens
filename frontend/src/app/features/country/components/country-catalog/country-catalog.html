@@ -36,7 +36,10 @@
             type="button"
             (click)="select(country)"
           >
-            <span class="truncate font-medium text-tl-text">{{ country.name }}</span>
+            <span class="flex min-w-0 items-center gap-2 font-medium text-tl-text">
+              <app-country-flag [code]="country.id" />
+              <span class="truncate">{{ country.name }}</span>
+            </span>
             <span class="row-span-2 self-center font-mono text-meta text-tl-muted">{{ country.id }}</span>
             <span class="col-start-1 line-clamp-2 text-sm leading-5 text-tl-muted">
               {{ country.description }}

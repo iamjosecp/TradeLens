@@ -31,6 +31,7 @@ export class TradeFilters {
   readonly countries = input<readonly Country[]>([]);
   readonly products = input<readonly Product[]>([]);
   readonly filters = input<TradeObservationFilter>({});
+  readonly compact = input(false);
   readonly filtersApplied = output<TradeObservationFilter>();
   readonly filtersReset = output<void>();
 

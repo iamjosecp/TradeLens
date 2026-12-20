@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@a
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+
+import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
 import { catchError, of } from 'rxjs';
 
 import type { Country } from '../../../country/models/country';
@@ -18,6 +20,7 @@ import { ProductExplorerFacade } from '../../services/product-explorer.facade';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SidebarPanelContent,
     ProductCatalog,
     ProductComparison,
     ProductOverview,

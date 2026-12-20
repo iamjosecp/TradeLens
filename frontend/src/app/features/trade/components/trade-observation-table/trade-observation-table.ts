@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
 import { LucideArrowDown, LucideArrowUp } from '@lucide/angular';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 
 import { LanguageService } from '../../../../core/services/language.service';
 import type { Country } from '../../../country/models/country';
@@ -14,7 +15,7 @@ import type {
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [LucideArrowDown, LucideArrowUp, TranslocoPipe],
+  imports: [CountryFlag, LucideArrowDown, LucideArrowUp, TranslocoPipe],
   selector: 'app-trade-observation-table',
   templateUrl: './trade-observation-table.html',
   host: { class: 'block' },

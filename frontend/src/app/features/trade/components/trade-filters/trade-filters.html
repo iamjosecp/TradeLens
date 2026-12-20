@@ -1,4 +1,4 @@
-<form class="grid gap-5" aria-labelledby="trade-filters-title" (submit)="apply($event)">
+<form class="@container/trade-filter grid gap-5" aria-labelledby="trade-filters-title" (submit)="apply($event)">
   <header class="grid gap-1 border-b border-tl-border pb-3">
     <h2 id="trade-filters-title" class="m-0 text-section font-semibold text-tl-text">
       {{ 'trade.filters.title' | transloco }}
@@ -9,7 +9,7 @@
   </header>
 
   <section
-    class="grid gap-4 md:grid-cols-2"
+    class="grid gap-4 @md/trade-filter:grid-cols-2"
     [attr.aria-label]="'trade.filters.geography' | transloco"
   >
     <app-country-search
@@ -31,7 +31,7 @@
   </section>
 
   <section
-    class="grid gap-4 md:grid-cols-2"
+    class="grid gap-4 @md/trade-filter:grid-cols-2"
     [attr.aria-label]="'trade.filters.productSection' | transloco"
   >
     <app-product-search
@@ -42,78 +42,9 @@
       placeholderKey="trade.filters.productPlaceholder"
       (productSelected)="setProductFilter($event)"
     />
-    <label
-      class="grid content-start gap-2 text-label font-semibold text-tl-muted"
-      for="trade-dataset-code"
-    >
-      {{ 'trade.filters.datasetCode' | transloco }}
-      <input
-        id="trade-dataset-code"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
-        type="text"
-        autocomplete="off"
-        [value]="draft().datasetCode ?? ''"
-        [attr.placeholder]="'trade.filters.datasetPlaceholder' | transloco"
-        (input)="setTextFilter('datasetCode', $event)"
-      />
-    </label>
   </section>
 
-  <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 md:grid-cols-2">
-    <legend class="px-0 pb-1 text-label font-semibold text-tl-text">
-      {{ 'trade.filters.seriesTitle' | transloco }}
-    </legend>
-    <label
-      class="grid content-start gap-2 text-label font-semibold text-tl-muted"
-      for="trade-flow-code"
-    >
-      {{ 'trade.filters.flowCode' | transloco }}
-      <input
-        id="trade-flow-code"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
-        type="text"
-        autocomplete="off"
-        [value]="draft().flow ?? ''"
-        [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
-        (input)="setTextFilter('flow', $event)"
-      />
-    </label>
-    <label
-      class="grid content-start gap-2 text-label font-semibold text-tl-muted"
-      for="trade-frequency-code"
-    >
-      {{ 'trade.filters.frequencyCode' | transloco }}
-      <input
-        id="trade-frequency-code"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
-        type="text"
-        autocomplete="off"
-        [value]="draft().frequency ?? ''"
-        [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
-        (input)="setTextFilter('frequency', $event)"
-      />
-    </label>
-    <label
-      class="grid content-start gap-2 text-label font-semibold text-tl-muted"
-      for="trade-indicator-code"
-    >
-      {{ 'trade.filters.indicatorCode' | transloco }}
-      <input
-        id="trade-indicator-code"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
-        type="text"
-        autocomplete="off"
-        [value]="draft().indicator ?? ''"
-        [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
-        (input)="setTextFilter('indicator', $event)"
-      />
-    </label>
-    <p class="m-0 text-meta leading-5 text-tl-muted md:col-span-2">
-      {{ 'trade.filters.codeHint' | transloco }}
-    </p>
-  </fieldset>
-
-  <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 md:grid-cols-2">
+  <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 @md/trade-filter:grid-cols-2">
     <legend class="px-0 pb-1 text-label font-semibold text-tl-text">
       {{ 'trade.filters.periodTitle' | transloco }}
     </legend>
@@ -142,51 +73,126 @@
       />
     </label>
     @if (hasInvalidDateRange()) {
-      <p id="trade-date-error" class="m-0 text-sm text-tl-negative md:col-span-2" role="alert">
+      <p id="trade-date-error" class="m-0 text-sm text-tl-negative @md/trade-filter:col-span-2" role="alert">
         {{ 'trade.filters.invalidDateRange' | transloco }}
       </p>
     }
   </fieldset>
 
-  <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 md:grid-cols-2">
-    <legend class="px-0 pb-1 text-label font-semibold text-tl-text">
-      {{ 'trade.filters.valueRange' | transloco }}
-    </legend>
-    <label class="grid gap-2 text-label font-semibold text-tl-muted" for="trade-min-value">
-      {{ 'trade.filters.minimum' | transloco }}
-      <input
-        id="trade-min-value"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
-        type="number"
-        step="any"
-        [value]="draft().minValue ?? ''"
-        [attr.aria-invalid]="hasInvalidValueRange()"
-        [attr.aria-describedby]="hasInvalidValueRange() ? 'trade-value-error' : null"
-        (input)="setValueFilter('minValue', $event)"
-      />
-    </label>
-    <label class="grid gap-2 text-label font-semibold text-tl-muted" for="trade-max-value">
-      {{ 'trade.filters.maximum' | transloco }}
-      <input
-        id="trade-max-value"
-        class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
-        type="number"
-        step="any"
-        [value]="draft().maxValue ?? ''"
-        [attr.aria-invalid]="hasInvalidValueRange()"
-        [attr.aria-describedby]="hasInvalidValueRange() ? 'trade-value-error' : null"
-        (input)="setValueFilter('maxValue', $event)"
-      />
-    </label>
-    <p class="m-0 text-meta leading-5 text-tl-muted md:col-span-2">
-      {{ 'trade.filters.valueUnitHint' | transloco }}
-    </p>
-    @if (hasInvalidValueRange()) {
-      <p id="trade-value-error" class="m-0 text-sm text-tl-negative md:col-span-2" role="alert">
-        {{ 'trade.filters.invalidValueRange' | transloco }}
-      </p>
-    }
-  </fieldset>
+  <details [open]="!compact()" class="min-w-0 border-t border-tl-border pt-3">
+    <summary class="cursor-pointer rounded-control py-1 text-label font-semibold text-tl-text">
+      {{ 'trade.filters.advanced' | transloco }}
+    </summary>
+    <div class="mt-4 grid min-w-0 gap-4">
+        <label
+          class="grid content-start gap-2 text-label font-semibold text-tl-muted"
+          for="trade-dataset-code"
+        >
+          {{ 'trade.filters.datasetCode' | transloco }}
+          <input
+            id="trade-dataset-code"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+            type="text"
+            autocomplete="off"
+            [value]="draft().datasetCode ?? ''"
+            [attr.placeholder]="'trade.filters.datasetPlaceholder' | transloco"
+            (input)="setTextFilter('datasetCode', $event)"
+          />
+        </label>
+      <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 @md/trade-filter:grid-cols-2">
+        <legend class="px-0 pb-1 text-label font-semibold text-tl-text">
+          {{ 'trade.filters.seriesTitle' | transloco }}
+        </legend>
+        <label
+          class="grid content-start gap-2 text-label font-semibold text-tl-muted"
+          for="trade-flow-code"
+        >
+          {{ 'trade.filters.flowCode' | transloco }}
+          <input
+            id="trade-flow-code"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+            type="text"
+            autocomplete="off"
+            [value]="draft().flow ?? ''"
+            [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
+            (input)="setTextFilter('flow', $event)"
+          />
+        </label>
+        <label
+          class="grid content-start gap-2 text-label font-semibold text-tl-muted"
+          for="trade-frequency-code"
+        >
+          {{ 'trade.filters.frequencyCode' | transloco }}
+          <input
+            id="trade-frequency-code"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+            type="text"
+            autocomplete="off"
+            [value]="draft().frequency ?? ''"
+            [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
+            (input)="setTextFilter('frequency', $event)"
+          />
+        </label>
+        <label
+          class="grid content-start gap-2 text-label font-semibold text-tl-muted"
+          for="trade-indicator-code"
+        >
+          {{ 'trade.filters.indicatorCode' | transloco }}
+          <input
+            id="trade-indicator-code"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted"
+            type="text"
+            autocomplete="off"
+            [value]="draft().indicator ?? ''"
+            [attr.placeholder]="'trade.filters.codePlaceholder' | transloco"
+            (input)="setTextFilter('indicator', $event)"
+          />
+        </label>
+        <p class="m-0 text-meta leading-5 text-tl-muted @md/trade-filter:col-span-2">
+          {{ 'trade.filters.codeHint' | transloco }}
+        </p>
+      </fieldset>
+      <fieldset class="grid gap-4 border-0 border-t border-tl-border p-0 pt-4 @md/trade-filter:grid-cols-2">
+        <legend class="px-0 pb-1 text-label font-semibold text-tl-text">
+          {{ 'trade.filters.valueRange' | transloco }}
+        </legend>
+        <label class="grid gap-2 text-label font-semibold text-tl-muted" for="trade-min-value">
+          {{ 'trade.filters.minimum' | transloco }}
+          <input
+            id="trade-min-value"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+            type="number"
+            step="any"
+            [value]="draft().minValue ?? ''"
+            [attr.aria-invalid]="hasInvalidValueRange()"
+            [attr.aria-describedby]="hasInvalidValueRange() ? 'trade-value-error' : null"
+            (input)="setValueFilter('minValue', $event)"
+          />
+        </label>
+        <label class="grid gap-2 text-label font-semibold text-tl-muted" for="trade-max-value">
+          {{ 'trade.filters.maximum' | transloco }}
+          <input
+            id="trade-max-value"
+            class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text"
+            type="number"
+            step="any"
+            [value]="draft().maxValue ?? ''"
+            [attr.aria-invalid]="hasInvalidValueRange()"
+            [attr.aria-describedby]="hasInvalidValueRange() ? 'trade-value-error' : null"
+            (input)="setValueFilter('maxValue', $event)"
+          />
+        </label>
+        <p class="m-0 text-meta leading-5 text-tl-muted @md/trade-filter:col-span-2">
+          {{ 'trade.filters.valueUnitHint' | transloco }}
+        </p>
+        @if (hasInvalidValueRange()) {
+          <p id="trade-value-error" class="m-0 text-sm text-tl-negative @md/trade-filter:col-span-2" role="alert">
+            {{ 'trade.filters.invalidValueRange' | transloco }}
+          </p>
+        }
+      </fieldset>
+    </div>
+  </details>
 
   <footer class="flex flex-wrap items-center gap-3 border-t border-tl-border pt-4">
     <button

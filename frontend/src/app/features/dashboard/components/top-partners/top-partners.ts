@@ -12,6 +12,7 @@ import type { EChartsCoreOption } from 'echarts/core';
 
 import { LanguageService } from '../../../../core/services/language.service';
 import { ThemeService } from '../../../../core/services/theme.service';
+import { countryFlagUrl } from '../../../../shared/country-flag/country-flag-url';
 import type { Country } from '../../../country/models/country';
 import type { TradeAggregate, TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
 import { aggregateSeriesFor, rowsForAggregateSeries } from '../../models/aggregate-series';
@@ -98,10 +99,16 @@ function partnerOptions(
 ): EChartsCoreOption {
   const locale = language === 'es' ? 'es-ES' : 'en-GB';
   const formatter = new Intl.NumberFormat(locale, { maximumFractionDigits: 2 });
+  const flagLabels = rows.map((row) => countryFlagUrl(row.partnerId));
+  const flagStyles = Object.fromEntries(
+    flagLabels.flatMap((image, index) =>
+      image ? [[`flag${index}`, { backgroundColor: { image }, width: 18, height: 13 }]] : [],
+    ),
+  );
   return {
     animationDuration: 180,
     color: [accent],
-    grid: { left: 92, right: 22, top: 8, bottom: 24 },
+    grid: { left: 114, right: 22, top: 8, bottom: 24 },
     tooltip: { trigger: 'axis', confine: true },
     xAxis: {
       type: 'value',
@@ -114,7 +121,14 @@ function partnerOptions(
       data: rows.map(
         (row) => countries.find((country) => country.id === row.partnerId)?.name ?? row.partnerId,
       ),
-      axisLabel: { color: text, width: 82, overflow: 'truncate' },
+      axisLabel: {
+        color: text,
+        width: 104,
+        overflow: 'truncate',
+        rich: flagStyles,
+        formatter: (label: string, index: number) =>
+          flagLabels[index] ? `{flag${index}| }  ${label}` : label,
+      },
       axisLine: { lineStyle: { color: border } },
     },
     series: [

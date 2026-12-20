@@ -24,20 +24,23 @@
     </div>
   }
 
-  <div class="grid min-w-0 gap-8 xl:grid-cols-[clamp(19rem,22vw,27rem)_minmax(0,1fr)]">
-    <aside id="filters" class="min-w-0 border-b border-tl-border pb-6 xl:border-b-0 xl:border-r xl:pr-6">
-      @if (catalogsLoading()) {
-        <p class="m-0 py-4 text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
-      } @else {
-        <app-trade-filters
-          [countries]="countries()"
-          [products]="products()"
-          [filters]="facade.filters()"
-          (filtersApplied)="applyFilters($event)"
-          (filtersReset)="resetFilters()"
-        />
-      }
-    </aside>
+  <div class="min-w-0">
+    <ng-template appSidebarPanel>
+      <section id="filters" class="min-w-0 scroll-mt-6">
+        @if (catalogsLoading()) {
+          <p class="m-0 py-4 text-sm text-tl-muted" role="status">{{ 'common.loading' | transloco }}</p>
+        } @else {
+          <app-trade-filters
+            [compact]="true"
+            [countries]="countries()"
+            [products]="products()"
+            [filters]="facade.filters()"
+            (filtersApplied)="applyFilters($event)"
+            (filtersReset)="resetFilters()"
+          />
+        }
+      </section>
+    </ng-template>
 
     <main class="grid min-w-0 content-start gap-8">
       @if (facade.loading()) {

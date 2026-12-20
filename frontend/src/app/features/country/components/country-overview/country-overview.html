@@ -5,8 +5,9 @@
         <p class="mb-2 mt-0 text-label font-semibold text-tl-muted">
           {{ 'countries.profile.title' | transloco }}
         </p>
-        <h1 id="country-overview-title" class="m-0 break-words text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
-          {{ selectedCountry.name }}
+        <h1 id="country-overview-title" class="m-0 flex items-center gap-3 break-words text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
+          <app-country-flag [code]="selectedCountry.id" />
+          <span>{{ selectedCountry.name }}</span>
         </h1>
         <p class="mb-0 mt-3 max-w-[68ch] text-sm leading-6 text-tl-muted">
           {{ selectedCountry.description }}

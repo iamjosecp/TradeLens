@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+
+import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
 import { catchError, forkJoin, of } from 'rxjs';
 
 import type { Country } from '../../../country/models/country';
@@ -21,6 +23,7 @@ import { DashboardFacade } from '../../services/dashboard.facade';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SidebarPanelContent,
     DashboardViewSelector,
     ProductBreakdown,
     TopPartners,

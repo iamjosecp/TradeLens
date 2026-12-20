@@ -6,7 +6,9 @@
   <div class="relative">
     <input
       [id]="inputId()"
-      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 pr-20 text-tl-text placeholder:text-tl-muted"
+      class="min-h-11 min-w-0 w-full rounded-control border border-tl-border-strong bg-tl-surface px-3 py-2 text-tl-text placeholder:text-tl-muted [&::-webkit-search-cancel-button]:hidden"
+      [class.pr-16]="!!displayValue()"
+      [class.pl-9]="!!selectedFlag()"
       type="search"
       role="combobox"
       autocomplete="off"
@@ -20,6 +22,9 @@
       (focus)="onFocus()"
       (keydown)="onKeydown($event)"
     />
+    @if (selectedFlag()) {
+      <app-country-flag class="pointer-events-none absolute start-3 top-1/2 -translate-y-1/2" [code]="selectedId()" />
+    }
     @if (displayValue()) {
       <button
         class="absolute inset-y-0 right-0 px-3 text-sm font-medium text-tl-primary underline-offset-2 hover:underline"
@@ -48,7 +53,10 @@
               type="button"
               (click)="selectCountry(country)"
             >
-              <span>{{ country.name }}</span>
+              <span class="flex min-w-0 items-center gap-2">
+                <app-country-flag [code]="country.id" />
+                <span>{{ country.name }}</span>
+              </span>
               <span class="font-mono text-meta text-tl-muted">{{ country.id }}</span>
             </button>
           }

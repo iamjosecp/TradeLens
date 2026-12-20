@@ -2,6 +2,8 @@ import { ChangeDetectionStrategy, Component, inject, signal } from '@angular/cor
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, type ParamMap, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
+
+import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
 import { catchError, of } from 'rxjs';
 
 import { CountryService } from '../../../country/services/country.service';
@@ -32,6 +34,7 @@ const FILTER_KEYS = [
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SidebarPanelContent,
     TradeActiveFilters,
     TradeFilters,
     TradeObservationTable,

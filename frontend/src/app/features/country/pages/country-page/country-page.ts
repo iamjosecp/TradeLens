@@ -3,6 +3,8 @@ import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { TranslocoPipe } from '@jsverse/transloco';
 
+import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
+
 import type { TradeAggregationDimension } from '../../../trade/models/trade-aggregate';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import type { Country } from '../../models/country';
@@ -16,6 +18,7 @@ import { CountryExplorerFacade } from '../../services/country-explorer.facade';
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
   imports: [
+    SidebarPanelContent,
     CountryCatalog,
     CountryComparison,
     CountryOverview,

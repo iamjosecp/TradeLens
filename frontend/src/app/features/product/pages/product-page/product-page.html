@@ -1,4 +1,4 @@
-<div class="mx-auto grid min-w-0 max-w-[88rem] gap-12">
+<div class="grid w-full min-w-0 gap-12">
   <section
     id="catalog"
     class="grid min-w-0 gap-8 lg:grid-cols-[minmax(16rem,0.72fr)_minmax(0,1.28fr)] lg:items-start"
@@ -8,12 +8,14 @@
         {{ 'products.title' | transloco }}
       </h1>
       <p class="mb-0 mt-3 text-sm leading-6 text-tl-muted">{{ 'products.subtitle' | transloco }}</p>
-      <app-product-search
-        class="mt-6 min-w-0"
-        [products]="facade.products()"
-        [selectedId]="facade.selectedProductId()"
-        (productSelected)="selectProduct($event)"
-      />
+      <ng-template appSidebarPanel>
+        <app-product-search
+          class="min-w-0"
+          [products]="facade.products()"
+          [selectedId]="facade.selectedProductId()"
+          (productSelected)="selectProduct($event)"
+        />
+      </ng-template>
     </header>
 
     <app-product-catalog
