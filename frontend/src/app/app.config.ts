@@ -1,3 +1,4 @@
+import { ViewportScroller } from '@angular/common';
 import {
   ApplicationConfig,
   inject,
@@ -5,7 +6,7 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter } from '@angular/router';
+import { provideRouter, withInMemoryScrolling } from '@angular/router';
 import { provideHttpClient, withInterceptors } from '@angular/common/http';
 import { provideTransloco } from '@jsverse/transloco';
 
@@ -19,7 +20,8 @@ import { routes } from './app.routes';
 export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
-    provideRouter(routes),
+    provideRouter(routes, withInMemoryScrolling({ anchorScrolling: 'enabled' })),
+    provideAppInitializer(() => inject(ViewportScroller).setOffset([0, 88])),
     provideHttpClient(withInterceptors([errorInterceptor])),
     provideTransloco({
       config: {

@@ -282,7 +282,12 @@
     "comparison": {
       "title": "Compare countries",
       "description": "Values align only when the trade group, source, frequency, flow, and indicator match. Missing records stay missing.",
-      "selectorHint": "Choose two countries to compare their product groups with the same period filter.",
+      "selectorHint": "Choose 2 to 4 countries to compare using the same period filter.",
+      "selectedCount": "{{count}} of {{max}} selected",
+      "cancel": "Cancel",
+      "chooseCountries": "Choose countries",
+      "byProduct": "By product",
+      "byPeriod": "By period",
       "firstCountry": "First country",
       "secondCountry": "Second country",
       "chooseCountry": "Select a country",

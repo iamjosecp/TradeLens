@@ -53,6 +53,7 @@ export class Sidebar {
 
   protected readonly activeItemId = computed(() => {
     const fragment = this.router.parseUrl(this.currentUrl()).fragment;
+    if (this.pagePath() === 'countries' && fragment === 'comparison-results') return 'comparison';
     return fragment ?? this.context().items[0]?.id ?? null;
   });
 }

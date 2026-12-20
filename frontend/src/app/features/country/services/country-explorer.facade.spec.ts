@@ -131,9 +131,9 @@ describe('CountryExplorerFacade', () => {
     for (const request of latest) request.flush({ content: [], truncated: false, limit: 500 });
   });
 
-  it('keeps at most two unique countries for comparison', () => {
-    facade.setComparisonCountries(['PE', 'PE', 'CL', 'BR']);
-    expect(facade.comparisonCountryIds()).toEqual(['PE', 'CL']);
+  it('keeps at most four unique countries for comparison', () => {
+    facade.setComparisonCountries(['PE', 'PE', 'CL', 'BR', 'ES', 'FR']);
+    expect(facade.comparisonCountryIds()).toEqual(['PE', 'CL', 'BR', 'ES']);
     facade.clearSelection();
     expect(facade.comparisonCountryIds()).toEqual([]);
   });
@@ -161,7 +161,7 @@ describe('CountryExplorerFacade', () => {
     });
   });
 
-  it('does not request comparison aggregates until exactly two countries are chosen', () => {
+  it('does not request comparison aggregates until at least two countries are chosen', () => {
     facade.setComparisonCountries(['PE']);
     expect(facade.loadComparisonAggregates('PRODUCT')).toBe(false);
     http.expectNone(tradeUrl);

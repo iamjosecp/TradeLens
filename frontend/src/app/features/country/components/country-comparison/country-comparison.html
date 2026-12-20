@@ -37,8 +37,11 @@
             <tr class="border-b border-tl-border text-left text-label font-semibold text-tl-muted">
               <th class="px-2 py-2 font-semibold">{{ 'countries.comparison.group' | transloco }}</th>
               <th class="px-2 py-2 font-semibold">{{ 'countries.comparison.series' | transloco }}</th>
-              <th class="px-2 py-2 text-right font-semibold">{{ countryAt(0) }}</th>
-              <th class="px-2 py-2 text-right font-semibold">{{ countryAt(1) }}</th>
+              @for (id of data.countryIds; track id) {
+                <th scope="col" class="px-2 py-2 text-right font-semibold">
+                  <app-country-flag class="me-1" [code]="id" />{{ countryName(id) }}
+                </th>
+              }
             </tr>
           </thead>
           <tbody>
@@ -48,25 +51,20 @@
                   {{ row.label }}
                 </th>
                 <td class="px-2 py-3">
-                  <span class="font-mono text-meta text-tl-text">{{ (row.left ?? row.right)?.flow }} · {{ (row.left ?? row.right)?.indicator }}</span>
+                  <span class="font-mono text-meta text-tl-text">{{ row.series.flow }} · {{ row.series.indicator }}</span>
                   <span class="mt-1 block font-mono text-meta text-tl-muted">
-                    {{ (row.left ?? row.right)?.datasetCode }} · {{ (row.left ?? row.right)?.frequency }}
+                    {{ row.series.datasetCode }} · {{ row.series.frequency }}
                   </span>
                 </td>
-                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
-                  @if (row.left; as left) {
-                    {{ formatValue(left.value) }}
-                  } @else {
-                    <span [attr.aria-label]="'countries.comparison.noMatchingRecords' | transloco">—</span>
-                  }
-                </td>
-                <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
-                  @if (row.right; as right) {
-                    {{ formatValue(right.value) }}
-                  } @else {
-                    <span [attr.aria-label]="'countries.comparison.noMatchingRecords' | transloco">—</span>
-                  }
-                </td>
+                @for (value of row.values; track $index) {
+                  <td class="px-2 py-3 text-right font-mono tabular-nums text-tl-text">
+                    @if (value !== null) {
+                      {{ formatValue(value) }}
+                    } @else {
+                      <span [attr.aria-label]="'countries.comparison.noMatchingRecords' | transloco">—</span>
+                    }
+                  </td>
+                }
               </tr>
             }
           </tbody>

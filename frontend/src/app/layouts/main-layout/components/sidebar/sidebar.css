@@ -3,7 +3,12 @@
   min-width: 0;
 }
 
-.contextual-sidebar {
-  scrollbar-color: var(--tl-sidebar-muted) transparent;
-  scrollbar-width: thin;
+.contextual-sidebar:has(details[open]) {
+  position: static;
+}
+
+@media (max-height: 850px) {
+  .contextual-sidebar:has(app-trade-filters) {
+    position: static;
+  }
 }

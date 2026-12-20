@@ -10,13 +10,15 @@ import type { Country } from '../models/country';
 
 type Result<T> = { readonly kind: 'success'; readonly value: T } | { readonly kind: 'error'; readonly error: unknown };
 
+export const MAX_COMPARISON_COUNTRIES = 4;
+
 export interface CountryComparisonAggregates {
-  readonly countryIds: readonly [string, string];
-  readonly responses: readonly [TradeAggregateResponse, TradeAggregateResponse];
+  readonly countryIds: readonly string[];
+  readonly responses: readonly TradeAggregateResponse[];
 }
 
 interface ComparisonQuery {
-  readonly countryIds: readonly [string, string];
+  readonly countryIds: readonly string[];
   readonly filters: TradeObservationFilter;
   readonly dimension: TradeAggregationDimension;
   readonly limit: number;
@@ -195,21 +197,14 @@ export class CountryExplorerFacade {
         switchMap((query) =>
           query === null
             ? of({ kind: 'cleared' as const })
-            : forkJoin([
+            : forkJoin(query.countryIds.map((reporterId) =>
                 this.tradeService.getAggregates(
-                  { ...query.filters, reporterId: query.countryIds[0] },
-                  query.dimension,
-                  query.limit,
+                  { ...query.filters, reporterId }, query.dimension, query.limit,
                 ),
-                this.tradeService.getAggregates(
-                  { ...query.filters, reporterId: query.countryIds[1] },
-                  query.dimension,
-                  query.limit,
-                ),
-              ]).pipe(
-                map(([left, right]): Result<CountryComparisonAggregates> => ({
+              )).pipe(
+                map((responses): Result<CountryComparisonAggregates> => ({
                   kind: 'success',
-                  value: { countryIds: query.countryIds, responses: [left, right] },
+                  value: { countryIds: query.countryIds, responses },
                 })),
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
@@ -236,7 +231,7 @@ export class CountryExplorerFacade {
   }
 
   setComparisonCountries(ids: readonly string[]): void {
-    this.comparisonCountryIds.set([...new Set(ids)].slice(0, 2));
+    this.comparisonCountryIds.set([...new Set(ids)].slice(0, MAX_COMPARISON_COUNTRIES));
     this.comparisonQueries.next(null);
   }
 
@@ -265,10 +260,10 @@ export class CountryExplorerFacade {
     limit = 100,
   ): boolean {
     const ids = this.comparisonCountryIds();
-    if (ids.length !== 2 || ids[0] === undefined || ids[1] === undefined) return false;
+    if (ids.length < 2) return false;
 
     this.comparisonQueries.next({
-      countryIds: [ids[0], ids[1]],
+      countryIds: [...ids],
       filters,
       dimension,
       limit,

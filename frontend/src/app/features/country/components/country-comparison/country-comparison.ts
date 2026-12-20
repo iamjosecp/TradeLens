@@ -2,6 +2,7 @@ import { ChangeDetectionStrategy, Component, computed, inject, input, output } f
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { LanguageService } from '../../../../core/services/language.service';
+import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 import type { CountryComparisonAggregates } from '../../services/country-explorer.facade';
 import type { Country } from '../../models/country';
@@ -10,13 +11,13 @@ import type { Product } from '../../../product/models/product';
 interface ComparisonRow {
   readonly key: string;
   readonly label: string;
-  readonly left: TradeAggregate | null;
-  readonly right: TradeAggregate | null;
+  readonly series: TradeAggregate;
+  readonly values: (number | null)[];
 }
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
-  imports: [TranslocoPipe],
+  imports: [CountryFlag, TranslocoPipe],
   selector: 'app-country-comparison',
   templateUrl: './country-comparison.html',
   host: { class: 'block' },
@@ -55,29 +56,23 @@ export class CountryComparison {
     return new Intl.NumberFormat(locale, { maximumFractionDigits: 2 }).format(value);
   }
 
-  protected countryAt(index: 0 | 1): string {
-    const id = this.comparison()?.countryIds[index];
-    return id ? this.countryName(id) : '';
-  }
-
   private makeRows(): ComparisonRow[] {
     const comparison = this.comparison();
     if (!comparison) return [];
 
-    const aligned = new Map<string, { label: string; left: TradeAggregate | null; right: TradeAggregate | null }>();
+    const aligned = new Map<string, ComparisonRow>();
     for (const [index, response] of comparison.responses.entries()) {
       for (const aggregate of response.content) {
         const key = comparisonKey(aggregate);
-        const row = aligned.get(key) ?? { label: this.groupLabel(aggregate), left: null, right: null };
-        if (index === 0) {
-          row.left = aggregate;
-        } else {
-          row.right = aggregate;
-        }
+        const row = aligned.get(key) ?? {
+          key, label: this.groupLabel(aggregate), series: aggregate,
+          values: comparison.countryIds.map(() => null),
+        };
+        row.values[index] = aggregate.value;
         aligned.set(key, row);
       }
     }
-    return [...aligned].map(([key, row]) => ({ key, ...row }));
+    return [...aligned.values()];
   }
 
   private productName(id: string | null): string {

@@ -1,15 +1,16 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
+import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
 
-import type { TradeAggregationDimension } from '../../../trade/models/trade-aggregate';
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import type { Country } from '../../models/country';
 import { CountryCatalog } from '../../components/country-catalog/country-catalog';
 import { CountryComparison } from '../../components/country-comparison/country-comparison';
+import { CountryComparisonDialog } from '../../components/country-comparison/country-comparison-dialog';
 import { CountryOverview } from '../../components/country-overview/country-overview';
 import { CountrySearch } from '../../components/country-search/country-search';
 import { CountryTradeAnalysis } from '../../components/country-trade-analysis/country-trade-analysis';
@@ -35,6 +36,10 @@ export class CountryPage {
 
   private readonly route = inject(ActivatedRoute);
   private readonly router = inject(Router);
+  private readonly dialog = inject(MatDialog);
+  private readonly destroyRef = inject(DestroyRef);
+  private comparisonDialog?: MatDialogRef<CountryComparisonDialog, readonly string[]>;
+  protected readonly comparisonDimension = signal<'PRODUCT' | 'PERIOD'>('PRODUCT');
   protected readonly fromDate = signal('');
   protected readonly toDate = signal('');
   protected readonly dateRangeInvalid = computed(
@@ -54,6 +59,10 @@ export class CountryPage {
         this.facade.setComparisonCountries(comparisonIds);
       }
     });
+    this.route.fragment.pipe(takeUntilDestroyed()).subscribe((fragment) => {
+      if (fragment === 'comparison' && !this.comparisonDialog) this.openComparison();
+    });
+    this.destroyRef.onDestroy(() => this.comparisonDialog?.close());
   }
 
   selectCountry(country: Country | null): void {
@@ -75,22 +84,31 @@ export class CountryPage {
     this.facade.selectCountry(this.facade.selectedCountryId());
   }
 
-  setComparisonCountry(index: 0 | 1, event: Event): void {
-    const id = (event.target as HTMLSelectElement).value;
-    const next = [...this.facade.comparisonCountryIds()];
-    if (id) {
-      next[index] = id;
-    } else {
-      next.splice(index, 1);
-    }
-    const unique = [...new Set(next)];
-    this.facade.setComparisonCountries(unique);
-    void this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { compare: unique.length ? unique.join(',') : null },
-      queryParamsHandling: 'merge',
-      replaceUrl: true,
+  protected openComparison(): void {
+    if (this.comparisonDialog) return;
+    this.comparisonDialog = this.dialog.open<CountryComparisonDialog, unknown, readonly string[]>(CountryComparisonDialog, {
+      width: '32rem',
+      data: { countries: this.facade.countries, selected: this.facade.comparisonCountryIds() },
     });
+    this.comparisonDialog.afterClosed().pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ids) => {
+      this.comparisonDialog = undefined;
+      if (ids) {
+        this.facade.setComparisonCountries(ids);
+        this.loadComparison();
+      }
+      void this.router.navigate([], {
+        relativeTo: this.route,
+        fragment: 'comparison-results',
+        queryParams: { compare: this.facade.comparisonCountryIds().join(',') || null },
+        queryParamsHandling: 'merge',
+        replaceUrl: true,
+      });
+    });
+  }
+
+  protected setComparisonDimension(dimension: 'PRODUCT' | 'PERIOD'): void {
+    this.comparisonDimension.set(dimension);
+    this.loadComparison();
   }
 
   loadTradeAnalysis(): void {
@@ -104,7 +122,7 @@ export class CountryPage {
 
   loadComparison(): void {
     if (this.dateRangeInvalid()) return;
-    this.facade.loadComparisonAggregates('PRODUCT', this.dateFilters());
+    this.facade.loadComparisonAggregates(this.comparisonDimension(), this.dateFilters());
   }
 
   retryComparison(): void {
@@ -117,10 +135,6 @@ export class CountryPage {
 
   protected setToDate(event: Event): void {
     this.toDate.set((event.target as HTMLInputElement).value);
-  }
-
-  protected setSelectedComparison(index: 0 | 1): string {
-    return this.facade.comparisonCountryIds()[index] ?? '';
   }
 
   private dateFilters(): TradeObservationFilter {

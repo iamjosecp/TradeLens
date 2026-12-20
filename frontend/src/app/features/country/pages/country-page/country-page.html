@@ -96,55 +96,24 @@
     }
   </section>
 
-  <section id="comparison" class="grid gap-6 scroll-mt-6">
-    <div class="grid gap-4 border-b border-tl-border pb-5">
-      <header>
-        <h2 class="m-0 text-section font-semibold text-tl-text">{{ 'countries.comparison.title' | transloco }}</h2>
-        <p class="mb-0 mt-2 max-w-[72ch] text-sm leading-6 text-tl-muted">
-          {{ 'countries.comparison.selectorHint' | transloco }}
-        </p>
-      </header>
-
-      <div class="grid gap-3 sm:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_auto] sm:items-end">
-        <label class="grid gap-1 text-label text-tl-muted">
-          {{ 'countries.comparison.firstCountry' | transloco }}
-          <select
-            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
-            [value]="setSelectedComparison(0)"
-            (change)="setComparisonCountry(0, $event)"
-          >
-            <option value="">{{ 'countries.comparison.chooseCountry' | transloco }}</option>
-            @for (country of facade.countries(); track country.id) {
-              <option [value]="country.id" [selected]="country.id === setSelectedComparison(0)">
-                {{ country.name }} ({{ country.id }})
-              </option>
-            }
-          </select>
-        </label>
-        <label class="grid gap-1 text-label text-tl-muted">
-          {{ 'countries.comparison.secondCountry' | transloco }}
-          <select
-            class="min-h-10 rounded-control border border-tl-border-strong bg-tl-surface px-2 text-sm text-tl-text"
-            [value]="setSelectedComparison(1)"
-            (change)="setComparisonCountry(1, $event)"
-          >
-            <option value="">{{ 'countries.comparison.chooseCountry' | transloco }}</option>
-            @for (country of facade.countries(); track country.id) {
-              <option [value]="country.id" [selected]="country.id === setSelectedComparison(1)">
-                {{ country.name }} ({{ country.id }})
-              </option>
-            }
-          </select>
-        </label>
-        <button
-          class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action transition-colors hover:bg-tl-action-hover active:bg-tl-action-active disabled:cursor-not-allowed disabled:opacity-50"
-          type="button"
-          [disabled]="facade.comparisonCountryIds().length !== 2 || dateRangeInvalid() || facade.comparisonLoading()"
-          (click)="loadComparison()"
-        >
-          {{ 'countries.comparison.compare' | transloco }}
+  <section id="comparison-results" class="grid min-w-0 gap-6 scroll-mt-24">
+    <div class="flex flex-wrap items-center gap-3">
+      <button class="min-h-10 rounded-control bg-tl-action px-4 py-2 text-sm font-semibold text-tl-on-action"
+        type="button" (click)="openComparison()">
+        {{ 'countries.comparison.chooseCountries' | transloco }}
+      </button>
+      @if (facade.comparisonCountryIds().length >= 2) {
+        <button class="min-h-10 rounded-control border border-tl-border px-3 text-sm"
+          type="button" [attr.aria-pressed]="comparisonDimension() === 'PRODUCT'"
+          (click)="setComparisonDimension('PRODUCT')">
+          {{ 'countries.comparison.byProduct' | transloco }}
         </button>
-      </div>
+        <button class="min-h-10 rounded-control border border-tl-border px-3 text-sm"
+          type="button" [attr.aria-pressed]="comparisonDimension() === 'PERIOD'"
+          (click)="setComparisonDimension('PERIOD')">
+          {{ 'countries.comparison.byPeriod' | transloco }}
+        </button>
+      }
     </div>
 
     <app-country-comparison

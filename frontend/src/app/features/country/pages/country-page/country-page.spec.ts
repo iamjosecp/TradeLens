@@ -70,10 +70,7 @@ describe('CountryPage', () => {
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('#profile h1')?.textContent).toContain('Peru');
     expect(TestBed.inject(CountryExplorerFacade).comparisonCountryIds()).toEqual(['PE', 'CL']);
-    const selectors = Array.from(
-      harness.routeNativeElement?.querySelectorAll('#comparison select') ?? [],
-    ) as HTMLSelectElement[];
-    expect(selectors.map((selector) => selector.value)).toEqual(['PE', 'CL']);
+    expect(harness.routeNativeElement?.querySelector('#comparison-results button')).not.toBeNull();
     harness.fixture.destroy();
   });
 
@@ -132,7 +129,7 @@ describe('CountryPage', () => {
     const harness = await RouterTestingHarness.create('/countries?compare=PE,CL');
     http.expectOne(countriesUrl).flush([peru, chile]);
     harness.detectChanges();
-    (harness.routeNativeElement?.querySelector('#comparison button') as HTMLButtonElement).click();
+    (harness.routeNativeElement?.querySelector('#comparison-results button[aria-pressed="true"]') as HTMLButtonElement).click();
     const requests = http.match((request) => request.url === aggregatesUrl);
     expect(requests).toHaveLength(2);
     expect(requests.map((request) => request.request.params.get('reporterId'))).toEqual(['PE', 'CL']);

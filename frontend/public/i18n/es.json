@@ -282,7 +282,12 @@
     "comparison": {
       "title": "Comparar países",
       "description": "Los valores solo se alinean cuando coinciden el grupo comercial, la fuente, la frecuencia, el flujo y el indicador. Los registros ausentes se mantienen como tales.",
-      "selectorHint": "Selecciona dos países para comparar sus grupos de productos bajo el mismo filtro de periodo.",
+      "selectorHint": "Selecciona entre 2 y 4 países para compararlos con el mismo filtro de periodo.",
+      "selectedCount": "{{count}} de {{max}} seleccionados",
+      "cancel": "Cancelar",
+      "chooseCountries": "Elegir países",
+      "byProduct": "Por producto",
+      "byPeriod": "Por periodo",
       "firstCountry": "Primer país",
       "secondCountry": "Segundo país",
       "chooseCountry": "Selecciona un país",
