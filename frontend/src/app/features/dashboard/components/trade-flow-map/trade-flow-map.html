@@ -1,7 +1,7 @@
-<section class="trade-flow-map" aria-labelledby="trade-flow-map-title">
+<section class="trade-flow-map" [attr.aria-labelledby]="headingId()">
   <header class="mb-3 flex flex-wrap items-start justify-between gap-3">
     <div>
-      <h2 id="trade-flow-map-title" class="m-0 text-section font-semibold text-tl-text">
+      <h2 [id]="headingId()" class="m-0 text-section font-semibold text-tl-text">
         {{ 'dashboard.map.title' | transloco }}
       </h2>
       <p class="mb-0 mt-1 text-sm text-tl-muted">{{ 'dashboard.map.description' | transloco }}</p>

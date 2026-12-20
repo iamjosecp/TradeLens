@@ -44,8 +44,17 @@ describe('CountryPage', () => {
 
   afterEach(() => http.verify());
 
+  function flushInitialMaps(countrySelected = false): void {
+    const requests = http.match((request) => request.url === aggregatesUrl);
+    expect(requests).toHaveLength(countrySelected ? 6 : 1);
+    expect(requests[0]?.request.params.get('groupBy')).toBe('RELATIONSHIP');
+    expect(requests[0]?.request.params.has('reporterId')).toBe(false);
+    for (const request of requests) request.flush({ content: [], truncated: false, limit: 500 });
+  }
+
   it('loads the catalog without selecting a default country', async () => {
     const harness = await RouterTestingHarness.create('/countries');
+    flushInitialMaps();
     http.expectOne(countriesUrl).flush([peru, chile]);
     harness.detectChanges();
     expect(harness.routeNativeElement?.querySelector('h1')?.textContent).toContain('Countries');
@@ -59,6 +68,7 @@ describe('CountryPage', () => {
 
   it('restores a selected country and comparison IDs from the URL', async () => {
     const harness = await RouterTestingHarness.create('/countries?country=PE&compare=PE,CL');
+    flushInitialMaps(true);
     const requests = http.match((request) => request.url.startsWith(countriesUrl));
     expect(requests.map((request) => request.request.url)).toEqual([
       countriesUrl,
@@ -76,6 +86,7 @@ describe('CountryPage', () => {
 
   it('loads filtered chart and map aggregates for the selected country', async () => {
     const harness = await RouterTestingHarness.create('/countries?country=PE');
+    flushInitialMaps(true);
     http.expectOne(countriesUrl).flush([peru, chile]);
     http.expectOne(`${countriesUrl}/PE`).flush(peru);
     harness.detectChanges();
@@ -91,10 +102,10 @@ describe('CountryPage', () => {
     (harness.routeNativeElement?.querySelector('#profile button') as HTMLButtonElement).click();
     const requests = http.match((candidate) => candidate.url === aggregatesUrl);
     expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
-      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP', 'RELATIONSHIP',
     ]);
-    for (const request of requests) {
-      expect(request.request.params.get('reporterId')).toBe('PE');
+    for (const [index, request] of requests.entries()) {
+      expect(request.request.params.get(index === 4 ? 'partnerId' : 'reporterId')).toBe('PE');
       expect(request.request.params.get('from')).toBe('2024-01-01');
       expect(request.request.params.get('to')).toBe('2024-12-31');
       expect(request.request.params.get('limit')).toBe('500');
@@ -107,6 +118,7 @@ describe('CountryPage', () => {
 
   it('does not send an invalid date range to the API', async () => {
     const harness = await RouterTestingHarness.create('/countries?country=PE');
+    flushInitialMaps(true);
     http.expectOne(countriesUrl).flush([peru]);
     http.expectOne(`${countriesUrl}/PE`).flush(peru);
     harness.detectChanges();
@@ -127,6 +139,7 @@ describe('CountryPage', () => {
 
   it('compares the two URL-selected countries using the same product grouping', async () => {
     const harness = await RouterTestingHarness.create('/countries?compare=PE,CL');
+    flushInitialMaps();
     http.expectOne(countriesUrl).flush([peru, chile]);
     harness.detectChanges();
     (harness.routeNativeElement?.querySelector('#comparison-results button[aria-pressed="true"]') as HTMLButtonElement).click();

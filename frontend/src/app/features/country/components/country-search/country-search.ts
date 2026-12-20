@@ -1,9 +1,11 @@
-import { ChangeDetectionStrategy, Component, computed, input, output, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 import { countryFlagUrl } from '../../../../shared/country-flag/country-flag-url';
 import type { Country } from '../../models/country';
+import { countryDisplayName } from '../../models/country-display-name';
+import { LanguageService } from '../../../../core/services/language.service';
 
 @Component({
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -19,6 +21,7 @@ export class CountrySearch {
   readonly labelKey = input('countries.search.label');
   readonly placeholderKey = input('countries.search.placeholder');
   readonly countrySelected = output<Country | null>();
+  private readonly language = inject(LanguageService);
 
   protected readonly query = signal('');
   protected readonly isOpen = signal(false);
@@ -27,18 +30,22 @@ export class CountrySearch {
   protected readonly selectedFlag = computed(() => countryFlagUrl(this.selectedId()));
   protected readonly displayValue = computed(() => {
     const selectedCountry = this.countries().find((country) => country.id === this.selectedId());
-    return selectedCountry?.name ?? this.query();
+    return selectedCountry ? this.label(selectedCountry) : this.query();
   });
   protected readonly results = computed(() => {
     const query = normalize(this.query());
     const countries = this.countries();
     const matches = query
       ? countries.filter((country) =>
-          normalize(`${country.name} ${country.id} ${country.description}`).includes(query),
+          normalize(`${this.label(country)} ${country.name} ${country.id} ${country.description}`).includes(query),
         )
       : countries;
     return matches.slice(0, 8);
   });
+
+  protected label(country: Country): string {
+    return countryDisplayName(country, this.language.language());
+  }
 
   protected onInput(event: Event): void {
     this.query.set((event.target as HTMLInputElement).value);

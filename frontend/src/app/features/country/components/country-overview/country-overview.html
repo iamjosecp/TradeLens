@@ -7,11 +7,14 @@
         </p>
         <h1 id="country-overview-title" class="m-0 flex items-center gap-3 break-words text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
           <app-country-flag [code]="selectedCountry.id" />
-          <span>{{ selectedCountry.name }}</span>
+          <span>{{ name() }}</span>
         </h1>
-        <p class="mb-0 mt-3 max-w-[68ch] text-sm leading-6 text-tl-muted">
-          {{ selectedCountry.description }}
-        </p>
+        @if (description()) {
+          <p class="mb-0 mt-3 max-w-[68ch] text-sm leading-6 text-tl-muted">
+            <span class="font-semibold">{{ 'countries.profile.coverage' | transloco }}</span>
+            {{ description() }}
+          </p>
+        }
       </div>
       <div class="flex items-center gap-2 border-t border-tl-border pt-3 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
         <span class="text-meta text-tl-muted">{{ 'countries.profile.code' | transloco }}</span>

@@ -53,6 +53,7 @@ export class CountryExplorerFacade {
   readonly comparisonAggregates = signal<CountryComparisonAggregates | null>(null);
   readonly tradeAggregates = signal<TradeAggregateResponse | null>(null);
   readonly tradeAnalysis = signal<TradeAggregateSet | null>(null);
+  readonly analysisIsPartner = signal(false);
 
   readonly countriesLoading = signal(false);
   readonly countryLoading = signal(false);
@@ -101,6 +102,7 @@ export class CountryExplorerFacade {
           this.selectedCountry.set(null);
           this.tradeAggregates.set(null);
           this.tradeAnalysis.set(null);
+          this.analysisIsPartner.set(false);
           this.analysisQueries.next(null);
           this.aggregatesError.set(null);
         }),
@@ -171,8 +173,24 @@ export class CountryExplorerFacade {
                 relationships: this.tradeService.getAggregates(
                   { ...query.filters, reporterId: query.reporterId }, 'RELATIONSHIP', query.limit,
                 ),
+                partnerRelationships: this.tradeService.getAggregates(
+                  { ...query.filters, partnerId: query.reporterId }, 'RELATIONSHIP', query.limit,
+                ),
               }).pipe(
-                map((value): Result<TradeAggregateSet> => ({ kind: 'success', value })),
+                switchMap(({ partnerRelationships, ...declared }) => {
+                  const relationships = mergeRelationships(declared.relationships, partnerRelationships);
+                  if (declared.periods.content.length || declared.products.content.length || !partnerRelationships.content.length) {
+                    return of({ analysis: { ...declared, relationships }, asPartner: false });
+                  }
+                  const filters = { ...query.filters, partnerId: query.reporterId };
+                  return forkJoin({
+                    periods: this.tradeService.getAggregates(filters, 'PERIOD', query.limit),
+                    products: this.tradeService.getAggregates(filters, 'PRODUCT', query.limit),
+                  }).pipe(map((groups) => ({
+                    analysis: { ...declared, ...groups, relationships }, asPartner: true,
+                  })));
+                }),
+                map((value): Result<{ analysis: TradeAggregateSet; asPartner: boolean }> => ({ kind: 'success', value })),
                 catchError((error: unknown) => of({ kind: 'error', error } as const)),
               ),
         ),
@@ -180,8 +198,9 @@ export class CountryExplorerFacade {
       .subscribe((result) => {
         this.aggregatesLoading.set(false);
         if (result.kind === 'success') {
-          this.tradeAnalysis.set(result.value);
-          this.tradeAggregates.set(result.value.partners);
+          this.tradeAnalysis.set(result.value.analysis);
+          this.analysisIsPartner.set(result.value.asPartner);
+          this.tradeAggregates.set(result.value.analysis.partners);
         } else if (result.kind === 'error') {
           this.aggregatesError.set(result.error);
         }
@@ -275,4 +294,17 @@ export class CountryExplorerFacade {
     this.selectCountry(null);
     this.setComparisonCountries([]);
   }
+}
+
+function mergeRelationships(first: TradeAggregateResponse, second: TradeAggregateResponse): TradeAggregateResponse {
+  const rows = new Map([...first.content, ...second.content].map((row) => [
+    JSON.stringify([row.reporterId, row.partnerId, row.datasetCode, row.frequency, row.flow, row.indicator]),
+    row,
+  ]));
+  const limit = first.limit;
+  return {
+    content: [...rows.values()].slice(0, limit),
+    truncated: first.truncated || second.truncated || rows.size > limit,
+    limit,
+  };
 }

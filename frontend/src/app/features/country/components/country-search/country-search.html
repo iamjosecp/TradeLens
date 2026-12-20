@@ -55,7 +55,7 @@
             >
               <span class="flex min-w-0 items-center gap-2">
                 <app-country-flag [code]="country.id" />
-                <span>{{ country.name }}</span>
+                <span>{{ label(country) }}</span>
               </span>
               <span class="font-mono text-meta text-tl-muted">{{ country.id }}</span>
             </button>

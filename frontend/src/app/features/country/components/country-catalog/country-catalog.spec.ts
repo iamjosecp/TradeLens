@@ -45,13 +45,14 @@ describe('CountryCatalog', () => {
     return fixture;
   }
 
-  it('lists countries by name with their codes and descriptions', () => {
+  it('lists countries by name and code with their flags', () => {
     const fixture = createCatalog();
     const rows = Array.from(fixture.nativeElement.querySelectorAll('li')) as HTMLLIElement[];
     expect(rows).toHaveLength(2);
     expect(rows[0]?.textContent).toContain('Chile');
     expect(rows[0]?.textContent).toContain('CL');
-    expect(rows[0]?.textContent).toContain('Republic of Chile');
+    expect(rows[0]?.querySelector('img')?.getAttribute('src')).toBe('/flags/cl.svg');
+    expect(rows[0]?.textContent).not.toContain('Republic of Chile');
     expect(rows[1]?.textContent).toContain('Peru');
     fixture.destroy();
   });

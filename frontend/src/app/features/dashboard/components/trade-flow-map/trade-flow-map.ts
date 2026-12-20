@@ -15,11 +15,12 @@ import {
 } from '@angular/core';
 import { TranslocoPipe } from '@jsverse/transloco';
 import { LucideMap, LucideMinus, LucidePlus, LucideRotateCcw } from '@lucide/angular';
-import type { DataDrivenPropertyValueSpecification, GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl';
+import type { DataDrivenPropertyValueSpecification, ExpressionSpecification, GeoJSONSource, MapLayerMouseEvent } from 'maplibre-gl';
 import type { Feature, FeatureCollection, LineString } from 'geojson';
 
 import { ThemeService } from '../../../../core/services/theme.service';
 import { configureMapLibre, MapLibreMap } from '../../../../shared/map/maplibre';
+import { isoCountryCode } from '../../../../shared/country-flag/country-flag-url';
 import type { TradeAggregate, TradeAggregateResponse } from '../../../trade/models/trade-aggregate';
 import { aggregateSeriesFor, rowsForAggregateSeries } from '../../models/aggregate-series';
 import { TradeSeriesPicker } from '../trade-series-picker/trade-series-picker';
@@ -49,6 +50,8 @@ export class TradeFlowMap implements AfterViewInit {
   readonly response = input<TradeAggregateResponse | null>(null);
   readonly loading = input(false);
   readonly hasError = input(false);
+  readonly focusedCountryId = input<string | null>(null);
+  readonly headingId = input('trade-flow-map-title');
   readonly countrySelected = output<string>();
 
   protected readonly seriesKey = signal('');
@@ -71,11 +74,13 @@ export class TradeFlowMap implements AfterViewInit {
     codes: ReadonlySet<string>;
   }>;
   private disposed = false;
+  private centeredCountry: string | null = null;
 
   constructor() {
     effect(() => {
       this.response();
       this.seriesKey();
+      this.focusedCountryId();
       this.refreshRelationships();
     });
     effect(() => {
@@ -211,30 +216,45 @@ export class TradeFlowMap implements AfterViewInit {
     if (!this.map?.getStyle()?.layers?.some((layer) => layer.id === 'country-fill')) return;
     const countries = this.countriesWithData();
     const neutral = this.cssToken('--tl-sidebar-active', '#263d64');
-    const fill: DataDrivenPropertyValueSpecification<string> = countries.length
+    const iso: ExpressionSpecification = ['upcase', ['to-string', ['get', 'isoA2']]];
+    const highlighted: DataDrivenPropertyValueSpecification<string> = countries.length
       ? [
-          'match', ['upcase', ['to-string', ['get', 'isoA2']]], [...countries],
+          'match', iso, [...countries],
           this.cssToken('--tl-primary-container', '#183441'),
           neutral,
         ]
       : neutral;
+    const focused = isoCountryCode(this.focusedCountryId());
+    const fill: DataDrivenPropertyValueSpecification<string> = focused
+      ? ['case', ['==', iso, focused], this.cssToken('--tl-action', '#f0b467'), highlighted]
+      : highlighted;
     this.map.setPaintProperty('country-fill', 'fill-color', fill);
   }
 
   private refreshRelationships(): void {
     const map = this.map;
+    const response = this.response();
+    const series = this.seriesKey();
     const selectedRows = this.selectedRows();
+    const focused = isoCountryCode(this.focusedCountryId());
     if (!map || !selectedRows.length) {
       this.countriesWithData.set([]);
       this.unmappedCount.set(0);
       this.relationshipCount.set(0);
       this.applyCountryHighlights();
       this.setRelationshipData(EMPTY_RELATIONSHIPS);
-      return;
     }
+    if (!map || (!selectedRows.length && !focused)) return;
     this.locationsPromise ??= this.loadCountryLocations();
     void this.locationsPromise.then(({ locations, codes }) => {
-      if (this.disposed || map !== this.map) return;
+      if (this.disposed || map !== this.map || this.response() !== response || this.seriesKey() !== series) return;
+      if (focused && focused === isoCountryCode(this.focusedCountryId()) && focused !== this.centeredCountry) {
+        const center = locations.get(focused);
+        if (center) {
+          map.setCenter(center);
+          this.centeredCountry = focused;
+        }
+      }
       const { data, unmapped } = buildRelationshipFeatures(selectedRows, locations, codes);
       this.unmappedCount.set(unmapped);
       this.countriesWithData.set([...new Set(data.features.flatMap((feature) => [

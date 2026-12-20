@@ -100,10 +100,10 @@ describe('CountryExplorerFacade', () => {
     expect(facade.loadTradeAnalysis({ frequency: 'M', from: '2025-01-01' }, 250)).toBe(true);
     const requests = http.match((candidate) => candidate.method === 'GET' && candidate.url === tradeUrl);
     expect(requests.map((request) => request.request.params.get('groupBy'))).toEqual([
-      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP',
+      'PERIOD', 'PARTNER', 'PRODUCT', 'RELATIONSHIP', 'RELATIONSHIP',
     ]);
-    for (const request of requests) {
-      expect(request.request.params.get('reporterId')).toBe('PE');
+    for (const [index, request] of requests.entries()) {
+      expect(request.request.params.get(index === 4 ? 'partnerId' : 'reporterId')).toBe('PE');
       expect(request.request.params.get('frequency')).toBe('M');
       expect(request.request.params.get('from')).toBe('2025-01-01');
       expect(request.request.params.get('limit')).toBe('250');
@@ -123,10 +123,10 @@ describe('CountryExplorerFacade', () => {
     facade.loadTradeAnalysis({ from: '2024-01-01' });
     const obsolete = http.match((candidate) => candidate.url === tradeUrl);
     facade.loadTradeAnalysis({ from: '2025-01-01' });
-    expect(obsolete).toHaveLength(4);
+    expect(obsolete).toHaveLength(5);
     expect(obsolete.every((request) => request.cancelled)).toBe(true);
     const latest = http.match((candidate) => candidate.url === tradeUrl);
-    expect(latest).toHaveLength(4);
+    expect(latest).toHaveLength(5);
     expect(latest.every((request) => request.request.params.get('from') === '2025-01-01')).toBe(true);
     for (const request of latest) request.flush({ content: [], truncated: false, limit: 500 });
   });

@@ -3,7 +3,9 @@ import { MAT_DIALOG_DATA, MatDialogModule, MatDialogRef } from '@angular/materia
 import { TranslocoPipe } from '@jsverse/transloco';
 
 import { CountryFlag } from '../../../../shared/country-flag/country-flag';
+import { LanguageService } from '../../../../core/services/language.service';
 import type { Country } from '../../models/country';
+import { countryDisplayName } from '../../models/country-display-name';
 import { MAX_COMPARISON_COUNTRIES } from '../../services/country-explorer.facade';
 
 interface ComparisonDialogData {
@@ -40,7 +42,7 @@ interface ComparisonDialogData {
               (change)="toggle(country.id)"
             />
             <app-country-flag [code]="country.id" />
-            <span class="min-w-0 flex-1 truncate" [attr.title]="country.name">{{ country.name }}</span>
+            <span class="min-w-0 flex-1 truncate">{{ label(country) }}</span>
             <code class="text-meta text-tl-muted">{{ country.id }}</code>
           </label>
         } @empty {
@@ -66,14 +68,20 @@ interface ComparisonDialogData {
 })
 export class CountryComparisonDialog {
   private readonly data = inject<ComparisonDialogData>(MAT_DIALOG_DATA);
+  private readonly language = inject(LanguageService);
   private readonly dialog = inject<MatDialogRef<CountryComparisonDialog, readonly string[]>>(MatDialogRef);
   protected readonly max = MAX_COMPARISON_COUNTRIES;
   protected readonly query = signal('');
   protected readonly selected = signal([...this.data.selected]);
   protected readonly shownCountries = computed(() => {
     const query = normalize(this.query().trim());
-    return this.data.countries().filter((country) => normalize(`${country.name} ${country.id}`).includes(query));
+    return this.data.countries().filter((country) =>
+      normalize(`${this.label(country)} ${country.name} ${country.id}`).includes(query));
   });
+
+  protected label(country: Country): string {
+    return countryDisplayName(country, this.language.language());
+  }
 
   protected toggle(id: string): void {
     this.selected.update((selected) => selected.includes(id)

@@ -1,5 +1,5 @@
 <div class="grid w-full min-w-0 gap-12">
-  <section id="directory" class="grid gap-8 lg:grid-cols-[minmax(16rem,0.72fr)_minmax(0,1.28fr)] lg:items-start">
+  <section id="directory" class="grid min-w-0 gap-8">
     <header class="max-w-[35rem]">
       <h1 class="m-0 text-page font-semibold leading-tight tracking-[-0.02em] text-tl-text">
         {{ 'countries.title' | transloco }}
@@ -14,14 +14,25 @@
       </ng-template>
     </header>
 
-    <app-country-catalog
-      [countries]="facade.countries()"
-      [selectedId]="facade.selectedCountryId()"
-      [loading]="facade.countriesLoading()"
-      [hasError]="facade.countriesError() !== null"
-      (countrySelected)="selectCountry($event)"
-      (retry)="retryCountries()"
-    />
+    <div class="grid min-w-0 items-start gap-8 lg:grid-cols-[minmax(15rem,22rem)_minmax(0,1fr)]">
+      <app-country-catalog
+        [countries]="facade.countries()"
+        [selectedId]="facade.selectedCountryId()"
+        [loading]="facade.countriesLoading()"
+        [hasError]="facade.countriesError() !== null"
+        (countrySelected)="selectCountry($event)"
+        (retry)="retryCountries()"
+      />
+      @if (facade.selectedCountryId() === null || section() === 'directory') {
+        <app-trade-flow-map
+          headingId="country-directory-map-title"
+          [response]="directoryMap()?.data ?? null"
+          [loading]="!directoryMap()"
+          [hasError]="directoryMap()?.failed ?? false"
+          (countrySelected)="selectMappedCountry($event)"
+        />
+      }
+    </div>
   </section>
 
   <section id="profile" class="grid gap-7 scroll-mt-6">
@@ -89,9 +100,12 @@
       <app-country-trade-analysis
         [analysis]="facade.tradeAnalysis()"
         [countries]="facade.countries()"
+        [focusedCountryId]="facade.selectedCountryId()"
+        [asPartner]="facade.analysisIsPartner()"
         [loading]="facade.aggregatesLoading()"
         [hasError]="facade.aggregatesError() !== null"
         (retry)="retryTradeAnalysis()"
+        (countrySelected)="selectMappedCountry($event)"
       />
     }
   </section>

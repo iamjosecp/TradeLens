@@ -247,6 +247,7 @@
       "empty": "No hay países disponibles."
     },
     "profile": {
+      "coverage": "Cobertura de Eurostat:",
       "title": "Perfil del país",
       "code": "Código",
       "empty": "Selecciona un país del directorio.",
@@ -256,8 +257,9 @@
     "analysis": {
       "title": "Análisis comercial",
       "description": "Explora series declaradas compatibles por periodo, socio y producto. Cada gráfica conserva su conjunto de datos, frecuencia, flujo e indicador.",
+      "partnerPerspective": "Los gráficos usan registros declarados por otras economías con este país como socio.",
       "geographyTitle": "Relaciones geográficas",
-      "geographyDescription": "Vínculos comerciales declarados entre el país informante y sus socios.",
+      "geographyDescription": "Vínculos comerciales declarados en los que el país seleccionado figura como informante o socio.",
       "geographyView": "Visualización geográfica",
       "loadError": "No se pudo cargar el análisis comercial.",
       "truncated": "El servidor devolvió como máximo {{limit}} grupos; los resultados están incompletos.",

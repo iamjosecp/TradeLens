@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { TestBed } from '@angular/core/testing';
 import { TranslocoService, TranslocoTestingModule } from '@jsverse/transloco';
 import { beforeEach, describe, expect, it } from 'vitest';
@@ -28,7 +28,11 @@ class ProductBreakdownStub {
   readonly products = input<readonly unknown[]>([]);
 }
 @Component({ selector: 'app-trade-flow-map', template: '<div data-map></div>' })
-class TradeFlowMapStub { readonly response = input<TradeAggregateResponse | null>(null); }
+class TradeFlowMapStub {
+  readonly response = input<TradeAggregateResponse | null>(null);
+  readonly focusedCountryId = input<string | null>(null);
+  readonly countrySelected = output<string>();
+}
 @Component({ selector: 'app-trade-globe', template: '<div data-globe></div>' })
 class TradeGlobeStub { readonly relationships = input<readonly unknown[]>([]); }
 

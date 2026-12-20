@@ -1,10 +1,13 @@
 import { ChangeDetectionStrategy, Component, computed, DestroyRef, inject, signal } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { takeUntilDestroyed, toSignal } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router } from '@angular/router';
 import { MatDialog, type MatDialogRef } from '@angular/material/dialog';
 import { TranslocoPipe } from '@jsverse/transloco';
+import { catchError, map, of } from 'rxjs';
 
 import { SidebarPanelContent } from '../../../../layouts/main-layout/sidebar-panel';
+import { TradeFlowMap } from '../../../dashboard/components/trade-flow-map/trade-flow-map';
+import { TradeObservationService } from '../../../trade/services/trade-observation.service';
 
 import type { TradeObservationFilter } from '../../../trade/models/trade-observation-filter';
 import type { Country } from '../../models/country';
@@ -25,6 +28,7 @@ import { CountryExplorerFacade } from '../../services/country-explorer.facade';
     CountryOverview,
     CountrySearch,
     CountryTradeAnalysis,
+    TradeFlowMap,
     TranslocoPipe,
   ],
   selector: 'app-country-page',
@@ -38,6 +42,13 @@ export class CountryPage {
   private readonly router = inject(Router);
   private readonly dialog = inject(MatDialog);
   private readonly destroyRef = inject(DestroyRef);
+  protected readonly section = toSignal(this.route.fragment);
+  protected readonly directoryMap = toSignal(
+    inject(TradeObservationService).getAggregates({}, 'RELATIONSHIP', 500).pipe(
+      map((data) => ({ data, failed: false })),
+      catchError(() => of({ data: null, failed: true })),
+    ),
+  );
   private comparisonDialog?: MatDialogRef<CountryComparisonDialog, readonly string[]>;
   protected readonly comparisonDimension = signal<'PRODUCT' | 'PERIOD'>('PRODUCT');
   protected readonly fromDate = signal('');
@@ -52,6 +63,7 @@ export class CountryPage {
       const countryId = params.get('country');
       if (countryId !== this.facade.selectedCountryId()) {
         this.facade.selectCountry(countryId);
+        if (countryId) this.loadTradeAnalysis();
       }
 
       const comparisonIds = (params.get('compare') ?? '').split(',').filter(Boolean);
@@ -67,13 +79,19 @@ export class CountryPage {
 
   selectCountry(country: Country | null): void {
     const countryId = country?.id ?? null;
-    this.facade.selectCountry(countryId);
+    if (countryId === null && this.facade.selectedCountryId() === null) return;
     void this.router.navigate([], {
       relativeTo: this.route,
+      fragment: countryId ? 'profile' : 'directory',
       queryParams: { country: countryId },
       queryParamsHandling: 'merge',
       replaceUrl: true,
     });
+  }
+
+  protected selectMappedCountry(code: string): void {
+    const country = this.facade.countries().find((item) => item.id === code);
+    if (country) this.selectCountry(country);
   }
 
   retryCountries(): void {

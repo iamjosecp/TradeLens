@@ -6,6 +6,7 @@ import { CountryFlag } from '../../../../shared/country-flag/country-flag';
 import type { TradeAggregate } from '../../../trade/models/trade-aggregate';
 import type { CountryComparisonAggregates } from '../../services/country-explorer.facade';
 import type { Country } from '../../models/country';
+import { countryDisplayName } from '../../models/country-display-name';
 import type { Product } from '../../../product/models/product';
 
 interface ComparisonRow {
@@ -37,7 +38,8 @@ export class CountryComparison {
   );
 
   protected countryName(id: string): string {
-    return this.countries().find((country) => country.id === id)?.name ?? id;
+    const country = this.countries().find((candidate) => candidate.id === id);
+    return country ? countryDisplayName(country, this.language.language()) : id;
   }
 
   protected groupLabel(aggregate: TradeAggregate): string {

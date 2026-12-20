@@ -77,7 +77,7 @@ describe('CountrySearch', () => {
     const options = Array.from(fixture.nativeElement.querySelectorAll('[role="option"]')) as HTMLButtonElement[];
     expect(
       options.map((option) =>
-        Array.from(option.querySelectorAll('span')).map((span) => span.textContent?.trim()),
+        Array.from(option.querySelectorAll('span span, :scope > span:last-child')).map((span) => span.textContent?.trim()),
       ),
     ).toEqual([["Côte d’Ivoire", 'CI']]);
     fixture.destroy();

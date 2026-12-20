@@ -247,6 +247,7 @@
       "empty": "No countries are available."
     },
     "profile": {
+      "coverage": "Eurostat coverage:",
       "title": "Country profile",
       "code": "Code",
       "empty": "Select a country from the directory.",
@@ -256,8 +257,9 @@
     "analysis": {
       "title": "Trade analysis",
       "description": "Explore compatible reported series by time, partner, and product. Every chart preserves its dataset, frequency, flow, and indicator.",
+      "partnerPerspective": "Charts use records reported by other economies with this country as partner.",
       "geographyTitle": "Geographic relationships",
-      "geographyDescription": "Reported trade links between the selected reporter and its partners.",
+      "geographyDescription": "Declared trade links involving the selected country, as reporter or partner.",
       "geographyView": "Geographic visualization",
       "loadError": "The trade analysis could not be loaded.",
       "truncated": "The server returned at most {{limit}} groups; results are incomplete.",

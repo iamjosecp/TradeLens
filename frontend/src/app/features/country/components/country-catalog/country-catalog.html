@@ -30,7 +30,7 @@
       @for (country of sortedCountries(); track country.id) {
         <li>
           <button
-            class="grid w-full grid-cols-[minmax(0,1fr)_auto] gap-x-4 gap-y-1 px-2 py-3 text-left transition-colors hover:bg-tl-surface-alt"
+            class="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 px-2 py-3 text-left transition-colors hover:bg-tl-surface-alt"
             [class.bg-tl-primary-container]="country.id === selectedId()"
             [attr.aria-pressed]="country.id === selectedId()"
             type="button"
@@ -38,12 +38,9 @@
           >
             <span class="flex min-w-0 items-center gap-2 font-medium text-tl-text">
               <app-country-flag [code]="country.id" />
-              <span class="truncate">{{ country.name }}</span>
+              <span class="truncate">{{ label(country) }}</span>
             </span>
-            <span class="row-span-2 self-center font-mono text-meta text-tl-muted">{{ country.id }}</span>
-            <span class="col-start-1 line-clamp-2 text-sm leading-5 text-tl-muted">
-              {{ country.description }}
-            </span>
+            <span class="font-mono text-meta text-tl-muted">{{ country.id }}</span>
           </button>
         </li>
       }

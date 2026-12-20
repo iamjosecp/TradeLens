@@ -35,7 +35,10 @@ export class CountryTradeAnalysis {
   readonly products = input<readonly Product[]>([]);
   readonly loading = input(false);
   readonly hasError = input(false);
+  readonly asPartner = input(false);
+  readonly focusedCountryId = input<string | null>(null);
   readonly retry = output<void>();
+  readonly countrySelected = output<string>();
 
   protected readonly geographicView = signal<GeographicView>('map');
   protected readonly hasRows = computed(() => {
